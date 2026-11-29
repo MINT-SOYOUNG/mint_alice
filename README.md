@@ -20,8 +20,7 @@ img/og-cover.png    공유 미리보기 이미지 (1200×630)
 img/graphic_*.jpg   Earlier Work 이미지
 ```
 
-이전 테마 파일(css/bootstrap.min.css, css/freelancer.css, css/style.css, font-awesome/, fonts/, js/jquery.js 등)은
-새 페이지에서 쓰지 않지만 확인 전까지 지우지 않고 남겨 두었습니다.
+외부 라이브러리 없이 동작합니다. 폰트(Noto Sans KR · Noto Serif KR)만 Google Fonts에서 불러옵니다.
 
 ## 디자인 토큰
 

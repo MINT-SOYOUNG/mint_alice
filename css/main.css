@@ -187,6 +187,8 @@ ul, ol { list-style: none; }
 /* ---------- Archive ---------- */
 .archive { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .archive img { aspect-ratio: 1 / 1; object-fit: cover; width: 100%; border: 1px solid var(--border-subtle); background: var(--bg-subtle); }
+.archive .tag-archive { display: inline-block; margin-top: 16px; }
+.archive .tag-archive + h3 { margin-top: 8px; }
 .archive h3 { margin-top: 16px; font-size: 15px; font-weight: 500; line-height: 1.5; }
 .archive p { margin-top: 4px; font-size: 13px; color: var(--text-secondary); }
 
