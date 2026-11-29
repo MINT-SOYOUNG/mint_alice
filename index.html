@@ -1,295 +1,356 @@
 <!DOCTYPE html>
 <html lang="ko">
-
 <head>
-
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="양소영의 포트폴리오 — 웹퍼블리싱, 그래픽 디자인, 영상 작업">
-    <meta name="author" content="양소영">
+    <title>양소영 Eunice Yang | 호텔 디지털마케터 포트폴리오</title>
+    <meta name="description" content="숙박 브랜드 전략부터 직접예약(D2C) 전환 퍼널, 웹 구축, AI 마케팅까지 설계하는 부산 기반 호텔 디지털마케터 양소영의 포트폴리오입니다.">
+    <meta name="author" content="양소영 Eunice Yang">
+    <meta name="theme-color" content="#142438">
+    <link rel="canonical" href="https://mint-alice.vercel.app/">
 
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="양소영 포트폴리오">
-    <meta property="og:title" content="양소영 | 웹퍼블리셔 · 그래픽 디자이너">
-    <meta property="og:description" content="웹퍼블리싱, 그래픽 디자인, 영상 작업 포트폴리오">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:site_name" content="양소영 Eunice Yang 포트폴리오">
+    <meta property="og:title" content="양소영 Eunice Yang | 호텔 디지털마케터">
+    <meta property="og:description" content="숙박 브랜드 전략, 직접예약(D2C) 전환 퍼널, 웹 구축, AI 마케팅까지 설계합니다.">
     <meta property="og:url" content="https://mint-alice.vercel.app/">
+    <meta property="og:image" content="https://mint-alice.vercel.app/img/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="양소영 Eunice Yang · 호텔 디지털마케터 포트폴리오">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <title>양소영 | 웹퍼블리셔 · 그래픽 디자이너</title>
+    <!--
+      GA4 / GTM
+      · 모든 CTA 클릭은 js/analytics.js 가 window.dataLayer 로 이벤트를 보냅니다.
+      · GTM 컨테이너 ID를 받으면 아래 GTM_ID 값만 바꾸세요. 'GTM-XXXXXXX' 그대로면 GTM을 불러오지 않습니다.
+      · GTM 안에서 GA4 구성 태그 + 맞춤 이벤트 트리거(cta_contact_click 등)를 연결합니다.
+    -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        (function (w, d, id) {
+            if (!id || id.indexOf("XXXX") !== -1) return;
+            w.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+            var f = d.getElementsByTagName("script")[0], j = d.createElement("script");
+            j.async = true;
+            j.src = "https://www.googletagmanager.com/gtm.js?id=" + id;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, "GTM-XXXXXXX");
+    </script>
 
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Custom CSS -->
-    <link href="css/freelancer.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-
-    <!-- Custom Fonts -->
-    <link href="font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
 </head>
 
-<body id="page-top" class="index">
+<body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
-    <!-- Navigation -->
-    <nav class="navbar navbar-default navbar-fixed-top">
-        <div class="container">
-            <!-- Brand and toggle get grouped for better mobile display -->
-            <div class="navbar-header page-scroll">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="#page-top">
-                    <img src="img/logo-2.png" alt="MINT ALICE · 양소영 로고">
-                </a>
-            </div>
-
-            <!-- Collect the nav links, forms, and other content for toggling -->
-            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-                <ul class="nav navbar-nav navbar-right">
-                    <li class="page-scroll">
-                        <a href="#page-top">intro</a>
-                    </li>
-                    <li class="page-scroll">
-                        <a href="#portfolio">portfolio</a>
-                    </li>
-                    <li class="page-scroll">
-                        <a href="#about">about me</a>
-                    </li>
-                    <li class="page-scroll">
-                        <a href="#contact">epilogue</a>
-                    </li>
-                </ul>
-            </div>
-            <!-- /.navbar-collapse -->
-        </div>
-        <!-- /.container-fluid -->
-    </nav>
-
-    <!-- Header -->
-    <header>
-        <!-- 배경 영상: img/intro.mp4 (파일이 없으면 아래 초록 배경이 그대로 보입니다) -->
-        <video class="bg-video" src="img/intro.mp4" autoplay loop muted playsinline></video>
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="intro-text">
-                        <span class="name">YANG SO-YOUNG</span>
-                        <hr class="star-light">
-                        <span class="skills">Web Developer - Graphic Artist - User Experience Designer</span>
-                    </div>
-                </div>
-            </div>
+    <header class="site-header" id="top">
+        <div class="wrap header-inner">
+            <a class="brand" href="#top" aria-label="양소영 Eunice Yang 홈">
+                <span class="brand-name">Eunice Yang</span>
+                <span class="brand-sub">Hotel Digital Marketing</span>
+            </a>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteNav">
+                <span class="sr-only">메뉴 열기</span>
+                <span class="nav-toggle-bar" aria-hidden="true"></span>
+                <span class="nav-toggle-bar" aria-hidden="true"></span>
+            </button>
+            <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+                <a href="#work">Work</a>
+                <a href="#approach">Approach</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <a class="btn btn-sm btn-primary" href="#contact" data-track="cta_contact_click" data-cta-location="header">문의하기</a>
+            </nav>
         </div>
     </header>
 
-    <!-- Portfolio Grid Section -->
-    <section id="portfolio">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 text-center">
-                    <h2>Portfolio</h2>
-                    <hr class="star-primary">
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal1" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/graphic_01.jpg" class="img-responsive" alt="마몽드 로즈워터 토너 상품 상세페이지 디자인">
-                    </a>
-                </div>
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal2" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/graphic_02.jpg" class="img-responsive" alt="Northport 부산 북항 스테이 반응형 웹사이트">
-                    </a>
-                </div>
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal3" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/graphic_03.jpg" class="img-responsive" alt="SNS 콘텐츠 카드 디자인">
-                    </a>
-                </div>
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal4" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/graphic_06.jpg" class="img-responsive" alt="STAYCRAFT 웰컴 패키지 브랜딩">
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+    <main id="main">
 
-    <!-- About Section -->
-    <section class="success" id="about">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 text-center">
-                    <h2>About</h2>
-                    <hr class="star-light">
-<ul>
-<li><span>name</span>양소영</li>
-<li><span>birth</span>1976.03.13</li>
-<li><span>mobile</span>010-2593-1131</li>
-<li><span>e-mail</span>bluehanavi@gmail.com</li>
-<li><span>license</span>웹디자인기능사</li>
-</ul>
-
-<ul>
-    <li><span>2D graphic</span>photoshop / illustrator</li>
-    <li><span>Video</span>AfterEffects / Premiere</li>
-    <li><span>Web publishing</span>html / css / jquery</li>
-    <li><span>Platform</span>cafe24</li>
-    </ul>
-
+        <!-- Hero -->
+        <section class="hero" aria-labelledby="heroTitle">
+            <div class="wrap hero-inner">
+                <p class="eyebrow">Eunice Yang · Hotel Digital Marketing</p>
+                <h1 id="heroTitle" class="hero-title">숙박 브랜드가<br>직접 예약받는 구조를<br>설계합니다</h1>
+                <p class="hero-lead">숙박 브랜드 전략부터 직접예약(D2C) 전환 퍼널, 웹 구축, AI 마케팅까지 설계하는 호텔 디지털마케터 양소영입니다.</p>
+                <ul class="chips" aria-label="프로필 요약">
+                    <li>호텔 마케팅·객실영업 약 20년</li>
+                    <li>부산 기반</li>
+                    <li>JLPT 1급</li>
+                </ul>
+                <div class="hero-cta">
+                    <a class="btn btn-primary" href="#work" data-track="view_project_click" data-project-name="all" data-link-type="internal">프로젝트 보기</a>
+                    <a class="btn btn-ghost" href="#contact" data-track="cta_contact_click" data-cta-location="hero">문의하기</a>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-lg-8 col-lg-offset-2 text-center">
-                    <a href="mailto:bluehanavi@gmail.com" class="btn btn-lg btn-outline">
-                        <i class="fa fa-envelope-o"></i> 이메일로 문의하기
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section id="contact">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 text-center">
-                    <h2>Contact Me</h2>
-                    <hr class="star-primary">
+        <!-- Selected Work -->
+        <section class="section" id="work" aria-labelledby="workTitle">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="eyebrow">Selected Work</p>
+                    <h2 id="workTitle" class="section-title">브랜드에서 예약까지</h2>
+                    <p class="section-lead">각 프로젝트에 실제 운영물인지, 콘셉트 시안인지 표시했습니다. 확인되지 않은 성과 수치는 넣지 않았습니다.</p>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-8 col-lg-offset-2">
-                    <!-- 이 폼은 별도 서버 없이, 작성한 내용을 메일(mailto)로 보냅니다. -->
-                    <form name="sentMessage" id="contactForm" novalidate>
-                        <div class="row control-group">
-                            <div class="form-group col-xs-12 floating-label-form-group controls">
-                                <label>Name</label>
-                                <input type="text" class="form-control" placeholder="Name" id="name" required data-validation-required-message="Please enter your name.">
-                                <p class="help-block text-danger"></p>
-                            </div>
-                        </div>
-                        <div class="row control-group">
-                            <div class="form-group col-xs-12 floating-label-form-group controls">
-                                <label>Email Address</label>
-                                <input type="email" class="form-control" placeholder="Email Address" id="email" required data-validation-required-message="Please enter your email address." data-validation-email-message="Please enter a valid email address.">
-                                <p class="help-block text-danger"></p>
-                            </div>
-                        </div>
-                        <div class="row control-group">
-                            <div class="form-group col-xs-12 floating-label-form-group controls">
-                                <label>Phone Number</label>
-                                <input type="tel" class="form-control" placeholder="Phone Number" id="phone" required data-validation-required-message="Please enter your phone number.">
-                                <p class="help-block text-danger"></p>
-                            </div>
-                        </div>
-                        <div class="row control-group">
-                            <div class="form-group col-xs-12 floating-label-form-group controls">
-                                <label>Message</label>
-                                <textarea rows="5" class="form-control" placeholder="Message" id="message" required data-validation-required-message="Please enter a message."></textarea>
-                                <p class="help-block text-danger"></p>
-                            </div>
-                        </div>
-                        <br>
-                        <div id="success"></div>
-                        <div class="row">
-                            <div class="form-group col-xs-12">
-                                <button type="submit" id="btnSubmit" class="btn btn-success btn-lg">Send</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="text-center">
-        <div class="footer-above">
-            <div class="container">
-                <div class="row">
-                    <div class="footer-col col-md-4">
-                        <h3>Contact</h3>
-                        <p><a href="mailto:bluehanavi@gmail.com">bluehanavi@gmail.com</a><br>010-2593-1131</p>
+                <ol class="cases">
+                    <!-- 01 STAYCRAFT -->
+                    <li class="case">
+                        <div class="case-cover cover-navy" aria-hidden="true">
+                            <span class="case-no">01</span>
+                            <span class="case-mark">STAYCRAFT</span>
+                        </div>
+                        <div class="case-body">
+                            <ul class="tags">
+                                <li class="tag tag-live">운영 중인 서비스 사이트</li>
+                                <li class="tag tag-concept">예시 숙소는 콘셉트</li>
+                            </ul>
+                            <h3 class="case-title">소형 숙소를 위한 브랜드 런칭 스튜디오</h3>
+                            <p class="case-desc">부산·경남 숙소의 이름부터 직접예약까지 한 팀이 맡는 런칭 서비스를 기획하고 사이트로 구현했습니다.</p>
+                            <dl class="case-meta">
+                                <div><dt>한 일</dt><dd>서비스 포지셔닝 · 패키지 구조와 가격 설계 · OTA 수수료 계산기 기획 · 상담 신청 퍼널 설계</dd></div>
+                                <div><dt>핵심 장치</dt><dd>수수료 계산기 — 페이지 예시 입력(1박 12만 원 × 월 60박 × 수수료 15%)으로 월 수수료 108만 원을 보여 줍니다.</dd></div>
+                            </dl>
+                            <p class="note">예시 숙소 ‘여울채’와 ‘물비늘 스테이’는 가상 콘셉트이며 실제 납품 사례가 아닙니다.</p>
+                            <a class="btn btn-line" href="https://mint-soyoung.github.io/Staycraft/" target="_blank" rel="noopener" data-track="view_project_click" data-project-name="staycraft" data-link-type="external">사이트 보기 <span aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a>
+                        </div>
+                    </li>
+
+                    <!-- 02 2인 패키지 케이스스터디 -->
+                    <li class="case">
+                        <div class="case-cover cover-teal" aria-hidden="true">
+                            <span class="case-no">02</span>
+                            <span class="case-mark">Package<br>for Two</span>
+                        </div>
+                        <div class="case-body">
+                            <ul class="tags">
+                                <li class="tag">케이스스터디 · 제안서</li>
+                                <li class="tag tag-concept">요금은 예시</li>
+                            </ul>
+                            <h3 class="case-title">특급호텔 2인 패키지 예약 전환 전략</h3>
+                            <p class="case-desc">커플·가족 타깃 패키지를 기준으로, OTA에서 발견하고 공식 홈페이지에서 예약을 확정하는 채널 구조를 설계했습니다.</p>
+                            <dl class="case-meta">
+                                <div><dt>구성</dt><dd>예약 4조건(구매 가치 · 판매 가능성 · 거래 확신 · 편의) → 채널별 판매 설계 → 직판·OTA 운영안 → 판정 지표 → PC·모바일 예약 시안(기념일 커플 · 가족여행)</dd></div>
+                                <div><dt>근거</dt><dd>Cornell 2009년 호텔 4곳 연구의 OTA 노출 효과 추정치(비Expedia 예약 7.5~26% 증가)를 참고하되, 부산 호텔 목표치는 별도로 검증합니다. <a href="https://hdl.handle.net/1813/71015" target="_blank" rel="noopener">출처</a></dd></div>
+                            </dl>
+                            <p class="note">제안 지표이며 현재 전환율·채널 실적은 내부 데이터로 산출합니다. 시안 속 요금(330,000원)은 예시입니다.</p>
+                            <a class="btn btn-line" href="https://www.figma.com/design/HizhAXZTILYfUvfYtBXs5Q/" target="_blank" rel="noopener" data-track="view_project_click" data-project-name="package_for_two" data-link-type="external">케이스스터디 보기 <span aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a>
+                        </div>
+                    </li>
+
+                    <!-- 03 NODE -->
+                    <li class="case">
+                        <div class="case-cover cover-cream" aria-hidden="true">
+                            <span class="case-no">03</span>
+                            <span class="case-mark">NODE<br><small>North Port</small></span>
+                        </div>
+                        <div class="case-body">
+                            <ul class="tags">
+                                <li class="tag tag-concept">콘셉트 시안</li>
+                            </ul>
+                            <h3 class="case-title">워터프론트 호텔 브랜드 웹사이트</h3>
+                            <p class="case-desc">부산 북항의 바다 위 체류 경험을 ‘Stay Above the Horizon’으로 정리하고, 객실·다이닝·이벤트에서 예약으로 이어지는 흐름을 설계했습니다.</p>
+                            <dl class="case-meta">
+                                <div><dt>한 일</dt><dd>브랜드 메시지 · 정보구조 · 객실과 경험 콘텐츠 · 반응형 구축</dd></div>
+                                <div><dt>퍼널</dt><dd>객실 2종(Tide Penthouse · Horizon Suite) → 다이닝·웰니스·이벤트 → 예약 버튼</dd></div>
+                            </dl>
+                            <p class="note">가상 호텔 브랜드이며, 사이트 안의 후기와 평점 배지는 시안용 예시입니다.</p>
+                            <a class="btn btn-line" href="https://mint-soyoung.github.io/node/" target="_blank" rel="noopener" data-track="view_project_click" data-project-name="node" data-link-type="external">사이트 보기 <span aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a>
+                        </div>
+                    </li>
+
+                    <!-- 04 BAIVERSE -->
+                    <li class="case">
+                        <div class="case-cover cover-subtle" aria-hidden="true">
+                            <span class="case-no">04</span>
+                            <span class="case-mark">BAIVERSE</span>
+                        </div>
+                        <div class="case-body">
+                            <ul class="tags">
+                                <li class="tag">기업 웹사이트</li>
+                            </ul>
+                            <h3 class="case-title">AI·미디어 기업 소개 웹사이트 기획·구축</h3>
+                            <p class="case-desc">부산의 AI·미디어 기업 BAIVERSE가 ‘AI와 디지털 기술로 미디어와 공공 서비스를 연결한다’는 메시지를 한 페이지에 담도록 기획하고 구축했습니다.</p>
+                            <dl class="case-meta">
+                                <div><dt>구성</dt><dd>주요 서비스 3종 → 협력 프로젝트 → 게시판 → 연혁 → 오시는 길</dd></div>
+                                <div><dt>구현</dt><dd>정적 원페이지 · Tailwind CSS · 바닐라 JS(모바일 메뉴, 약관 모달)</dd></div>
+                            </dl>
+                            <p class="note">회사 연혁과 협력 내용은 사이트 원문을 따르며, 성과 수치는 넣지 않았습니다.</p>
+                            <a class="btn btn-line" href="https://mint-soyoung.github.io/baiverse-site/" target="_blank" rel="noopener" data-track="view_project_click" data-project-name="baiverse" data-link-type="external">사이트 보기 <span aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Approach -->
+        <section class="section section-subtle" id="approach" aria-labelledby="approachTitle">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="eyebrow">Approach</p>
+                    <h2 id="approachTitle" class="section-title">일하는 방식</h2>
+                </div>
+                <ol class="steps">
+                    <li><span class="step-no">01</span><h3>브랜드</h3><p>숙소가 누구에게 어떤 하룻밤을 파는지 한 문장으로 정합니다.</p></li>
+                    <li><span class="step-no">02</span><h3>퍼널</h3><p>OTA에서 발견하고, 공식 채널에서 비교하고, 직접 예약하는 길을 설계합니다.</p></li>
+                    <li><span class="step-no">03</span><h3>구축</h3><p>웹사이트와 예약 화면을 직접 만들어 기획이 화면에서 끊기지 않게 합니다.</p></li>
+                    <li><span class="step-no">04</span><h3>측정</h3><p>전환율과 채널별 기여액을 나눠 보고, 확대할지 판정합니다.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Capabilities -->
+        <section class="section" id="capabilities" aria-labelledby="capTitle">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="eyebrow">Capabilities</p>
+                    <h2 id="capTitle" class="section-title">할 수 있는 일</h2>
+                </div>
+                <div class="caps">
+                    <div class="cap">
+                        <h3>브랜드 · Marcom</h3>
+                        <ul><li>숙박 브랜드 리빌</li><li>네이밍 · 콘셉트</li><li>캠페인 · 패키지 기획</li></ul>
                     </div>
-                    <div class="footer-col col-md-4">
-                        <h3>Around the Web</h3>
-                        <ul class="list-inline">
-                            <li>
-                                <a href="https://github.com/MINT-SOYOUNG" class="btn-social btn-outline" target="_blank" rel="noopener"><i class="fa fa-fw fa-github"></i><span class="sr-only">GitHub</span></a>
-                            </li>
-                        </ul>
+                    <div class="cap">
+                        <h3>채널 · D2C</h3>
+                        <ul><li>OTA · 직판 채널 설계</li><li>예약 전환 퍼널</li><li>수수료 · 기여액 분석</li></ul>
                     </div>
-                    <div class="footer-col col-md-4">
-                        <h3>Work</h3>
-                        <p>웹퍼블리싱 · 그래픽 디자인 · 영상 편집</p>
+                    <div class="cap">
+                        <h3>디지털 · AI</h3>
+                        <ul><li>웹 기획 · 반응형 구축</li><li>GA4 / GTM 이벤트 설계</li><li>AI 캠페인 시안 · 챗봇</li></ul>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="footer-below">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        Copyright &copy; 양소영 2026
-                    </div>
+        </section>
+
+        <!-- About -->
+        <section class="section section-navy" id="about" aria-labelledby="aboutTitle">
+            <div class="wrap about">
+                <div class="about-text">
+                    <p class="eyebrow">About</p>
+                    <h2 id="aboutTitle" class="section-title">About Eunice</h2>
+                    <p>호텔 마케팅과 객실영업을 약 20년 다뤄 왔습니다. 그 경험을 바탕으로 숙박 브랜드가 수수료에 덜 기대고 직접 고객을 만나는 구조를 만듭니다.</p>
+                    <p>부산에 기반을 두고, 일본어(JLPT 1급)로 인바운드 고객 커뮤니케이션도 다룹니다.</p>
                 </div>
+                <dl class="career">
+                    <div>
+                        <dt>2003.12 – 2021.06</dt>
+                        <dd><strong>(주)조선호텔앤리조트</strong><span>마케팅 · 객실영업</span></dd>
+                    </div>
+                    <div>
+                        <dt>1998.12 – 2002.06</dt>
+                        <dd><strong>코오롱글로텍(주) 호텔사업본부</strong><span>마케팅 · 객실영업</span></dd>
+                    </div>
+                    <div>
+                        <dt>Language</dt>
+                        <dd><strong>일본어 JLPT 1급</strong><span>한국어 · 일본어</span></dd>
+                    </div>
+                </dl>
             </div>
+        </section>
+
+        <!-- Archive -->
+        <section class="section" id="archive" aria-labelledby="archiveTitle">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="eyebrow">Earlier Work</p>
+                    <h2 id="archiveTitle" class="section-title">디자인 · 퍼블리싱 작업</h2>
+                </div>
+                <ul class="archive">
+                    <li>
+                        <img src="img/graphic_01.jpg" alt="마몽드 로즈워터 토너 상품 상세페이지 디자인" loading="lazy" width="600" height="600">
+                        <h3>마몽드 로즈워터 토너 상품 상세페이지</h3>
+                        <p>상품 상세페이지 디자인</p>
+                    </li>
+                    <li>
+                        <img src="img/graphic_02.jpg" alt="Northport 부산 북항 스테이 웹사이트의 데스크톱·모바일 화면" loading="lazy" width="600" height="600">
+                        <h3>Northport 부산 북항 스테이 웹사이트</h3>
+                        <p>브랜딩 · 반응형 웹 퍼블리싱 (모두의 창업 로컬트랙 2기)</p>
+                    </li>
+                    <li>
+                        <img src="img/graphic_03.jpg" alt="어두운 사진 위에 손글씨 문구를 얹은 SNS 콘텐츠 카드" loading="lazy" width="600" height="600">
+                        <h3>SNS 콘텐츠 카드 디자인</h3>
+                        <p>콘텐츠 이미지 디자인 · 개인 프로젝트</p>
+                    </li>
+                    <li>
+                        <img src="img/graphic_06.jpg" alt="STAYCRAFT 웰컴 키트의 워드마크, 키 태그, 카드" loading="lazy" width="600" height="600">
+                        <h3>STAYCRAFT 웰컴 패키지 브랜딩</h3>
+                        <p>브랜드 아이덴티티 · 패키지 디자인</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="section section-subtle" id="contact" aria-labelledby="contactTitle">
+            <div class="wrap contact">
+                <div class="contact-text">
+                    <p class="eyebrow">Contact</p>
+                    <h2 id="contactTitle" class="section-title">함께 이야기해요</h2>
+                    <p>숙박 브랜드, 직접예약, 호텔 마케팅 포지션에 관한 제안을 기다립니다.</p>
+                    <ul class="contact-links">
+                        <li><a href="mailto:bluehanavi@gmail.com" data-track="cta_contact_click" data-cta-location="contact_email">bluehanavi@gmail.com</a></li>
+                        <li><a href="https://github.com/MINT-SOYOUNG" target="_blank" rel="noopener">github.com/MINT-SOYOUNG</a></li>
+                    </ul>
+                    <button type="button" class="btn btn-ghost" data-chat-open="contact_section">AI 도우미에게 먼저 물어보기</button>
+                </div>
+
+                <form id="contactForm" class="contact-form" novalidate>
+                    <div class="field">
+                        <label for="cfName">이름</label>
+                        <input id="cfName" name="name" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="cfEmail">이메일</label>
+                        <input id="cfEmail" name="email" type="email" autocomplete="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="cfType">문의 유형</label>
+                        <select id="cfType" name="type">
+                            <option value="채용 제안">채용 제안</option>
+                            <option value="프로젝트">프로젝트</option>
+                            <option value="기타">기타</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="cfMessage">메시지</label>
+                        <textarea id="cfMessage" name="message" rows="5" required></textarea>
+                    </div>
+                    <p class="form-status" id="cfStatus" role="status" aria-live="polite"></p>
+                    <button type="submit" class="btn btn-primary" data-track="cta_contact_click" data-cta-location="contact_form">메일 보내기</button>
+                    <p class="form-hint">서버 없이 작성한 내용을 메일 앱으로 넘깁니다.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <p>© <span id="year">2026</span> 양소영 Eunice Yang</p>
+            <p>수치와 시안은 출처와 상태를 함께 표기합니다.</p>
         </div>
     </footer>
 
-    <!-- Scroll to Top Button (Only visible on small and extra-small screen sizes) -->
-    <div class="scroll-top page-scroll visible-xs visible-sm">
-        <a class="btn btn-primary" href="#page-top">
-            <i class="fa fa-chevron-up"></i>
-        </a>
-    </div>
-
-    <!-- AI 프로젝트 상담 도우미 (우측 하단 플로팅 챗봇) -->
+    <!-- AI 브랜드 상담 도우미 (우측 하단 플로팅 챗봇) -->
     <div id="ai-chat" class="ai-chat">
-        <button type="button" id="aiChatToggle" class="ai-chat-toggle" aria-expanded="false" aria-controls="aiChatPanel" aria-label="AI 프로젝트 상담 도우미 열기">
-            <i class="fa fa-comments" aria-hidden="true"></i>
+        <button type="button" id="aiChatToggle" class="ai-chat-toggle" aria-expanded="false" aria-controls="aiChatPanel" aria-label="AI 브랜드 상담 도우미 열기">
+            <svg class="ai-chat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
             <span class="ai-chat-toggle-label">AI 상담</span>
-            <span class="ai-chat-dot" aria-hidden="true"></span>
         </button>
 
-        <!-- 테마의 전역 section/header 스타일(padding 100px 등)을 피하려고 div로 구성했습니다 -->
-        <div id="aiChatPanel" class="ai-chat-panel" role="dialog" aria-modal="false" aria-labelledby="aiChatTitle">
+        <div id="aiChatPanel" class="ai-chat-panel" role="dialog" aria-modal="false" aria-labelledby="aiChatTitle" hidden>
             <div class="ai-chat-header">
-                <span class="ai-chat-avatar" aria-hidden="true"><i class="fa fa-commenting"></i></span>
                 <div class="ai-chat-id">
-                    <h2 id="aiChatTitle" class="ai-chat-title">AI 프로젝트 상담 도우미</h2>
-                    <p class="ai-chat-sub">디자이너 양소영 · 작업 문의 안내</p>
+                    <p id="aiChatTitle" class="ai-chat-title">AI 브랜드 상담 도우미</p>
+                    <p class="ai-chat-sub">호텔 마케터 양소영 · 프로젝트·협업 안내</p>
                 </div>
                 <button type="button" id="aiChatClose" class="ai-chat-close" aria-label="상담 창 닫기">
-                    <i class="fa fa-times" aria-hidden="true"></i>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6"/></svg>
                 </button>
             </div>
 
@@ -298,164 +359,19 @@
             <div id="aiChatQuick" class="ai-chat-quick" aria-label="빠른 질문"></div>
 
             <form id="aiChatForm" class="ai-chat-form" autocomplete="off">
-                <label class="sr-only" for="aiChatInput">상담 내용 입력</label>
-                <textarea id="aiChatInput" class="ai-chat-input" rows="1" maxlength="1000" placeholder="궁금한 점을 적어주세요"></textarea>
+                <label class="sr-only" for="aiChatInput">질문 입력</label>
+                <textarea id="aiChatInput" class="ai-chat-input" rows="1" maxlength="1000" placeholder="궁금한 점을 적어 주세요"></textarea>
                 <button type="submit" id="aiChatSend" class="ai-chat-send" aria-label="보내기">
-                    <i class="fa fa-paper-plane" aria-hidden="true"></i>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6-8-2z" fill="currentColor"/></svg>
                 </button>
             </form>
 
-            <p class="ai-chat-note">AI 안내 도우미입니다. 정확한 견적·일정은 상담 후 확정됩니다.</p>
+            <p class="ai-chat-note">AI 안내 도우미입니다. 경력·일정 등 세부 사항은 메일로 확인해 드립니다.</p>
         </div>
     </div>
 
-    <!-- Portfolio Modals -->
-    <div class="portfolio-modal modal fade" id="portfolioModal1" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>마몽드 로즈워터 토너<br>상품 상세페이지</h2>
-                            <hr class="star-primary">
-                            <img src="img/graphic_01.jpg" class="img-responsive img-centered" alt="마몽드 로즈워터 토너 상품 상세페이지">
-                            <p>로즈워터 토너의 진정·수분 컨셉을 살려 상단 비주얼과 카피, 성분 포인트, 구매 유도 버튼까지 한 흐름으로 구성한 상품 상세페이지 디자인입니다. 로즈 베이지 톤과 세리프 타이포그래피로 브랜드의 부드러운 결을 그대로 옮겼습니다.</p>
-                            <ul class="list-inline item-details">
-                                <li>Client:
-                                    <strong>마몽드</strong>
-                                </li>
-                                <li>Service:
-                                    <strong>상품 상세페이지 디자인</strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="portfolio-modal modal fade" id="portfolioModal2" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Northport<br>부산 북항 스테이 웹사이트</h2>
-                            <hr class="star-primary">
-                            <img src="img/graphic_02.jpg" class="img-responsive img-centered" alt="Northport 부산 북항 스테이 반응형 웹사이트">
-                            <p>부산 북항을 배경으로 한 스테이 브랜드 Northport의 첫 화면을 데스크톱과 모바일 두 화면으로 설계했습니다. 사진 위에 얹은 세리프 타이포그래피와 최소한의 예약 동선으로 조용한 럭셔리 무드를 살리고, 화면 폭에 따라 레이아웃이 자연스럽게 재배치되도록 퍼블리싱했습니다.</p>
-                            <ul class="list-inline item-details">
-                                <li>Client:
-                                    <strong>Northport (모두의 창업 로컬트랙 2기)</strong>
-                                </li>
-                                <li>Service:
-                                    <strong>브랜딩 · 반응형 웹 퍼블리싱</strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="portfolio-modal modal fade" id="portfolioModal3" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>SNS 콘텐츠 카드 디자인</h2>
-                            <hr class="star-primary">
-                            <img src="img/graphic_03.jpg" class="img-responsive img-centered" alt="SNS 콘텐츠 카드 디자인">
-                            <p>브랜드의 순간을 한 장의 카드로 담는 SNS 콘텐츠 이미지 작업입니다. 사진의 분위기를 살린 어두운 톤 위에 손글씨 타이포그래피로 메시지를 얹어, 피드에서 스크롤을 멈추게 하는 한 컷을 만드는 데 집중했습니다.</p>
-                            <ul class="list-inline item-details">
-                                <li>Client:
-                                    <strong>개인 프로젝트</strong>
-                                </li>
-                                <li>Service:
-                                    <strong>콘텐츠 이미지 디자인</strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="portfolio-modal modal fade" id="portfolioModal4" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>STAYCRAFT 웰컴 패키지 브랜딩</h2>
-                            <hr class="star-primary">
-                            <img src="img/graphic_06.jpg" class="img-responsive img-centered" alt="STAYCRAFT 웰컴 패키지 브랜딩">
-                            <p>체크인 순간에 건네는 웰컴 키트의 브랜드 그래픽입니다. 네이비와 캐멀, 크림으로 팔레트를 좁히고 워드마크·키 태그·카드에 같은 톤을 반복해, 브랜드가 손에 잡히는 경험으로 이어지도록 구성했습니다.</p>
-                            <ul class="list-inline item-details">
-                                <li>Client:
-                                    <strong>STAYCRAFT</strong>
-                                </li>
-                                <li>Service:
-                                    <strong>브랜드 아이덴티티 · 패키지 디자인</strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- jQuery -->
-    <script src="js/jquery.js"></script>
-
-    <!-- Bootstrap Core JavaScript -->
-    <script src="js/bootstrap.min.js"></script>
-
-    <!-- Plugin JavaScript -->
-    <script src="js/jquery.easing.min.js"></script>
-    <script src="js/classie.js"></script>
-    <script src="js/cbpAnimatedHeader.js"></script>
-
-    <!-- Contact Form JavaScript (서버 없이 메일 앱으로 전송) -->
-    <script src="js/jqBootstrapValidation.js"></script>
-    <script src="js/contact-mailto.js"></script>
-
-    <!-- Custom Theme JavaScript -->
-    <script src="js/freelancer.js"></script>
-
-    <!-- AI 프로젝트 상담 도우미 -->
+    <script src="js/analytics.js"></script>
+    <script src="js/site.js"></script>
     <script src="js/ai-chat.js"></script>
-
 </body>
-
 </html>
