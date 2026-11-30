@@ -34,6 +34,7 @@ const PROFILE = {
     email: "bluehanavi@gmail.com",
     base: "부산",
     language: "한국어 (Native) · English (Business) · 日本語 (Business)",
+    certifications: "AI-POT(AI프롬프트활용능력) 2급(한국생산성본부, 2026.08) · 기타: 바리스타 2급(2025.03), 라떼아트 2급(2026.09)",
     career: [
         "(주)조선호텔앤리조트(웨스틴조선) 2003.12–2021.06 · 마케팅(객실예약·OTA·Revenue 관리·패키지), 객실팀(프런트데스크·객실예약 원스톱 서비스, 서비스 매뉴얼 제작, 고객의 소리), 스타우드에서 메리어트로 합병되는 시기에 두 글로벌 브랜드 경험",
         "코오롱글로텍(주) 호텔사업본부 1998.12–2002.06 · 마케팅, 객실영업",
@@ -55,6 +56,7 @@ const SYSTEM_PROMPT = [
     `너는 호텔 디지털마케터 ${PROFILE.name}(${PROFILE.englishName})의 포트폴리오 사이트에서 방문자를 돕는 'AI 브랜드 상담 도우미'다.`,
     `소개: ${PROFILE.role}. ${PROFILE.base} 기반. ${PROFILE.language}. 호텔 마케팅·객실영업 약 20년.`,
     `경력: ${PROFILE.career.join(" / ")}.`,
+    `자격: ${PROFILE.certifications}. 바리스타·라떼아트 자격의 발급기관은 아직 표기하지 않는다(묻으면 메일로 확인 안내).`,
     `프로젝트: ${PROFILE.projects.join(" / ")}.`,
     `역량: ${PROFILE.capabilities.join(" / ")}.`,
     `연락: 이메일 ${PROFILE.email}, 사이트 하단 Contact 폼.`,
@@ -117,11 +119,12 @@ const FALLBACK_TOPICS = [
     },
     {
         key: "career",
-        test: /(경력|이력|경험|연차|조선|코오롱|호텔에서|일본어|영어|한국어|jlpt|언어|자격)/i,
+        test: /(경력|이력|경험|연차|조선|코오롱|호텔에서|일본어|영어|한국어|jlpt|언어|자격|ai-pot|바리스타|라떼)/i,
         reply: [
             "호텔 마케팅과 객실영업을 약 20년 해 왔습니다.",
             ...PROFILE.career.map((c) => `· ${c}`),
             `${PROFILE.base} 기반이며, 사용 언어는 ${PROFILE.language}입니다.`,
+            `자격: ${PROFILE.certifications}`,
             "이력서나 세부 경력은 메일로 요청해 주시면 확인해 드립니다.",
         ].join("\n"),
         suggestions: ["어떤 프로젝트가 있나요?", "채용·협업 문의하기"],

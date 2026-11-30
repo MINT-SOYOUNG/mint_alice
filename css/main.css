@@ -467,3 +467,5 @@ ul, ol { list-style: none; }
     .cs-next-title { font-size: 22px; }
     .case-more { margin-left: 0; margin-top: 8px; }
 }
+.teach-cert { margin-top: 16px; font-size: 14px; color: var(--text-secondary); }
+.teach-cert strong { font-weight: 500; color: var(--text-primary); margin-right: 6px; }
