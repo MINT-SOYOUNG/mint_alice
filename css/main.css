@@ -478,3 +478,20 @@ ul, ol { list-style: none; }
 .tool-groups dt { font-size: 13px; padding-top: 2px; opacity: .7; }
 .section-navy .tools img { filter: brightness(0) invert(1); }
 @media (max-width: 768px) { .tool-groups > div { grid-template-columns: 1fr; gap: 4px; } }
+.archive .archive-note { margin-top: 6px; font-size: 12px; opacity: .8; }
+/* Earlier Work 상세 */
+.cs-cover-img img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--border-subtle); }
+.cs-body:has(.cs-shots) { max-width: none; }
+.cs-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.cs-shots img { width: 100%; aspect-ratio: 1 / 2; object-fit: cover; object-position: top; border: 1px solid var(--border-subtle); box-shadow: 0 12px 32px rgba(20, 36, 56, .12); }
+.cs-shots figcaption { margin-top: 14px; display: grid; gap: 4px; }
+.cs-shots .cs-step { font-size: 12px; letter-spacing: .12em; color: var(--text-secondary); }
+.cs-shots strong { font-family: var(--font-serif); font-weight: 500; font-size: 18px; }
+.cs-shots figcaption span:last-child { font-size: 14px; color: var(--text-secondary); }
+.cs-swatches { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px; }
+.cs-swatches li { display: grid; gap: 6px; font-size: 13px; }
+.cs-swatch { display: block; width: 72px; height: 72px; border: 1px solid var(--border-subtle); }
+.cs-swatch-label { color: var(--text-secondary); }
+@media (max-width: 768px) {
+    .cs-shots { grid-template-columns: 1fr; gap: 40px; max-width: 360px; }
+}

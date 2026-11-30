@@ -4,7 +4,8 @@
 
 내용을 고치려면 아래 PROJECTS 안의 글만 바꾸고 이 파일을 실행하세요.
     python3 tools/build_work.py
-work/ 폴더의 HTML 4개가 다시 만들어집니다. (서버·빌드 도구 없이 정적 HTML)
+work/ 폴더의 Selected Work 상세 4개와 Earlier Work 상세(ARCHIVE)가 다시 만들어집니다.
+(서버·빌드 도구 없이 정적 HTML)
 """
 import html
 import os
@@ -83,8 +84,8 @@ PROJECTS = [
         "track": "node",
         "mark": "NODE<br><small>North Port</small>",
         "cover": "cover-cream",
-        "title": "워터프론트 호텔 브랜드 웹사이트",
-        "summary": "부산 북항 워터프론트 호텔을 ‘Stay Above the Horizon’으로 정의하고, 객실·경험에서 예약으로 이어지는 웹사이트를 설계한 콘셉트입니다.",
+        "title": "NODE 북항 · 호텔 브랜드 & 예약 퍼널 설계",
+        "summary": "부산 북항의 가상 호텔 NODE를 ‘Stay Above the Horizon’으로 정의하고, 객실·경험에서 예약으로 이어지는 퍼널을 설계한 콘셉트입니다.",
         "tags": [("concept", "콘셉트 시안")],
         "meta": [("성격", "콘셉트 시안 (가상 호텔 브랜드)"), ("기간", "2026.05")],
         "tools": ["Framer", "Figma"],
@@ -340,12 +341,112 @@ def page(p, idx):
     return head(p) + HEADER + body + FOOTER
 
 
+# ---------------------------------------------------------------------------
+# Earlier Work 상세 페이지 (Selected Work 순서·번호와 분리)
+# ---------------------------------------------------------------------------
+ARCHIVE = [
+    {
+        "slug": "vista-lumina-ux",
+        "track": "vista_lumina_ux",
+        "title": "VISTA LUMINA HOTEL UX",
+        "summary": "해외 럭셔리 호텔을 벤치마킹해 가상 호텔 브랜드 ‘비스타루미나’를 만들고, 예약 온보딩 3화면과 스타일가이드를 설계한 학습 작업입니다. 네이밍과 로고도 직접 디자인했습니다.",
+        "cover_img": "graphic_vista-lumina",
+        "cover_alt": "VISTA LUMINA 온보딩 3화면: 가치, 기능, 시작",
+        "tags": [("", "교육 과정 작업 · 수료 발표"), ("concept", "가상 호텔 브랜드")],
+        "meta": [("성격", "AI 활용 웹디자인 양성과정(사하여성새로일하기센터) 수료식 발표 작업"), ("시기", "2026.04"), ("한 일", "가상 브랜드 네이밍 · 로고 · 온보딩 화면 · 스타일가이드")],
+        "tools": ["Figma"],
+        "brief": "서울을 무대로 한 가상 호텔 브랜드의 시나리오를 쓰고, 예약 전환을 목표로 사용자 여정을 나눠 온보딩과 스타일가이드를 설계했습니다.",
+        "journey": ["가치", "기능", "시작"],
+        "journey_note": "온보딩 세 화면이 각각 브랜드 첫인상 → 호텔 탐색 → 예약 시작을 맡습니다.",
+        "screens": [
+            ("value", "가치", "브랜드 첫인상", "VL 로고와 호텔 건물 사진으로 브랜드의 분위기를 먼저 보여 주고, 다음 화면으로 넘깁니다."),
+            ("feature", "기능", "Discover Your Experience", "당신만의 방식으로 호텔을 탐색하세요. 객실·다이닝 경험을 하나의 흐름으로 연결하고, 원하는 옵션을 저장합니다."),
+            ("start", "시작", "Begin Your Stay", "당신의 여정을 지금 시작하세요. 예약으로 넘어가는 마지막 화면입니다."),
+        ],
+        "colors": [("Main", "#0B0B0B"), ("Sub", "#6B6B6B"), ("Sub", "#1F3A2E"), ("Sub", "#EAE3D9")],
+        "mood": "Luxury · Living · Dynamic",
+        "honest": "실제 호텔과 관계없는 가상 브랜드입니다. 교육 과정에서 만든 학습 작업이며 성과 수치는 없습니다. 화면 속 이미지: AI 생성 및 스톡 이미지 활용.",
+    },
+]
+
+
+def picture(base, alt, sizes, cls="", eager=False):
+    load = "" if eager else ' loading="lazy"'
+    c = f' class="{cls}"' if cls else ""
+    return (
+        f'<picture><source type="image/webp" srcset="../img/{base}-600.webp 600w, ../img/{base}-1200.webp 1200w" sizes="{sizes}">'
+        f'<img{c} src="../img/{base}-600.jpg" srcset="../img/{base}-600.jpg 600w, ../img/{base}-1200.jpg 1200w" sizes="{sizes}" alt="{esc(alt)}" width="600" height="600"{load}></picture>'
+    )
+
+
+def archive_page(p):
+    tag_cls = {"live": "tag tag-live", "concept": "tag tag-concept", "": "tag"}
+    tags = "".join(f'<li class="{tag_cls[k]}">{esc(v)}</li>' for k, v in p["tags"])
+    meta = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in p["meta"])
+    meta += f"<div><dt>도구</dt><dd>{tools_html(p['tools'])}</dd></div>"
+
+    secs = [section(1, "과제", f"<p>{esc(p['brief'])}</p>")]
+    flow = "".join(f"<li>{esc(s)}</li>" for s in p["journey"])
+    secs.append(section(2, "사용자 여정", f'<p class="cs-label">온보딩 흐름</p><ol class="flow">{flow}</ol><p class="cs-small">{esc(p["journey_note"])}</p>'))
+
+    shots = "".join(
+        f'<li><figure><picture><source type="image/webp" srcset="../img/vista-lumina-{k}.webp"><img src="../img/vista-lumina-{k}.jpg" alt="{esc(step)} 화면: {esc(head_)}" width="600" height="1200" loading="lazy"></picture>'
+        f'<figcaption><span class="cs-step">{i + 1:02d} · {esc(step)}</span><strong>{esc(head_)}</strong><span>{esc(desc)}</span></figcaption></figure></li>'
+        for i, (k, step, head_, desc) in enumerate(p["screens"])
+    )
+    secs.append(section(3, "온보딩 3화면", f'<ol class="cs-shots">{shots}</ol>'))
+
+    sw = "".join(
+        f'<li><span class="cs-swatch" style="background:{c}"></span><span class="cs-swatch-label">{esc(k)}</span><code>{esc(c)}</code></li>'
+        for k, c in p["colors"]
+    )
+    secs.append(section(4, "스타일가이드", f'<ul class="cs-swatches">{sw}</ul><dl class="cs-kv"><div><dt>무드보드</dt><dd>{esc(p["mood"])}</dd></div></dl>'))
+
+    body = f"""
+    <main id="main">
+        <article>
+            <header class="cs-cover">
+                <div class="wrap">
+                    <p class="eyebrow"><a href="../index.html#archive">Earlier Work</a></p>
+                    <div class="cs-cover-grid">
+                        <div>
+                            <ul class="tags">{tags}</ul>
+                            <h1 class="cs-title">{esc(p['title'])}</h1>
+                            <p class="hero-lead">{esc(p['summary'])}</p>
+                        </div>
+                        <div class="cs-cover-img">{picture(p['cover_img'], p['cover_alt'], "(max-width: 768px) 100vw, 400px", eager=True)}</div>
+                    </div>
+                    <dl class="case-meta cs-meta">{meta}</dl>
+                </div>
+            </header>
+
+            <div class="wrap cs-content">{''.join(secs)}
+
+                <aside class="cs-honest" aria-label="표기 안내">
+                    <p>{esc(p['honest'])}</p>
+                </aside>
+                <div class="cs-actions">
+                    <a class="btn btn-line" href="../index.html#archive">다른 작업 보기</a>
+                    <a class="btn btn-primary" href="../index.html#contact" data-track="cta_contact_click" data-cta-location="work_{p['track']}">문의하기</a>
+                </div>
+            </div>
+        </article>
+    </main>
+"""
+    return head(p) + HEADER.replace('href="../index.html#work" aria-current="true"', 'href="../index.html#work"') + body + FOOTER
+
+
 def main():
     os.makedirs(os.path.join(ROOT, "work"), exist_ok=True)
     for i, p in enumerate(PROJECTS):
         path = os.path.join(ROOT, "work", f"{p['slug']}.html")
         with open(path, "w", encoding="utf-8") as f:
             f.write(page(p, i))
+        print("wrote", os.path.relpath(path, ROOT))
+    for p in ARCHIVE:
+        path = os.path.join(ROOT, "work", f"{p['slug']}.html")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(archive_page(p))
         print("wrote", os.path.relpath(path, ROOT))
 
 
