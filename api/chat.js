@@ -33,7 +33,7 @@ const PROFILE = {
     role: "호텔 디지털마케터 · 숙박 브랜드 전략가",
     email: "bluehanavi@gmail.com",
     base: "부산",
-    language: "일본어 JLPT 1급",
+    language: "한국어 · 日本語 · English",
     career: [
         "(주)조선호텔앤리조트 2003.12–2021.06 · 마케팅, 객실영업",
         "코오롱글로텍(주) 호텔사업본부 1998.12–2002.06 · 마케팅, 객실영업",
@@ -117,11 +117,11 @@ const FALLBACK_TOPICS = [
     },
     {
         key: "career",
-        test: /(경력|이력|경험|연차|조선|코오롱|호텔에서|일본어|jlpt|언어|자격)/i,
+        test: /(경력|이력|경험|연차|조선|코오롱|호텔에서|일본어|영어|한국어|jlpt|언어|자격)/i,
         reply: [
             "호텔 마케팅과 객실영업을 약 20년 해 왔습니다.",
             ...PROFILE.career.map((c) => `· ${c}`),
-            `${PROFILE.base}에 기반을 두고 있고, ${PROFILE.language}입니다.`,
+            `${PROFILE.base} 기반이며, 사용 언어는 ${PROFILE.language}입니다.`,
             "이력서나 세부 경력은 메일로 요청해 주시면 확인해 드립니다.",
         ].join("\n"),
         suggestions: ["어떤 프로젝트가 있나요?", "채용·협업 문의하기"],
