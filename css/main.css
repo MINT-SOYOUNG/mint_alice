@@ -187,6 +187,8 @@ ul, ol { list-style: none; }
 .career-detail { margin-top: 12px; }
 .career-detail li { position: relative; padding-left: 14px; font-size: 14px; line-height: 1.7; color: rgba(255, 255, 255, .78); }
 .career-detail li + li { margin-top: 6px; }
+.career-detail + strong { margin-top: 18px; }
+.career a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .career-detail li::before { content: ""; position: absolute; left: 0; top: .8em; width: 6px; height: 1px; background: rgba(255, 255, 255, .5); }
 
 /* ---------- Archive ---------- */

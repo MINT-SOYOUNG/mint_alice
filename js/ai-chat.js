@@ -68,15 +68,18 @@
             suggestions: ["직접예약 퍼널은 어떻게 설계하나요?", "채용·협업 문의하기"]
         },
         {
-            test: /(경력|이력|경험|연차|조선|코오롱|호텔에서|일본어|영어|한국어|jlpt|언어|자격|ai-pot|바리스타|라떼|도구|툴|tool|피그마|figma|프레이머|framer|포토샵|일러스트|애프터|에프터|프리미어|캡컷|미드저니|opera|오페라|pms|엑스트라넷|extranet|ota)/i,
+            test: /(경력|이력|경험|연차|조선|코오롱|호텔에서|일본어|영어|한국어|jlpt|언어|자격|ai-pot|바리스타|라떼|도구|툴|tool|피그마|figma|프레이머|framer|포토샵|일러스트|애프터|에프터|프리미어|캡컷|미드저니|opera|오페라|pms|엑스트라넷|extranet|ota|학력|대학|동아|교육|수료|호주|케언즈|cairns|snc|webflow|웹플로우|cafe24|카페24|html|javascript|자바스크립트)/i,
             reply: [
-                "호텔 마케팅과 객실영업을 약 20년 해 왔습니다.",
-                "· (주)조선호텔앤리조트(웨스틴조선, Marriott International 계열) 2003.12 – 2021.06 · 마케팅(객실예약·OTA·Revenue 관리·패키지), 객실팀(프런트데스크·객실예약 원스톱 서비스, 서비스 매뉴얼 제작, 고객의 소리)",
+                "호텔 마케팅과 객실영업을 20년 넘게 해 왔습니다.",
+                "· (주)조선호텔앤리조트(웨스틴조선, Marriott International 계열) 2003.12 – 2021.06 · 객실팀 프런트데스크 매니저(2020.12 – 2021.06), 마케팅팀(2011.10 – 2020.11: Reservation & Revenue Management, OTA 채널관리, 패키지 상품 기획, CRM, 경쟁사 분석), 객실팀(2003.12 – 2011.09: 프런트데스크, 객실예약 원스톱 서비스, CRO, 서비스 매뉴얼 제작, 고객의 소리. 조선비치호텔에서 시작)",
                 "· 스타우드에서 메리어트로 합병되는 시기에 두 글로벌 브랜드를 경험했습니다.",
-                "· 코오롱글로텍(주) 호텔사업본부 1998.12 – 2002.06 · 마케팅, 객실영업",
+                "· Hotel International Cairns(호주) 2002.09 – 2003.08 · 식음료 파트 근무, 영어 연수",
+                "· 코오롱글로텍(주) 호텔사업본부 1998.12 – 2002.05 · 서울 마케팅팀 판촉 Sales Manager, 코오롱호텔 경주 객실예약",
                 "부산 기반이며, 사용 언어는 한국어 (Native) · English (Business) · 日本語 (Business)입니다.",
+                "학력: 동아대학교 일어일문학과 1994.03 – 1999.02 졸업",
+                "교육: AI 활용 웹디자인 양성과정(사하여성인력개발센터, 2026.03 – 05) · K-디지털 반응형 웹디자인&웹퍼블리셔(부산IT교육센터, 2024.02 – 08, 팀 프로젝트 SNC 홈페이지 리뉴얼: 6인, 기획서·메인/서브 페이지 담당, 멘토 업체가 팀 작업 결과물을 홈페이지에 반영)",
                 "자격: AI-POT(AI프롬프트활용능력) 2급(한국생산성본부, 2026.08) · 기타: 바리스타 2급(2025.03), 라떼아트 2급(2026.09)",
-                "다루는 도구: 호텔 시스템: OPERA PMS, OTA 엑스트라넷(국내·해외 채널 운영) / 디자인·웹: Figma, Framer, VS Code / 이미지·영상: Photoshop, Illustrator, After Effects, Premiere Pro, CapCut / AI: Claude, ChatGPT, Midjourney",
+                "다루는 도구: 호텔 시스템: OPERA PMS, OTA 엑스트라넷(국내·해외 채널 운영) / 디자인·웹: Figma, Framer, Webflow, HTML/CSS, JavaScript, VS Code, Cafe24 / 이미지·영상: Photoshop, Illustrator, After Effects, Premiere Pro, CapCut / AI: Claude, ChatGPT, Midjourney",
                 "이력서나 세부 경력은 메일로 요청해 주시면 확인해 드립니다."
             ].join("\n"),
             suggestions: ["어떤 프로젝트가 있나요?", "채용·협업 문의하기"]

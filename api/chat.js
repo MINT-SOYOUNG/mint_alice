@@ -34,11 +34,14 @@ const PROFILE = {
     email: "bluehanavi@gmail.com",
     base: "부산",
     language: "한국어 (Native) · English (Business) · 日本語 (Business)",
-    tools: "호텔 시스템: OPERA PMS, OTA 엑스트라넷(국내·해외 채널 운영) / 디자인·웹: Figma, Framer, VS Code / 이미지·영상: Photoshop, Illustrator, After Effects, Premiere Pro, CapCut / AI: Claude, ChatGPT, Midjourney",
+    tools: "호텔 시스템: OPERA PMS, OTA 엑스트라넷(국내·해외 채널 운영) / 디자인·웹: Figma, Framer, Webflow, HTML/CSS, JavaScript, VS Code, Cafe24 / 이미지·영상: Photoshop, Illustrator, After Effects, Premiere Pro, CapCut / AI: Claude, ChatGPT, Midjourney",
     certifications: "AI-POT(AI프롬프트활용능력) 2급(한국생산성본부, 2026.08) · 기타: 바리스타 2급(2025.03), 라떼아트 2급(2026.09)",
+    education: "동아대학교 일어일문학과 1994.03–1999.02 졸업",
+    training: "AI 활용 웹디자인 양성과정(사하여성인력개발센터, 2026.03–05: Figma·Framer·Webflow, Claude Code 기반 SNS 자동화, 업체 실습) / K-디지털 반응형 웹디자인&웹퍼블리셔(부산인재개발원 부산IT교육센터, 2024.02–08: 팀 프로젝트 SNC 홈페이지 리뉴얼 — 6인, 기획서·메인/서브 페이지 담당, 멘토 업체가 팀 작업 결과물을 홈페이지에 반영, http://snckr.com/)",
     career: [
-        "(주)조선호텔앤리조트(웨스틴조선, Marriott International 계열) 2003.12–2021.06 · 마케팅(객실예약·OTA·Revenue 관리·패키지), 객실팀(프런트데스크·객실예약 원스톱 서비스, 서비스 매뉴얼 제작, 고객의 소리), 스타우드에서 메리어트로 합병되는 시기에 두 글로벌 브랜드 경험",
-        "코오롱글로텍(주) 호텔사업본부 1998.12–2002.06 · 마케팅, 객실영업",
+        "(주)조선호텔앤리조트(웨스틴조선, Marriott International 계열) 2003.12–2021.06 · 객실팀 프런트데스크 매니저(2020.12–2021.06), 마케팅팀(2011.10–2020.11: Reservation & Revenue Management, OTA 채널관리, 패키지 상품 기획, CRM, 경쟁사 분석), 객실팀(2003.12–2011.09: 프런트데스크, 객실예약 원스톱 서비스, CRO, 서비스 매뉴얼 제작, 고객의 소리; 조선비치호텔 2003.12–2006.01에서 시작), 스타우드에서 메리어트로 합병되는 시기에 두 글로벌 브랜드 경험",
+        "Hotel International Cairns(호주) 2002.09–2003.08 · 식음료 파트 근무, 영어 연수",
+        "코오롱글로텍(주) 호텔사업본부 1998.12–2002.05 · 서울 마케팅팀 판촉 Sales Manager(1999.06–2002.05), 코오롱호텔 경주 객실예약(1998.12–1999.05)",
     ],
     projects: [
         "STAYCRAFT — 예비창업팀(모두의 창업 2기 1차 합격, 2차 심사 대기, 3인 공동 운영 중 기획 전담)의 소형 숙소 브랜드 런칭 서비스 사이트. 서비스 포지셔닝, 패키지 구조·가격, OTA 수수료 계산기, 상담 신청 퍼널. 예시 숙소(여울채, 물비늘 스테이)는 가상 콘셉트이며 실제 납품 사례가 아님",
@@ -55,8 +58,10 @@ const PROFILE = {
 
 const SYSTEM_PROMPT = [
     `너는 호텔 디지털마케터 ${PROFILE.name}(${PROFILE.englishName})의 포트폴리오 사이트에서 방문자를 돕는 'AI 브랜드 상담 도우미'다.`,
-    `소개: ${PROFILE.role}. ${PROFILE.base} 기반. ${PROFILE.language}. 호텔 마케팅·객실영업 약 20년.`,
+    `소개: ${PROFILE.role}. ${PROFILE.base} 기반. ${PROFILE.language}. 호텔 마케팅·객실영업 20년 이상.`,
     `경력: ${PROFILE.career.join(" / ")}.`,
+    `학력: ${PROFILE.education}.`,
+    `교육: ${PROFILE.training}. 교육 과정은 디지털 실무 역량의 근거로만 소개하고 디자이너 전향처럼 말하지 않는다.`,
     `다루는 도구: ${PROFILE.tools}. 도구별 숙련도는 표기하지 않는다.`,
     `자격: ${PROFILE.certifications}. 바리스타·라떼아트 자격의 발급기관은 아직 표기하지 않는다(묻으면 메일로 확인 안내).`,
     `프로젝트: ${PROFILE.projects.join(" / ")}.`,
@@ -121,11 +126,13 @@ const FALLBACK_TOPICS = [
     },
     {
         key: "career",
-        test: /(경력|이력|경험|연차|조선|코오롱|호텔에서|일본어|영어|한국어|jlpt|언어|자격|ai-pot|바리스타|라떼|도구|툴|tool|피그마|figma|프레이머|framer|포토샵|일러스트|애프터|에프터|프리미어|캡컷|미드저니|opera|오페라|pms|엑스트라넷|extranet|ota)/i,
+        test: /(경력|이력|경험|연차|조선|코오롱|호텔에서|일본어|영어|한국어|jlpt|언어|자격|ai-pot|바리스타|라떼|도구|툴|tool|피그마|figma|프레이머|framer|포토샵|일러스트|애프터|에프터|프리미어|캡컷|미드저니|opera|오페라|pms|엑스트라넷|extranet|ota|학력|대학|동아|교육|수료|호주|케언즈|cairns|snc|webflow|웹플로우|cafe24|카페24|html|javascript|자바스크립트)/i,
         reply: [
-            "호텔 마케팅과 객실영업을 약 20년 해 왔습니다.",
+            "호텔 마케팅과 객실영업을 20년 넘게 해 왔습니다.",
             ...PROFILE.career.map((c) => `· ${c}`),
             `${PROFILE.base} 기반이며, 사용 언어는 ${PROFILE.language}입니다.`,
+            `학력: ${PROFILE.education}`,
+            `교육: ${PROFILE.training}`,
             `자격: ${PROFILE.certifications}`,
             `다루는 도구: ${PROFILE.tools}`,
             "이력서나 세부 경력은 메일로 요청해 주시면 확인해 드립니다.",
