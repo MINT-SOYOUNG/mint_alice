@@ -483,7 +483,7 @@ ul, ol { list-style: none; }
 .cs-cover-img img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--border-subtle); }
 .cs-body:has(.cs-shots) { max-width: none; }
 .cs-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-.cs-shots img { width: 100%; aspect-ratio: 600 / 1140; object-fit: cover; object-position: top; border: 1px solid var(--border-subtle); box-shadow: 0 12px 32px rgba(20, 36, 56, .12); }
+.cs-shots img { width: 100%; aspect-ratio: 1 / 2; object-fit: cover; object-position: top; border: 1px solid var(--border-subtle); box-shadow: 0 12px 32px rgba(20, 36, 56, .12); }
 .cs-shots figcaption { margin-top: 14px; display: grid; gap: 4px; }
 .cs-shots .cs-step { font-size: 12px; letter-spacing: .12em; color: var(--text-secondary); }
 .cs-shots strong { font-family: var(--font-serif); font-weight: 500; font-size: 18px; }

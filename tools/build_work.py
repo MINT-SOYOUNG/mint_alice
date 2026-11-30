@@ -346,26 +346,26 @@ def page(p, idx):
 # ---------------------------------------------------------------------------
 ARCHIVE = [
     {
-        "slug": "rosewood-ux",
-        "track": "rosewood_ux",
-        "title": "ROSEWOOD SEOUL HOTEL UX",
-        "summary": "해외 로즈우드 호텔을 벤치마킹해 서울의 가상 시나리오를 세우고, 예약 온보딩 3화면과 스타일가이드를 설계한 학습 작업입니다. 로고는 직접 새로 디자인했습니다.",
-        "cover_img": "graphic_rosewood",
-        "cover_alt": "ROSEWOOD SEOUL HOTEL UX 발표 장표의 온보딩 3화면과 스타일가이드",
-        "tags": [("", "교육 과정 작업 · 수료 발표"), ("concept", "비공식 개인 콘셉트")],
-        "meta": [("성격", "AI 활용 웹디자인 양성과정(사하여성새로일하기센터) 수료식 발표 작업"), ("시기", "2026.04")],
+        "slug": "vista-lumina-ux",
+        "track": "vista_lumina_ux",
+        "title": "VISTA LUMINA HOTEL UX",
+        "summary": "해외 럭셔리 호텔을 벤치마킹해 가상 호텔 브랜드 ‘비스타루미나’를 만들고, 예약 온보딩 3화면과 스타일가이드를 설계한 학습 작업입니다. 네이밍과 로고도 직접 디자인했습니다.",
+        "cover_img": "graphic_vista-lumina",
+        "cover_alt": "VISTA LUMINA 온보딩 3화면: 가치, 기능, 시작",
+        "tags": [("", "교육 과정 작업 · 수료 발표"), ("concept", "가상 호텔 브랜드")],
+        "meta": [("성격", "AI 활용 웹디자인 양성과정(사하여성새로일하기센터) 수료식 발표 작업"), ("시기", "2026.04"), ("한 일", "가상 브랜드 네이밍 · 로고 · 온보딩 화면 · 스타일가이드")],
         "tools": ["Figma"],
-        "brief": "서울을 무대로 한 가상 시나리오를 쓰고, 예약 전환을 목표로 사용자 여정을 나눠 온보딩과 스타일가이드를 설계했습니다.",
+        "brief": "서울을 무대로 한 가상 호텔 브랜드의 시나리오를 쓰고, 예약 전환을 목표로 사용자 여정을 나눠 온보딩과 스타일가이드를 설계했습니다.",
         "journey": ["가치", "기능", "시작"],
-        "journey_note": "온보딩 세 화면이 각각 브랜드 가치 → 호텔 탐색 기능 → 예약 시작을 맡고, 화면마다 다음 단계 버튼으로 이어집니다.",
+        "journey_note": "온보딩 세 화면이 각각 브랜드 첫인상 → 호텔 탐색 → 예약 시작을 맡습니다.",
         "screens": [
-            ("value", "가치", "A New Standard of Luxury", "럭셔리의 새로운 기준을 첫 화면에서 전합니다."),
-            ("feature", "기능", "Discover Your Experience", "당신만의 방식으로 호텔을 탐색하세요. 객실·다이닝 등 호텔 경험을 둘러보게 합니다."),
+            ("value", "가치", "브랜드 첫인상", "VL 로고와 호텔 건물 사진으로 브랜드의 분위기를 먼저 보여 주고, 다음 화면으로 넘깁니다."),
+            ("feature", "기능", "Discover Your Experience", "당신만의 방식으로 호텔을 탐색하세요. 객실·다이닝 경험을 하나의 흐름으로 연결하고, 원하는 옵션을 저장합니다."),
             ("start", "시작", "Begin Your Stay", "당신의 여정을 지금 시작하세요. 예약으로 넘어가는 마지막 화면입니다."),
         ],
         "colors": [("Main", "#0B0B0B"), ("Sub", "#6B6B6B"), ("Sub", "#1F3A2E"), ("Sub", "#EAE3D9")],
         "mood": "Luxury · Living · Dynamic",
-        "honest": "로즈우드 호텔과 무관한 비공식 개인 콘셉트입니다. 교육 과정에서 만든 학습 작업이며 성과 수치는 없습니다.",
+        "honest": "실제 호텔과 관계없는 가상 브랜드입니다. 교육 과정에서 만든 학습 작업이며 성과 수치는 없습니다. 화면 속 이미지: AI 생성 및 스톡 이미지 활용.",
     },
 ]
 
@@ -390,7 +390,7 @@ def archive_page(p):
     secs.append(section(2, "사용자 여정", f'<p class="cs-label">온보딩 흐름</p><ol class="flow">{flow}</ol><p class="cs-small">{esc(p["journey_note"])}</p>'))
 
     shots = "".join(
-        f'<li><figure><picture><source type="image/webp" srcset="../img/rosewood-{k}.webp"><img src="../img/rosewood-{k}.jpg" alt="{esc(step)} 화면: {esc(head_)}" width="600" height="1140" loading="lazy"></picture>'
+        f'<li><figure><picture><source type="image/webp" srcset="../img/vista-lumina-{k}.webp"><img src="../img/vista-lumina-{k}.jpg" alt="{esc(step)} 화면: {esc(head_)}" width="600" height="1200" loading="lazy"></picture>'
         f'<figcaption><span class="cs-step">{i + 1:02d} · {esc(step)}</span><strong>{esc(head_)}</strong><span>{esc(desc)}</span></figcaption></figure></li>'
         for i, (k, step, head_, desc) in enumerate(p["screens"])
     )
