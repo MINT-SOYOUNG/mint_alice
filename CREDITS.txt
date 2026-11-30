@@ -10,3 +10,8 @@ Tool logos (img/tools/*.svg)
   Shapes and proportions unchanged; only the fill color is set to navy #142438.
 - Trademarks belong to their owners (Anthropic, Figma, Framer). Used only to name the tools used in each project.
 - ChatGPT, VS Code, Photoshop, Illustrator are shown as text only: Simple Icons does not ship these marks, and no logo file was added without checking each brand's usage terms.
+
+Profile images (img/profile/)
+- eunice-photo-*: 본인 프로필 사진(본인 제공). 4:5로 자르고 웹용으로 줄임.
+- eunice-watercolor-*: 본인 제공 수채화풍 초상 일러스트(AI 생성). About에 사용. 4:5로 자르고 웹용으로 줄임.
+- eunice-cafe-*: 본인 제공 카페 일러스트(AI 생성). 강의 이력 페이지에 사용. 4:5로 자르고 웹용으로 줄임.
