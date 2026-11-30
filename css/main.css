@@ -184,6 +184,10 @@ ul, ol { list-style: none; }
 .career dt { font-size: 13px; letter-spacing: .06em; color: rgba(255, 255, 255, .6); padding-top: 3px; }
 .career strong { display: block; font-weight: 500; }
 .career span { font-size: 14px; color: rgba(255, 255, 255, .7); }
+.career-detail { margin-top: 12px; }
+.career-detail li { position: relative; padding-left: 14px; font-size: 14px; line-height: 1.7; color: rgba(255, 255, 255, .78); }
+.career-detail li + li { margin-top: 6px; }
+.career-detail li::before { content: ""; position: absolute; left: 0; top: .8em; width: 6px; height: 1px; background: rgba(255, 255, 255, .5); }
 
 /* ---------- Archive ---------- */
 .archive { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
