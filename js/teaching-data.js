@@ -11,17 +11,16 @@
  *   title    : 강의 이름                 예) "시니어 대상 AI 활용 강의"
  *   place    : 장소·기관 (모르면 "")      예) "사하여성센터"
  *   audience : 대상 (모르면 "")           예) "시니어"
+ *   period   : 기간 (모르면 "")           예) "2026.03 – 2026.10"
  *   note     : 한 줄 설명 (없으면 "")
  *   upcoming : 예정된 강의면 true → '예정' 표시
  *   draft    : true 면 화면에 나오지 않습니다. 확인이 끝나면 지우거나 false 로 바꾸세요.
  */
 window.TEACHING = [
-    { year: 2027, title: "시니어 대상 AI 활용 강의", place: "사하여성센터", audience: "시니어", note: "", upcoming: true },
-    { year: 2026, title: "시니어 대상 AI 활용 강의", place: "사하여성센터", audience: "시니어", note: "" },
-    { year: 2026, title: "초등학생 대상 디지털 그림 수업", place: "", audience: "초등학생", note: "" },
-
-    // 확인 필요: 연도·장소·대상을 채운 뒤 draft 를 지우세요.
-    { year: 0, title: "그림책 강의", place: "", audience: "", note: "", draft: true }
+    { year: 2027, title: "시니어 대상 AI 활용 강의", place: "사하여성센터", audience: "시니어", period: "", note: "", upcoming: true },
+    { year: 2026, title: "시니어 대상 AI 활용 강의", place: "사하여성센터", audience: "시니어", period: "", note: "" },
+    { year: 2026, title: "초등학생 대상 디지털 그림 수업", place: "연제만화도서관 만화체험교실", audience: "초등학생", period: "2026.03 – 2026.10", note: "" },
+    { year: 2023, title: "그림책 강의", place: "부산여성가족과평생교육진흥원, 도서관, 복지관", audience: "초등학생", period: "2023.03 – 2023.08", note: "" }
 ];
 
 window.TEACHING_UPDATED = "2026.11";

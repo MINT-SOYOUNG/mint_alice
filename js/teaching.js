@@ -27,7 +27,7 @@
             var title = el("h3", "teach-title", t.title);
             if (t.upcoming) title.appendChild(el("span", "tag", "예정"));
             li.appendChild(title);
-            var meta = [t.place, t.audience ? t.audience + " 대상" : ""].filter(Boolean).join(" · ");
+            var meta = [t.period, t.place, t.audience ? t.audience + " 대상" : ""].filter(Boolean).join(" · ");
             if (meta) li.appendChild(el("p", "teach-meta", meta));
             if (t.note) li.appendChild(el("p", "teach-desc", t.note));
             ul.appendChild(li);
