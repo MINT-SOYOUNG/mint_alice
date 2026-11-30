@@ -345,3 +345,8 @@ ul, ol { list-style: none; }
     .ai-chat-open { left: 0; right: 0; bottom: 0; top: 0; }
     .ai-chat-panel { position: fixed; inset: 0; width: auto; height: 100%; border: 0; }
 }
+
+/* ---------- Tools used (case cards) ---------- */
+.tools { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.tools li { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; white-space: nowrap; }
+.tools img { width: 16px; height: 16px; flex: none; }

@@ -81,3 +81,11 @@
         form.reset();
     });
 })();
+
+// 미리보기 비교용: ?logo=color 이면 도구 로고를 브랜드 컬러 버전으로 표시
+(function () {
+    if (new URLSearchParams(location.search).get("logo") !== "color") return;
+    document.querySelectorAll('.tools img[src^="img/tools/"]').forEach(function (img) {
+        img.src = img.getAttribute("src").replace("img/tools/", "img/tools/color/");
+    });
+})();
