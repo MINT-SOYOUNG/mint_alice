@@ -86,3 +86,7 @@ bluehanavi@gmail.com · https://github.com/MINT-SOYOUNG
 ## 강의 이력 페이지 (teaching.html)
 - 강의를 추가하려면 `js/teaching-data.js`만 고치면 됩니다. 사용법은 파일 맨 위 주석에 있습니다.
 - `draft: true`인 항목은 화면에 나오지 않습니다. 확인되지 않은 정보를 미리 적어 둘 때 씁니다.
+
+## 프로젝트 상세 페이지 (work/*.html)
+- 내용은 `tools/build_work.py` 안의 `PROJECTS`에 있습니다. 글을 고친 뒤 `python3 tools/build_work.py`를 실행하면 `work/` 폴더의 HTML 4개가 다시 만들어집니다.
+- 생성된 HTML은 정적 파일이라 GitHub Pages와 Vercel에서 그대로 열립니다.
