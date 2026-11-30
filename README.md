@@ -1,59 +1,69 @@
-# 양소영 포트폴리오 — MINT ALICE
+# 양소영 Eunice Yang 포트폴리오 — 호텔 디지털마케팅
 
-웹퍼블리싱·그래픽 디자인·영상 작업을 한 페이지에 모은 개인 포트폴리오 사이트입니다.
-Start Bootstrap의 Freelancer 테마 위에 커스텀 스타일을 덮어써 만들었고, Vercel에 정적 배포하면서
-우측 하단 상담 챗봇만 서버리스 함수로 붙였습니다.
+숙박 브랜드 전략, 직접예약(D2C) 전환 퍼널, 웹 구축, AI 마케팅 작업을 모은 한 페이지 포트폴리오입니다.
+빌드 단계 없는 순수 정적 HTML/CSS/바닐라 JS라서 GitHub Pages와 Vercel 어디서든 그대로 열립니다.
+우측 하단 챗봇의 GPT 응답만 Vercel 서버리스 함수(`api/chat.js`)가 필요하고, 그 밖의 환경에서는 브라우저 안내 문구로 답합니다.
 
 - 라이브: https://mint-alice.vercel.app
-- 배포: Vercel — 저장소 루트를 그대로 서빙하고 `api/chat.js`는 자동으로 서버리스 함수가 됩니다. 빌드 단계는 없습니다.
+- 기준 화면: 데스크톱 1440px / 모바일 390px
 
 ## 구조
 
 ```
-index.html              한 페이지 포트폴리오 (intro · portfolio · about · contact · 푸터 · 챗봇 · 작업 모달 4개)
-css/style.css           커스텀 스타일 — 테마 위에 덮어쓰기, 헤더 배경 영상, 챗봇 위젯
-css/freelancer.css      Freelancer 테마 원본 (Start Bootstrap, Apache-2.0)
-css/bootstrap.min.css   Bootstrap 3.3.7
-js/ai-chat.js           상담 챗봇 위젯 (의존성 없는 바닐라 JS)
-js/contact-mailto.js    문의 폼 → 메일 앱 연결 (서버 없음)
-js/freelancer.js        테마 스크립트 (스크롤 · 모달 · 내비게이션)
-api/chat.js             Vercel 서버리스 함수 — POST /api/chat (OpenAI 호출 + 폴백 응답)
-img/                    작업 이미지 4종 · 로고
-AI-CHAT.md              챗봇 구성과 운영 메모
-CREDITS.txt             외부 라이브러리 출처
+index.html          한 페이지 (Hero · Selected Work 4 · Approach · Capabilities · About · Earlier Work · Contact · 챗봇)
+css/main.css        디자인 토큰(Figma Variables 이름) + 레이아웃 + 챗봇 스타일
+js/analytics.js     GA4/GTM dataLayer 이벤트 (data-track 속성 기반)
+js/site.js          모바일 메뉴 · 연도 · 문의 폼(mailto)
+js/ai-chat.js       AI 브랜드 상담 도우미 위젯 (바닐라 JS, 브라우저 폴백 포함)
+api/chat.js         Vercel 서버리스 함수 — POST /api/chat (OpenAI 호출 + 폴백 응답)
+img/og-cover.png    공유 미리보기 이미지 (1200×630)
+img/graphic_*.jpg   Earlier Work 이미지
 ```
 
-## 포트폴리오
+외부 라이브러리 없이 동작합니다. 폰트(Noto Sans KR · Noto Serif KR)만 Google Fonts에서 불러옵니다.
 
-| 작업 | 분야 | 클라이언트 |
-|---|---|---|
-| 마몽드 로즈워터 토너 상품 상세페이지 | 상품 상세페이지 디자인 | 마몽드 |
-| Northport 부산 북항 스테이 웹사이트 | 브랜딩 · 반응형 웹 퍼블리싱 | Northport (모두의 창업 로컬트랙 2기) |
-| SNS 콘텐츠 카드 디자인 | 콘텐츠 이미지 디자인 | 개인 프로젝트 |
-| STAYCRAFT 웰컴 패키지 브랜딩 | 브랜드 아이덴티티 · 패키지 디자인 | STAYCRAFT |
+## 디자인 토큰
 
-## 작업 범위
-
-| 구분 | 내용 |
+| 이름 | 값 |
 |---|---|
-| 웹 퍼블리싱 | HTML · CSS · jQuery (반응형 마크업) |
-| 쇼핑몰 | 카페24 스킨 퍼블리싱·수정, 상품 상세페이지 |
-| 2D 그래픽 | Photoshop · Illustrator |
-| 영상 | After Effects · Premiere |
-| 보유 자격 | 웹디자인기능사 |
+| brand/primary | #142438 |
+| action/accent | #19323A |
+| bg/default | #FAF7F2 |
+| bg/subtle | #F5F2EB |
+| bg/surface | #FFFFFF |
+| text/secondary | #5A6270 |
+| border/subtle | #E2DDD5 |
+
+## GA4 / GTM 이벤트
+
+`index.html` 머리의 `GTM-XXXXXXX`를 실제 컨테이너 ID로 바꾸면 GTM이 로드됩니다. 바꾸기 전에도 이벤트는 `window.dataLayer`에 쌓입니다.
+주소 끝에 `?debug_track=1`을 붙이면 콘솔에서 이벤트를 확인할 수 있습니다.
+
+| 이벤트 | 언제 | 값 |
+|---|---|---|
+| `cta_contact_click` | 헤더·Hero·Contact의 문의 CTA, 이메일 링크, 폼 버튼 | `cta_location` |
+| `view_project_click` | 프로젝트 보기 CTA | `project_name`, `link_type`, `link_url` |
+| `chatbot_open` | 챗봇 열기 | `entry_point` (floating_button, contact_section 등) |
+| `contact_form_submit` | 문의 폼 검증 통과 후 메일 앱 열기 | `inquiry_type` |
+
+GTM에서는 이벤트마다 맞춤 이벤트 트리거를 만들고 GA4 이벤트 태그에 위 값을 데이터 영역 변수로 연결합니다.
+
+## 표기 원칙
+
+실제 운영물과 콘셉트 시안을 카드마다 태그로 구분합니다. 확인되지 않은 회사명·성과 수치는 넣지 않습니다.
 
 ## AI 상담 챗봇
 
-방문자가 작업 분야·진행 절차·견적 문의 방법을 바로 물어볼 수 있는 위젯입니다.
+방문자가 프로젝트, 직접예약 퍼널 설계 방식, 경력, 채용·협업 문의 방법을 바로 물어볼 수 있는 위젯입니다. 호텔 마케터·브랜드 전략가 톤으로 답합니다.
 
 | 파일 | 역할 |
 |---|---|
 | `api/chat.js` | `POST /api/chat` — `OPENAI_API_KEY`가 있으면 GPT 응답(`mode: "gpt"`), 키가 없거나 호출이 실패하면 사이트 안내 문구(`mode: "fallback"`) |
-| `js/ai-chat.js` | 위젯 동작(열기·닫기, 빠른 질문 3종, 전송). 서버가 없거나 응답이 없으면 브라우저에서 같은 안내를 만들어 답합니다 |
+| `js/ai-chat.js` | 위젯 동작(열기·닫기, 빠른 질문 3종, 전송, `chatbot_open` 이벤트). 서버가 없거나 응답이 없으면 브라우저에서 같은 안내를 만들어 답합니다 |
 
 - 기본 모델 `gpt-4o-mini` (`OPENAI_MODEL` 환경변수로 교체), temperature 0.4, 최대 500 토큰, 최근 16개 메시지만 전달
 - 주소가 공개되어 있어 IP 기준 10분에 30회로 제한하고, 초과하면 429와 함께 메일 문의를 안내합니다
-- 프롬프트에서 확인되지 않은 금액·일정·경력은 만들지 않도록 제한했습니다. 실제 견적과 일정은 상담으로 확정합니다
+- 프롬프트에서 확인되지 않은 성과 수치·회사명·처우·일정은 만들지 않고, 콘셉트 시안은 콘셉트라고 밝히도록 제한했습니다
 - 키는 `index.html`·`js/`에 넣지 않고 Vercel 환경변수로만 등록합니다 (등록 후 Redeploy 필요)
 
 ## 로컬에서 보기
@@ -65,10 +75,9 @@ vercel dev                    # 서버 함수까지 함께 확인
 
 ## 수정할 때
 
-- 문구와 작업물은 `index.html`, 색·여백은 `css/style.css`에서 고칩니다.
-- 작업 이미지는 `img/graphic_*.jpg`를 같은 이름으로 바꾸면 목록과 모달이 함께 바뀝니다.
-- 헤더 배경 영상은 `img/intro.mp4`입니다. 파일이 없으면 초록 배경만 보입니다.
-- 문의 폼은 서버 없이 작성한 내용을 메일 앱으로 넘깁니다.
+- 문구와 프로젝트는 `index.html`, 색·여백은 `css/main.css` 상단 토큰에서 고칩니다.
+- 챗봇 안내 문구는 `js/ai-chat.js`(브라우저 폴백)와 `api/chat.js`(서버 프롬프트·폴백)를 함께 고칩니다.
+- 새 CTA에 추적을 붙이려면 `data-track="이벤트"`와 `data-cta-location` 또는 `data-project-name`을 달면 됩니다.
 
 ## 문의
 

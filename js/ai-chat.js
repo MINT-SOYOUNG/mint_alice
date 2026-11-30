@@ -1,7 +1,9 @@
 /*!
- * ai-chat.js — 포트폴리오 "AI 프로젝트 상담 도우미" 위젯
+ * ai-chat.js — 포트폴리오 "AI 브랜드 상담 도우미" 위젯 (호텔 마케터 양소영)
  *
- * · 의존성 없음(바닐라 JS). jQuery/Bootstrap 위에서 그대로 동작합니다.
+ * · 의존성 없음(바닐라 JS).
+ * · 열 때마다 chatbot_open 이벤트를 dataLayer 로 보냅니다(js/analytics.js).
+ * · [data-chat-open="위치"] 버튼을 누르면 챗봇이 열립니다.
  * · POST /api/chat (Vercel 서버리스 함수)으로 대화를 보냅니다.
  * · 로컬 정적 서버처럼 /api/chat 이 없는 환경에서도, 서버 오류·시간 초과 시에도
  *   같은 내용의 기본 안내를 브라우저에서 바로 만들어 답합니다.
@@ -26,9 +28,9 @@
         email: "bluehanavi@gmail.com",
         phone: "010-2593-1131"
     };
-    var CONTACT_LINE = "이메일 " + PROFILE.email + " 또는 전화 " + PROFILE.phone +
-        "로 문의하실 수 있고, 사이트 하단 'Contact Me' 폼도 같은 메일로 연결됩니다.";
-    var DEFAULT_SUGGESTIONS = ["작업 가능 분야", "진행 절차와 기간", "견적 문의 방법"];
+    var CONTACT_LINE = "채용·협업 제안은 이메일 " + PROFILE.email + "로 보내 주시면 가장 빠릅니다. " +
+        "사이트 하단 Contact 폼도 같은 메일로 연결됩니다.";
+    var DEFAULT_SUGGESTIONS = ["어떤 프로젝트가 있나요?", "직접예약 퍼널은 어떻게 설계하나요?", "채용·협업 문의하기"];
 
     var history = [];          // [{role:"user"|"assistant", content:"..."}]
     var greeted = false;
@@ -36,117 +38,92 @@
     var requestTimer = null;
     var abortCtrl = null;
 
+    var GREETING = "안녕하세요. 호텔 디지털마케터 " + PROFILE.name + "의 포트폴리오 도우미입니다.\n" +
+        "프로젝트 내용, 일하는 방식, 채용·협업 문의 방법을 안내해 드릴게요.\n" +
+        "아래 질문을 누르시거나 궁금한 점을 직접 적어 주세요.";
+
     /* ---------- 브라우저 쪽 기본 안내(서버 응답이 없을 때) ---------- */
     var LOCAL_TOPICS = [
         {
-            test: /(분야|범위|뭘|무엇|뭐|할 수|가능|업무|작업 종류|서비스|스킬|기술|툴|프로그램)/,
+            test: /(직접\s*예약|직판|d2c|퍼널|ota|수수료|전환|채널)/i,
             reply: [
-                "작업 분야는 크게 네 가지입니다.",
-                "· 웹퍼블리싱 — HTML / CSS / jQuery 반응형 마크업",
-                "· 쇼핑몰 — 카페24 스킨 퍼블리싱·수정, 상품 상세페이지",
-                "· 2D 그래픽 — Photoshop / Illustrator (상세페이지·배너·SNS 이미지)",
-                "· 영상 — After Effects / Premiere (편집·모션그래픽)",
-                "원하시는 프로젝트 종류를 알려주시면 그에 맞춰 안내드리겠습니다."
+                "직접예약 퍼널은 'OTA에서 발견 → 공식 홈페이지에서 조건 비교 → 예약 확정 → 투숙 후 재방문'의 흐름으로 설계합니다.",
+                "· 수요가 약한 날은 OTA 노출로 신규 수요를 확보하고, 할인·수수료를 뺀 기여액을 확인합니다.",
+                "· 공식 홈페이지에서는 세금 포함 총액, 취소 조건, 호텔이 보장할 수 있는 혜택을 예약 전에 보여 줍니다.",
+                "· 성과는 직판 전환율과 채널별 기여액을 나눠 보고, 직판 비중만 올랐다면 채널 이동부터 점검합니다.",
+                "자세한 내용은 Selected Work의 '특급호텔 2인 패키지 예약 전환 전략'에서 보실 수 있습니다."
             ].join("\n"),
-            suggestions: ["진행 절차와 기간", "견적 문의 방법", "작업물 보기"]
+            suggestions: ["어떤 프로젝트가 있나요?", "경력이 궁금해요"]
         },
         {
-            test: /(절차|과정|진행|순서|일정|기간|얼마나|언제|납기|마감)/,
+            test: /(프로젝트|작업|포트폴리오|사례|케이스|staycraft|스테이크래프트|node|노드|baiverse|베이버스|패키지)/i,
             reply: [
-                "진행은 보통 다섯 단계입니다.",
-                "· 1) 문의와 요구사항 정리 — 목적, 분량, 참고 사이트·이미지",
-                "· 2) 견적과 일정 안내 — 범위를 확인한 뒤 확정",
-                "· 3) 시안 또는 퍼블리싱 진행 — 중간 확인 후 다음 단계로",
-                "· 4) 수정 반영 — 협의한 횟수만큼 조정",
-                "· 5) 납품과 간단한 사용 안내",
-                "기간은 페이지 수, 이미지 분량, 영상 길이에 따라 달라지므로 희망 마감일과 분량을 알려주시면 상담 후 정확히 안내드립니다."
+                "핵심 프로젝트는 네 가지입니다.",
+                "· STAYCRAFT — 소형 숙소 브랜드 런칭 서비스 사이트(OTA 수수료 계산기, 상담 신청 퍼널). 예시 숙소는 가상 콘셉트입니다.",
+                "· 특급호텔 2인 패키지 예약 전환 전략 — 직판과 OTA를 함께 쓰는 운영안과 판정 지표를 담은 케이스스터디. 요금은 예시입니다.",
+                "· NODE 노드 북항 — 워터프론트 호텔 브랜드 웹사이트 콘셉트 시안",
+                "· BAIVERSE — AI·미디어 기업 소개 웹사이트 기획·구축",
+                "각 카드의 버튼으로 실제 사이트와 케이스스터디를 열어 보실 수 있습니다."
             ].join("\n"),
-            suggestions: ["작업 가능 분야", "견적 문의 방법"]
+            suggestions: ["직접예약 퍼널은 어떻게 설계하나요?", "채용·협업 문의하기"]
         },
         {
-            test: /(견적|비용|가격|얼마|금액|단가|예산|할인|결제|계약)/,
+            test: /(경력|이력|경험|연차|조선|코오롱|호텔에서|일본어|jlpt|언어|자격)/i,
             reply: [
-                "견적은 작업 내용을 확인한 뒤 안내드립니다. 페이지 수, 이미지·영상 분량, 수정 횟수에 따라 금액이 달라져서입니다.",
-                "아래 세 가지만 알려주시면 견적을 빠르게 드릴 수 있습니다.",
-                "· 프로젝트 종류(상세페이지, 카페24 스킨, 배너·SNS 이미지, 영상 편집 등)",
-                "· 분량(페이지 수, 이미지 장수, 영상 길이)",
-                "· 희망 마감일",
+                "호텔 마케팅과 객실영업을 약 20년 해 왔습니다.",
+                "· (주)조선호텔앤리조트 2003.12 – 2021.06 · 마케팅, 객실영업",
+                "· 코오롱글로텍(주) 호텔사업본부 1998.12 – 2002.06 · 마케팅, 객실영업",
+                "부산에 기반을 두고 있고, 일본어는 JLPT 1급입니다.",
+                "이력서나 세부 경력은 메일로 요청해 주시면 확인해 드립니다."
+            ].join("\n"),
+            suggestions: ["어떤 프로젝트가 있나요?", "채용·협업 문의하기"]
+        },
+        {
+            test: /(방식|절차|과정|진행|어떻게 일|프로세스|협업 방식)/,
+            reply: [
+                "일은 네 단계로 진행합니다.",
+                "· 브랜드 — 숙소가 누구에게 어떤 하룻밤을 파는지 한 문장으로 정합니다.",
+                "· 퍼널 — 발견, 비교, 직접 예약으로 이어지는 길을 설계합니다.",
+                "· 구축 — 웹사이트와 예약 화면을 직접 만들어 기획이 화면에서 끊기지 않게 합니다.",
+                "· 측정 — GA4 이벤트로 전환율과 채널별 기여액을 나눠 보고 확대 여부를 판정합니다."
+            ].join("\n"),
+            suggestions: ["직접예약 퍼널은 어떻게 설계하나요?", "채용·협업 문의하기"]
+        },
+        {
+            test: /(견적|비용|가격|얼마|금액|단가|예산|연봉|처우|일정|언제)/,
+            reply: [
+                "금액, 처우, 일정은 이 도우미가 정해서 안내드리지 않습니다.",
+                "원하시는 포지션이나 프로젝트 범위를 메일로 보내 주시면 직접 확인해 답변드립니다.",
                 CONTACT_LINE
             ].join("\n"),
-            suggestions: ["진행 절차와 기간", "작업 가능 분야"]
+            suggestions: ["어떤 프로젝트가 있나요?", "경력이 궁금해요"]
         },
         {
-            test: /(카페24|cafe24|쇼핑몰|스킨|상세페이지|상품)/,
-            reply: [
-                "카페24 쇼핑몰 작업은 스킨 퍼블리싱과 수정, 상품 상세페이지 디자인 모두 가능합니다.",
-                "스킨은 HTML/CSS/jQuery로 반응형까지 맞춰 작업하고, 상세페이지는 Photoshop·Illustrator로 디자인한 뒤 카페24 편집 기준에 맞춰 이미지를 잘라 올립니다.",
-                "현재 쓰고 계신 스킨 종류와 수정하실 화면을 알려주시면 범위를 정리해 드리겠습니다.",
-                CONTACT_LINE
-            ].join("\n"),
-            suggestions: ["진행 절차와 기간", "견적 문의 방법"]
-        },
-        {
-            test: /(영상|동영상|프리미어|에펙|애프터|after|premiere|모션|편집)/,
-            reply: [
-                "영상 작업은 Premiere로 편집하고, 필요한 경우 After Effects로 자막·모션을 얹습니다.",
-                "홍보 영상, 제품 소개, 짧은 쇼츠 형태 모두 상담 가능합니다.",
-                "원본 소재 보유 여부와 영상 길이, 희망 납기일을 알려주시면 진행 방식을 정리해 드리겠습니다.",
-                CONTACT_LINE
-            ].join("\n"),
-            suggestions: ["진행 절차와 기간", "작업 가능 분야"]
-        },
-        {
-            test: /(웹|퍼블리싱|html|css|jquery|반응형|홈페이지|랜딩|사이트)/,
-            reply: [
-                "웹퍼블리싱은 HTML/CSS/jQuery로 반응형 마크업까지 작업합니다.",
-                "디자인 시안이 이미 있으면 그대로 퍼블리싱하고, 없으면 레이아웃 정리부터 함께 진행합니다.",
-                "페이지 수와 참고 사이트, 반응형 필요 범위를 알려주시면 일정과 견적을 안내드리겠습니다.",
-                CONTACT_LINE
-            ].join("\n"),
-            suggestions: ["진행 절차와 기간", "견적 문의 방법"]
-        },
-        {
-            test: /(포트폴리오|작업물|실적|경력|샘플|자격|기능사)/,
-            reply: [
-                "포트폴리오는 이 페이지의 'Portfolio' 영역에서 보실 수 있습니다. 상품 상세페이지와 그래픽 작업물을 올려 두었습니다.",
-                "보유 자격은 웹디자인기능사입니다.",
-                "찾으시는 작업 종류를 알려주시면 그와 비슷한 사례를 메일로 정리해 보내드릴 수 있습니다.",
-                CONTACT_LINE
-            ].join("\n"),
-            suggestions: ["작업 가능 분야", "견적 문의 방법"]
-        },
-        {
-            test: /(연락|문의|메일|이메일|전화|카톡|카카오|상담|어떻게|연결)/,
+            test: /(채용|면접|이력서|입사|포지션|연락|문의|메일|이메일|전화|제안|상담|협업)/,
             reply: [
                 CONTACT_LINE,
-                "메일로 보내실 때는 프로젝트 종류, 분량, 희망 마감일, 참고 이미지나 사이트를 함께 적어주시면 상담이 빨라집니다.",
-                "전화는 통화가 어려울 때 문자를 남겨주시면 확인 후 연락드립니다."
+                "메일에는 회사(또는 숙소)와 포지션·프로젝트 내용, 희망 시작 시점을 함께 적어 주시면 답변이 빨라집니다."
             ].join("\n"),
-            suggestions: ["작업 가능 분야", "진행 절차와 기간"]
+            suggestions: ["경력이 궁금해요", "어떤 프로젝트가 있나요?"]
         }
     ];
 
     var LOCAL_DEFAULT = [
-        "디자이너 " + PROFILE.name + "의 AI 프로젝트 상담 도우미입니다.",
-        "작업 분야(웹퍼블리싱·카페24·상세페이지·그래픽·영상), 진행 절차와 기간, 견적 문의 방법을 안내해 드립니다.",
-        "아래 질문 버튼을 누르시거나 궁금한 점을 직접 적어주세요.",
+        "호텔 디지털마케터 " + PROFILE.name + "의 포트폴리오 도우미입니다.",
+        "프로젝트(STAYCRAFT, 2인 패키지 전략, NODE, BAIVERSE), 직접예약 퍼널 설계 방식, 경력, 채용·협업 문의 방법을 안내해 드립니다.",
         CONTACT_LINE
     ].join("\n");
 
     function localAnswer(text) {
         var q = String(text || "").trim();
         if (!q) return { reply: LOCAL_DEFAULT, suggestions: DEFAULT_SUGGESTIONS };
+        if (/^(안녕|하이|hello|hi|반가)/i.test(q)) {
+            return { reply: GREETING, suggestions: DEFAULT_SUGGESTIONS };
+        }
         for (var i = 0; i < LOCAL_TOPICS.length; i += 1) {
             if (LOCAL_TOPICS[i].test.test(q)) {
                 return { reply: LOCAL_TOPICS[i].reply, suggestions: LOCAL_TOPICS[i].suggestions };
             }
-        }
-        if (/^(안녕|하이|hello|hi|반가)/i.test(q)) {
-            return {
-                reply: "안녕하세요. 디자이너 " + PROFILE.name + "의 AI 프로젝트 상담 도우미입니다.\n" +
-                    "작업 분야, 진행 절차와 기간, 견적 문의 방법을 안내해 드릴 수 있습니다.\n궁금하신 점을 편하게 적어주세요.",
-                suggestions: DEFAULT_SUGGESTIONS
-            };
         }
         return { reply: LOCAL_DEFAULT, suggestions: DEFAULT_SUGGESTIONS };
     }
@@ -204,7 +181,11 @@
         container.classList.toggle("ai-chat-busy", state);
     }
 
-    function openPanel() {
+    function openPanel(entryPoint) {
+        var wasOpen = container.classList.contains("ai-chat-open");
+        if (!wasOpen && typeof window.siteTrack === "function") {
+            window.siteTrack("chatbot_open", { entry_point: entryPoint || "floating_button" });
+        }
         container.classList.add("ai-chat-open");
         document.body.classList.add("ai-chat-open");
         toggleBtn.setAttribute("aria-expanded", "true");
@@ -212,10 +193,7 @@
 
         if (!greeted) {
             greeted = true;
-            addBubble("bot",
-                "안녕하세요. 디자이너 " + PROFILE.name + "의 AI 프로젝트 상담 도우미입니다.\n" +
-                "작업 분야, 진행 절차와 기간, 견적 문의 방법을 안내해 드립니다.\n" +
-                "아래 질문 버튼을 누르시거나 궁금한 점을 직접 적어주세요.");
+            addBubble("bot", GREETING);
             setQuick(DEFAULT_SUGGESTIONS);
         }
         window.setTimeout(function () {
@@ -234,7 +212,7 @@
 
     function togglePanel() {
         if (container.classList.contains("ai-chat-open")) closePanel();
-        else openPanel();
+        else openPanel("floating_button");
     }
 
     /* ---------- 서버 호출 ---------- */
@@ -274,7 +252,7 @@
         var q = String(text == null ? "" : text).trim();
         if (!q || sending) return;
 
-        openPanel();
+        openPanel("quick_question");
         addBubble("user", q);
         history.push({ role: "user", content: q });
 
@@ -320,6 +298,14 @@
 
     /* ---------- 이벤트 ---------- */
     if (toggleBtn) toggleBtn.addEventListener("click", togglePanel);
+
+    // 페이지 안의 "챗봇 열기" CTA
+    document.addEventListener("click", function (e) {
+        var opener = e.target && e.target.closest ? e.target.closest("[data-chat-open]") : null;
+        if (!opener) return;
+        e.preventDefault();
+        openPanel(opener.getAttribute("data-chat-open") || "page_cta");
+    });
     if (closeBtn) closeBtn.addEventListener("click", closePanel);
 
     if (form) {
