@@ -478,3 +478,4 @@ ul, ol { list-style: none; }
 .tool-groups dt { font-size: 13px; padding-top: 2px; opacity: .7; }
 .section-navy .tools img { filter: brightness(0) invert(1); }
 @media (max-width: 768px) { .tool-groups > div { grid-template-columns: 1fr; gap: 4px; } }
+.archive .archive-note { margin-top: 6px; font-size: 12px; opacity: .8; }
