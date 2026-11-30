@@ -197,6 +197,8 @@ ul, ol { list-style: none; }
 .archive .tag-archive { display: inline-block; margin-top: 16px; }
 .archive .tag-archive + h3 { margin-top: 8px; }
 .archive h3 { margin-top: 16px; font-size: 15px; font-weight: 500; line-height: 1.5; }
+.archive h3 a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.archive picture { display: block; }
 .archive p { margin-top: 4px; font-size: 13px; color: var(--text-secondary); }
 
 /* ---------- Contact ---------- */
