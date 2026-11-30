@@ -82,10 +82,11 @@
     });
 })();
 
-// 미리보기 비교용: ?logo=color 이면 도구 로고를 브랜드 컬러 버전으로 표시
+// 미리보기 비교용: ?logo=color|blue|green 이면 도구 로고 색을 바꿔 표시 (기본은 네이비)
 (function () {
-    if (new URLSearchParams(location.search).get("logo") !== "color") return;
+    var v = new URLSearchParams(location.search).get("logo");
+    if (["color", "blue", "green"].indexOf(v) === -1) return;
     document.querySelectorAll('.tools img[src^="img/tools/"]').forEach(function (img) {
-        img.src = img.getAttribute("src").replace("img/tools/", "img/tools/color/");
+        img.src = img.getAttribute("src").replace("img/tools/", "img/tools/" + v + "/");
     });
 })();
