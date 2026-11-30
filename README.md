@@ -82,3 +82,7 @@ vercel dev                    # 서버 함수까지 함께 확인
 ## 문의
 
 bluehanavi@gmail.com · https://github.com/MINT-SOYOUNG
+
+## 강의 이력 페이지 (teaching.html)
+- 강의를 추가하려면 `js/teaching-data.js`만 고치면 됩니다. 사용법은 파일 맨 위 주석에 있습니다.
+- `draft: true`인 항목은 화면에 나오지 않습니다. 확인되지 않은 정보를 미리 적어 둘 때 씁니다.
