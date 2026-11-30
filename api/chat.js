@@ -34,7 +34,7 @@ const PROFILE = {
     email: "bluehanavi@gmail.com",
     base: "부산",
     language: "한국어 (Native) · English (Business) · 日本語 (Business)",
-    tools: "디자인·웹: Figma, Framer, VS Code / 이미지·영상: Photoshop, Illustrator, After Effects, Premiere Pro, CapCut / AI: Claude, ChatGPT, Midjourney",
+    tools: "호텔 시스템: OPERA PMS, OTA 엑스트라넷 / 디자인·웹: Figma, Framer, VS Code / 이미지·영상: Photoshop, Illustrator, After Effects, Premiere Pro, CapCut / AI: Claude, ChatGPT, Midjourney",
     certifications: "AI-POT(AI프롬프트활용능력) 2급(한국생산성본부, 2026.08) · 기타: 바리스타 2급(2025.03), 라떼아트 2급(2026.09)",
     career: [
         "(주)조선호텔앤리조트(웨스틴조선) 2003.12–2021.06 · 마케팅(객실예약·OTA·Revenue 관리·패키지), 객실팀(프런트데스크·객실예약 원스톱 서비스, 서비스 매뉴얼 제작, 고객의 소리), 스타우드에서 메리어트로 합병되는 시기에 두 글로벌 브랜드 경험",
@@ -121,7 +121,7 @@ const FALLBACK_TOPICS = [
     },
     {
         key: "career",
-        test: /(경력|이력|경험|연차|조선|코오롱|호텔에서|일본어|영어|한국어|jlpt|언어|자격|ai-pot|바리스타|라떼|도구|툴|tool|피그마|figma|프레이머|framer|포토샵|일러스트|애프터|에프터|프리미어|캡컷|미드저니)/i,
+        test: /(경력|이력|경험|연차|조선|코오롱|호텔에서|일본어|영어|한국어|jlpt|언어|자격|ai-pot|바리스타|라떼|도구|툴|tool|피그마|figma|프레이머|framer|포토샵|일러스트|애프터|에프터|프리미어|캡컷|미드저니|opera|오페라|pms|엑스트라넷|extranet|ota)/i,
         reply: [
             "호텔 마케팅과 객실영업을 약 20년 해 왔습니다.",
             ...PROFILE.career.map((c) => `· ${c}`),
