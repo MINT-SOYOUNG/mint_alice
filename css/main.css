@@ -399,3 +399,6 @@ ul, ol { list-style: none; }
 }
 .teach-section { padding-top: 64px; }
 .teach-year:first-child { border-top: 0; padding-top: 0; }
+.about-portrait { margin: 0 0 32px; width: 200px; }
+.about-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+@media (max-width: 768px) { .about-portrait { width: 160px; } }
