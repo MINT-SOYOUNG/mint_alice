@@ -33,7 +33,7 @@ const PROFILE = {
     role: "호텔 디지털마케터 · 숙박 브랜드 전략가",
     email: "bluehanavi@gmail.com",
     base: "부산",
-    language: "한국어 · 日本語 · English",
+    language: "한국어 · English · 日本語",
     career: [
         "(주)조선호텔앤리조트 2003.12–2021.06 · 마케팅, 객실영업",
         "코오롱글로텍(주) 호텔사업본부 1998.12–2002.06 · 마케팅, 객실영업",
