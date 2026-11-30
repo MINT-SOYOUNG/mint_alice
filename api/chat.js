@@ -34,7 +34,7 @@ const PROFILE = {
     email: "bluehanavi@gmail.com",
     base: "부산",
     language: "한국어 (Native) · English (Business) · 日本語 (Business)",
-    tools: "호텔 시스템: OPERA PMS, OTA 엑스트라넷 / 디자인·웹: Figma, Framer, VS Code / 이미지·영상: Photoshop, Illustrator, After Effects, Premiere Pro, CapCut / AI: Claude, ChatGPT, Midjourney",
+    tools: "호텔 시스템: OPERA PMS, OTA 엑스트라넷(국내·해외 채널 운영) / 디자인·웹: Figma, Framer, VS Code / 이미지·영상: Photoshop, Illustrator, After Effects, Premiere Pro, CapCut / AI: Claude, ChatGPT, Midjourney",
     certifications: "AI-POT(AI프롬프트활용능력) 2급(한국생산성본부, 2026.08) · 기타: 바리스타 2급(2025.03), 라떼아트 2급(2026.09)",
     career: [
         "(주)조선호텔앤리조트(웨스틴조선) 2003.12–2021.06 · 마케팅(객실예약·OTA·Revenue 관리·패키지), 객실팀(프런트데스크·객실예약 원스톱 서비스, 서비스 매뉴얼 제작, 고객의 소리), 스타우드에서 메리어트로 합병되는 시기에 두 글로벌 브랜드 경험",

@@ -76,7 +76,7 @@
                 "· 코오롱글로텍(주) 호텔사업본부 1998.12 – 2002.06 · 마케팅, 객실영업",
                 "부산 기반이며, 사용 언어는 한국어 (Native) · English (Business) · 日本語 (Business)입니다.",
                 "자격: AI-POT(AI프롬프트활용능력) 2급(한국생산성본부, 2026.08) · 기타: 바리스타 2급(2025.03), 라떼아트 2급(2026.09)",
-                "다루는 도구: 호텔 시스템: OPERA PMS, OTA 엑스트라넷 / 디자인·웹: Figma, Framer, VS Code / 이미지·영상: Photoshop, Illustrator, After Effects, Premiere Pro, CapCut / AI: Claude, ChatGPT, Midjourney",
+                "다루는 도구: 호텔 시스템: OPERA PMS, OTA 엑스트라넷(국내·해외 채널 운영) / 디자인·웹: Figma, Framer, VS Code / 이미지·영상: Photoshop, Illustrator, After Effects, Premiere Pro, CapCut / AI: Claude, ChatGPT, Midjourney",
                 "이력서나 세부 경력은 메일로 요청해 주시면 확인해 드립니다."
             ].join("\n"),
             suggestions: ["어떤 프로젝트가 있나요?", "채용·협업 문의하기"]
