@@ -402,3 +402,12 @@ ul, ol { list-style: none; }
 .about-portrait { margin: 0 0 32px; width: 200px; }
 .about-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 @media (max-width: 768px) { .about-portrait { width: 160px; } }
+
+/* 비교용(?hero=left): 첫 화면 사진을 왼쪽에. 데스크톱·태블릿만 */
+@media (min-width: 769px) {
+    .hero.hero-left .hero-inner { grid-template-columns: 360px minmax(0, 1fr); }
+    .hero.hero-left .hero-photo { order: -1; }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+    .hero.hero-left .hero-inner { grid-template-columns: 280px minmax(0, 1fr); }
+}

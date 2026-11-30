@@ -81,3 +81,10 @@
         form.reset();
     });
 })();
+
+// 비교용: ?hero=left 이면 첫 화면 사진을 왼쪽에 (확정 후 정리)
+(function () {
+    if (new URLSearchParams(location.search).get("hero") !== "left") return;
+    var hero = document.querySelector(".hero");
+    if (hero) hero.classList.add("hero-left");
+})();
