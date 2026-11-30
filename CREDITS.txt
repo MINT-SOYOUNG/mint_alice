@@ -5,8 +5,8 @@
 
 그 밖의 HTML/CSS/JS는 외부 라이브러리 없이 직접 작성했습니다.
 
-Tool logos (img/tools/*.svg, img/tools/color/*.svg)
+Tool logos (img/tools/*.svg)
 - Claude, Figma, Framer marks: paths from Simple Icons v16.39.0 (CC0-1.0, https://simpleicons.org).
-  Shapes and proportions unchanged; only the fill color is set (navy #142438 default; preview variants: brand hex listed by Simple Icons, blue #6F92C4, green #1A392C, burgundy #871D28).
+  Shapes and proportions unchanged; only the fill color is set to navy #142438.
 - Trademarks belong to their owners (Anthropic, Figma, Framer). Used only to name the tools used in each project.
 - ChatGPT, VS Code, Photoshop, Illustrator are shown as text only: Simple Icons does not ship these marks, and no logo file was added without checking each brand's usage terms.
