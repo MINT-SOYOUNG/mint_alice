@@ -18,6 +18,7 @@
  */
 window.TEACHING = [
     { year: 2027, title: "시니어 대상 AI 활용 강의", place: "사하여성센터", audience: "시니어", period: "", note: "", upcoming: true },
+    { year: 2026, title: "SUNO 기초 강의", place: "사하새일센터", audience: "", period: "2026.11", note: "" },
     { year: 2026, title: "시니어 대상 AI 활용 강의", place: "사하여성센터", audience: "시니어", period: "", note: "" },
     { year: 2026, title: "초등학생 대상 디지털 그림 수업", place: "연제만화도서관 만화체험교실", audience: "초등학생", period: "2026.03 – 2026.10", note: "" },
     { year: 2023, title: "그림책 강의", place: "부산여성가족과평생교육진흥원, 도서관, 복지관", audience: "초등학생", period: "2023.03 – 2023.08", note: "" }
