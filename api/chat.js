@@ -37,7 +37,7 @@ const PROFILE = {
     tools: "호텔 시스템: OPERA PMS, OTA 엑스트라넷(국내·해외 채널 운영) / 디자인·웹: Figma, Framer, Webflow, HTML/CSS, JavaScript, VS Code, Cafe24 / 이미지·영상: Photoshop, Illustrator, After Effects, Premiere Pro, CapCut / AI: Claude, ChatGPT, Midjourney",
     certifications: "AI-POT(AI프롬프트활용능력) 2급(한국생산성본부, 2026.08) · 기타: 바리스타 2급(2025.03), 라떼아트 2급(2026.09)",
     education: "동아대학교 일어일문학과 1994.03–1999.02 졸업",
-    training: "AI 활용 웹디자인 양성과정(사하여성인력개발센터, 2026.03–05: Figma·Framer·Webflow, Claude Code 기반 SNS 자동화, 업체 실습) / K-디지털 반응형 웹디자인&웹퍼블리셔(부산인재개발원 부산IT교육센터, 2024.02–08: 팀 프로젝트 SNC 홈페이지 리뉴얼 — 6인, 기획서·메인/서브 페이지 담당, 멘토 업체가 팀 작업 결과물을 홈페이지에 반영, http://snckr.com/)",
+    training: "AI 활용 웹디자인 양성과정(사하여성새로일하기센터, 2026.03–05: Figma·Framer·Webflow, Claude Code 기반 SNS 자동화, 업체 실습) / K-디지털 반응형 웹디자인&웹퍼블리셔(부산인재개발원 부산IT교육센터, 2024.02–08: 팀 프로젝트 SNC 홈페이지 리뉴얼 — 6인, 기획서·메인/서브 페이지 담당, 멘토 업체가 팀 작업 결과물을 홈페이지에 반영, http://snckr.com/)",
     career: [
         "(주)조선호텔앤리조트(웨스틴조선, Marriott International 계열) 2003.12–2021.06 · 객실팀 Front Desk Manager · 최종 직책(2020.12–2021.06), 마케팅팀 Assistant Manager(2011.10–2020.11: Reservation & Revenue Management, OTA 채널관리, 패키지 상품 기획, CRM, 경쟁사 분석), 객실팀(2003.12–2011.09: 프런트데스크, 객실예약 원스톱 서비스, CRO, 서비스 매뉴얼 제작, 고객의 소리; 조선비치호텔 2003.12–2006.01에서 시작), 스타우드에서 메리어트로 합병되는 시기에 두 글로벌 브랜드 경험",
         "Hotel International Cairns(호주) 2002.09–2003.08 · 식음료 파트 근무, 영어 연수",
