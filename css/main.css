@@ -469,3 +469,8 @@ ul, ol { list-style: none; }
 }
 .teach-cert { margin-top: 16px; font-size: 14px; color: var(--text-secondary); }
 .teach-cert strong { font-weight: 500; color: var(--text-primary); margin-right: 6px; }
+.tool-groups > div { display: grid; grid-template-columns: 88px 1fr; gap: 12px; }
+.tool-groups > div + div { margin-top: 10px; }
+.tool-groups dt { font-size: 13px; padding-top: 2px; opacity: .7; }
+.section-navy .tools img { filter: brightness(0) invert(1); }
+@media (max-width: 768px) { .tool-groups > div { grid-template-columns: 1fr; gap: 4px; } }
