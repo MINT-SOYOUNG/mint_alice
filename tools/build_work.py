@@ -50,8 +50,8 @@ PROJECTS = [
         "title": "특급호텔 2인 패키지 예약 전환 전략",
         "summary": "OTA에서 발견하고 공식 홈페이지에서 예약을 확정하도록, 성인 2인·가족 패키지의 채널 구조를 다시 설계한 제안입니다.",
         "lead_quote": "패키지·OTA·Revenue를 담당하고 프런트에서 고객을 직접 만난 경험에서 출발한 제안입니다. 고객이 예약 전에 확인하려는 조건(총액·취소·혜택)과 호텔이 봐야 하는 채널별 Net Revenue를 한 설계에 담았습니다.",
-        "tags": [("", "케이스스터디 · 제안서"), ("concept", "요금은 예시")],
-        "meta": [("성격", "케이스스터디(제안서) · 지표는 제안"), ("기간", "2026.11.24 – 진행 중")],
+        "tags": [("", "Strategy Proposal"), ("concept", "요금은 예시")],
+        "meta": [("성격", "Strategy Proposal(제안서) · 지표는 제안"), ("기간", "2026.11.24 – 진행 중")],
         "tools": ["Figma"],
         "problem": "패키지는 같은 객실이라도 혜택·총액·취소 조건을 비교하기 어려워, 고객이 OTA로 넘어가기 쉽습니다.",
         "goal": "Direct Booking 비중만이 아니라, OTA를 포함한 전체 Net Revenue를 높입니다.",
@@ -77,7 +77,7 @@ PROJECTS = [
         "evidence": ("Cornell 2009년 호텔 4곳 연구의 OTA 노출 효과 추정치(비Expedia 예약 7.5~26% 증가)를 참고하되, 부산 호텔 목표치는 별도로 검증합니다.", "https://hdl.handle.net/1813/71015"),
         "retro": None,
         "honest": "실제 호텔의 실적 데이터가 아닌 제안서입니다. 시안 이미지는 AI 캠페인 시안이며 요금은 예시입니다.",
-        "links": [("케이스스터디 보기 (Figma)", "https://www.figma.com/design/HizhAXZTILYfUvfYtBXs5Q/")],
+        "links": [("Strategy Proposal 보기 (Figma)", "https://www.figma.com/design/HizhAXZTILYfUvfYtBXs5Q/")],
     },
     {
         "slug": "node",
@@ -275,7 +275,7 @@ def page(p, idx):
 
     if p.get("screens"):
         sc = "".join(f'<li><h3>{esc(h)}</h3><p>{esc(b)}</p></li>' for h, b in p["screens"])
-        add("주요 시안", f'<ul class="cs-screens">{sc}</ul><p class="cs-small">PC·모바일 시안 전체는 Figma 케이스스터디에서 볼 수 있습니다.</p>')
+        add("주요 시안", f'<ul class="cs-screens">{sc}</ul><p class="cs-small">PC·모바일 시안 전체는 Figma Strategy Proposal에서 볼 수 있습니다.</p>')
 
     if p.get("measure"):
         m = "".join(f"<li>{esc(x)}</li>" for x in p["measure"])
