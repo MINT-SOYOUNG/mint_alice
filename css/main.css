@@ -496,10 +496,30 @@ ul, ol { list-style: none; }
     .cs-shots { grid-template-columns: 1fr; gap: 40px; max-width: 360px; }
 }
 
-/* Brand & Content Works: 준비 중 카드 */
-.archive-placeholder { aspect-ratio: 1 / 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 1px dashed var(--border-subtle); background: var(--bg-subtle); color: var(--text-secondary); }
-.archive-placeholder-mark { font-size: 40px; line-height: 1; }
-.archive-placeholder-label { font-size: 12px; letter-spacing: .2em; }
+/* Brand & Content Works: 이미지 없는 타이포 커버 (STILL STORIES) */
+.archive-cover { position: relative; aspect-ratio: 1 / 1; width: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; background: var(--brand-primary); color: var(--text-inverse); text-decoration: none; overflow: hidden; }
+.archive-cover::after { content: ""; position: absolute; right: -18%; bottom: -18%; width: 70%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 0 0 28px rgba(255,255,255,.04), 0 0 0 56px rgba(255,255,255,.03); }
+.archive-cover-top { font-size: 11px; letter-spacing: .2em; opacity: .7; }
+.archive-cover-mark { position: relative; z-index: 1; font-family: var(--font-serif); font-size: 26px; line-height: 1.25; letter-spacing: .04em; }
+.archive-cover:hover .archive-cover-mark { text-decoration: underline; text-underline-offset: 6px; }
+@media (max-width: 768px) { .archive-cover { padding: 16px; } .archive-cover-mark { font-size: 20px; } }
+
+/* 상세: 뮤직비디오 썸네일 카드 (iframe 대신 가벼운 링크 카드) */
+.mv-cover::after { content: ""; position: absolute; right: -12%; bottom: -16%; width: 60%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 0 0 32px rgba(255,255,255,.04), 0 0 0 64px rgba(255,255,255,.03); }
+.mv-cover { position: relative; overflow: hidden; }
+.cs-body:has(.mv-cards) { max-width: none; }
+.mv-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.mv-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--brand-primary); border: 1px solid var(--border-subtle); }
+.mv-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.mv-thumb:hover img, .mv-thumb:focus-visible img { transform: scale(1.03); }
+.mv-play { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: rgba(20,36,56,.82); }
+.mv-play::after { content: ""; position: absolute; left: 21px; top: 17px; border-style: solid; border-width: 9px 0 9px 14px; border-color: transparent transparent transparent #fff; }
+.mv-no { margin-top: 16px; font-size: 12px; letter-spacing: .2em; color: var(--text-secondary); }
+.mv-title { margin-top: 4px; font-family: var(--font-serif); font-size: 18px; font-weight: 500; line-height: 1.45; }
+.mv-desc { margin-top: 6px; font-size: 14px; color: var(--text-secondary); }
+@media (max-width: 1024px) { .mv-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) { .mv-cards { grid-template-columns: 1fr; gap: 32px; } }
+@media (prefers-reduced-motion: reduce) { .mv-thumb img { transition: none; } }
 
 /* 상세: 비교 슬라이더 (반얀트리 리디자인) */
 .cs-cover-cta { margin-top: 28px; }
@@ -528,3 +548,4 @@ ul, ol { list-style: none; }
 @media (max-width: 768px) {
     .cmp-frame { height: 64vh; }
 }
+.archive .archive-note a { color: inherit; text-underline-offset: 3px; }

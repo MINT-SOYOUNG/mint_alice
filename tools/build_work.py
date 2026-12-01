@@ -346,6 +346,31 @@ def page(p, idx):
 # ---------------------------------------------------------------------------
 ARCHIVE = [
     {
+        "kind": "music",
+        "slug": "still-stories",
+        "track": "still_stories",
+        "title": "STILL STORIES · AI 음악·영상 채널",
+        "summary": "‘한 장면을 노래로 기억하게 한다’는 생각으로 시작한 시네마틱 팝 채널입니다. 첫사랑·여행·기억을 주제로, Suno로 만든 음악에 이야기와 영상을 입혔습니다. 기획부터 제작, 채널 운영까지 혼자 맡고 있습니다.",
+        "channel_name": "E_StillStories",
+        "channel_url": "https://www.youtube.com/@stillstoriescinema",
+        "tags": [("live", "운영 중인 YouTube 채널"), ("", "1인 기획·제작")],
+        "meta": [("역할", "기획 · 음악 생성 · 영상 제작 · 채널 운영 (1인 전담)"), ("주제", "첫사랑 · 여행 · 기억"), ("형식", "영어 팝 음악 + 시네마틱 뮤직비디오")],
+        "tools": ["Suno"],
+        "brief": "음악은 장소와 순간을 가장 오래 남기는 매체입니다. 짧은 이야기 하나를 정하고, 그 장면에 어울리는 곡을 Suno로 만들고, 영상으로 감정의 흐름을 완성하는 과정을 한 사람이 끝까지 설계했습니다.",
+        "process": [
+            ("이야기를 먼저 정한다", "곡마다 ‘누가, 어디서, 어떤 순간을’ 한 문장으로 정합니다. 첫사랑, 여행지의 오후, 다시 꺼내 보는 기억처럼 누구나 겪어 본 장면을 고릅니다."),
+            ("장면에 맞는 소리를 만든다", "이야기의 온도에 맞춰 장르·템포·보컬 톤을 정하고, Suno에서 여러 버전을 만든 뒤 장면과 가장 잘 맞는 곡을 고릅니다."),
+            ("영상으로 감정을 완성한다", "가사와 멜로디의 흐름에 맞춰 장면을 배치해, 소리만 들어도 그림이 떠오르는 뮤직비디오로 마무리합니다."),
+        ],
+        "videos": [],
+        "hotel": [
+            ("호텔 브랜드 사운드", "로비·객실·라운지의 무드를 한 문장으로 정의하고, 그 문장에서 출발한 시그니처 음악을 만듭니다."),
+            ("패키지·시즌 캠페인 영상", "기념일·여름 휴가·연말처럼 패키지마다 다른 감정을 음악으로 구분해 숏폼과 광고 소재에 씁니다."),
+            ("기억에 남는 재방문 장치", "투숙 경험을 떠올리게 하는 음악은 SNS 공유와 재예약의 계기가 됩니다. 이 가설은 캠페인 데이터로 검증합니다."),
+        ],
+        "honest": "개인이 기획·제작·운영하는 채널입니다. 조회수·구독자 등 성과 수치는 넣지 않았습니다. ‘호텔 마케팅으로의 확장’은 이 작업 방식을 호텔 브랜드에 적용하는 제안이며, 실제 호텔 납품 사례가 아닙니다.",
+    },
+    {
         "slug": "vista-lumina-ux",
         "track": "vista_lumina_ux",
         "title": "VISTA LUMINA HOTEL UX",
@@ -553,6 +578,73 @@ def redesign_page(p):
     return head(p) + HEADER.replace('href="../index.html#work" aria-current="true"', 'href="../index.html#work"') + body + footer
 
 
+def music_page(p):
+    tag_cls = {"live": "tag tag-live", "concept": "tag tag-concept", "": "tag"}
+    tags = "".join(f'<li class="{tag_cls[k]}">{esc(v)}</li>' for k, v in p["tags"])
+    meta = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in p["meta"])
+    meta += f"<div><dt>도구</dt><dd>{tools_html(p['tools'])}</dd></div>"
+    ch_attrs = f'target="_blank" rel="noopener" data-track="view_project_click" data-project-name="{p["track"]}" data-link-type="external"'
+    channel_btn = f'<a class="btn btn-primary" href="{p["channel_url"]}" {ch_attrs} data-cta-location="still_stories_channel">채널 보기 <span aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a>'
+
+    secs = [section(1, "기획 의도", f"<p>{esc(p['brief'])}</p>")]
+    pts = "".join(f"<li><h3>{esc(t)}</h3><p>{esc(d)}</p></li>" for t, d in p["process"])
+    secs.append(section(2, "만드는 방식", f'<ol class="cs-points">{pts}</ol>'))
+
+    # 대표 영상: iframe 대신 썸네일 카드(가벼움). 클릭하면 YouTube 새 창.
+    if p["videos"]:
+        cards = "".join(
+            f'<li class="mv-card"><a class="mv-thumb" href="https://www.youtube.com/watch?v={esc(vid)}" {ch_attrs} data-cta-location="still_stories_video" data-video-id="{esc(vid)}">'
+            f'<img src="https://i.ytimg.com/vi/{esc(vid)}/hqdefault.jpg" alt="{esc(title)} 뮤직비디오 썸네일" width="480" height="360" loading="lazy">'
+            f'<span class="mv-play" aria-hidden="true"></span><span class="sr-only">YouTube에서 재생 (새 창)</span></a>'
+            f'<p class="mv-no">{i + 1:02d}</p><h3 class="mv-title">{esc(title)}</h3><p class="mv-desc">{esc(desc)}</p></li>'
+            for i, (vid, title, desc) in enumerate(p["videos"])
+        )
+        vids = f'<ul class="mv-cards">{cards}</ul><p class="cs-small">썸네일을 누르면 YouTube에서 재생됩니다.</p>'
+    else:
+        vids = f'<p>대표 뮤직비디오는 채널에서 바로 보실 수 있습니다.</p><div class="cs-actions">{channel_btn}</div>'
+    secs.append(section(3, "대표 영상", vids))
+
+    hp = "".join(f"<li><h3>{esc(t)}</h3><p>{esc(d)}</p></li>" for t, d in p["hotel"])
+    secs.append(section(4, "호텔 마케팅으로의 확장", f'<p>장면을 음악으로 기억하게 만드는 일은 호텔이 고객에게 남기고 싶은 경험과 같습니다.</p><ol class="cs-points">{hp}</ol><p class="cs-small">적용 제안입니다. 실제 호텔 캠페인 실적은 아닙니다.</p>'))
+
+    body = f"""
+    <main id="main">
+        <article>
+            <header class="cs-cover">
+                <div class="wrap">
+                    <p class="eyebrow"><a href="../index.html#archive">Earlier Work</a></p>
+                    <div class="cs-cover-grid">
+                        <div>
+                            <ul class="tags">{tags}</ul>
+                            <h1 class="cs-title">{esc(p['title'])}</h1>
+                            <p class="hero-lead">{esc(p['summary'])}</p>
+                            <div class="cs-cover-cta">{channel_btn}</div>
+                        </div>
+                        <div class="case-cover cover-navy mv-cover" aria-hidden="true">
+                            <span class="case-no">♪ {esc(p['channel_name'])}</span>
+                            <span class="case-mark">STILL<br>STORIES</span>
+                        </div>
+                    </div>
+                    <dl class="case-meta cs-meta">{meta}</dl>
+                </div>
+            </header>
+
+            <div class="wrap cs-content">{''.join(secs)}
+
+                <aside class="cs-honest" aria-label="표기 안내">
+                    <p>{esc(p['honest'])}</p>
+                </aside>
+                <div class="cs-actions">
+                    <a class="btn btn-line" href="../index.html#archive">다른 작업 보기</a>
+                    <a class="btn btn-primary" href="../index.html#contact" data-track="cta_contact_click" data-cta-location="work_{p['track']}">문의하기</a>
+                </div>
+            </div>
+        </article>
+    </main>
+"""
+    return head(p) + HEADER.replace('href="../index.html#work" aria-current="true"', 'href="../index.html#work"') + body + FOOTER
+
+
 def main():
     os.makedirs(os.path.join(ROOT, "work"), exist_ok=True)
     for i, p in enumerate(PROJECTS):
@@ -563,7 +655,8 @@ def main():
     for p in ARCHIVE:
         path = os.path.join(ROOT, "work", f"{p['slug']}.html")
         with open(path, "w", encoding="utf-8") as f:
-            f.write(redesign_page(p) if p.get("kind") == "redesign" else archive_page(p))
+            kind = p.get("kind")
+            f.write(redesign_page(p) if kind == "redesign" else music_page(p) if kind == "music" else archive_page(p))
         print("wrote", os.path.relpath(path, ROOT))
 
 
