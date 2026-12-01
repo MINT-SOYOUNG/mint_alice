@@ -58,7 +58,7 @@ PROJECTS = [
         "target": "기념일 커플(성인 2인), 자녀 동반 가족",
         "strategy": [
             ("예약의 네 가지 조건", "고객이 패키지를 예약하는 조건을 구매 가치 · 판매 가능성 · 거래 확신 · 편의로 나눠 봅니다."),
-            ("채널 역할 분담", "Low Demand 기간엔 OTA로 신규 고객을 확보하고, 공식 홈페이지는 전용 혜택과 reasonable한 요금으로 Direct Booking을 이끕니다."),
+            ("채널 역할 분담", "Low Demand 기간엔 OTA로 신규 고객을 모으고, 공식 홈페이지는 전용 혜택과 Best Rate Guarantee로 Direct Booking을 이끕니다."),
             ("재방문", "예약 경로와 관계없이 투숙 중 동의한 고객에게 다음 방문 상품을 안내하고, OTA 유입과 Direct Booking 재방문은 따로 기록합니다."),
         ],
         "flow_title": "채널 퍼널",

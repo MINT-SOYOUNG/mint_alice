@@ -48,7 +48,7 @@
             test: /(직접\s*예약|직판|d2c|direct\s*booking|다이렉트\s*부킹|퍼널|ota|수수료|전환|채널)/i,
             reply: [
                 "Direct Booking 퍼널은 'OTA에서 발견 → 공식 홈페이지에서 조건 비교 → 예약 확정 → 투숙 후 재방문'의 흐름으로 설계합니다.",
-                "· Low Demand 기간엔 OTA로 신규 고객을 확보하고, 할인·수수료를 뺀 Net Revenue를 확인합니다.",
+                "· Low Demand 기간엔 OTA로 신규 고객을 모으고, 할인·수수료를 뺀 Net Revenue를 확인합니다.",
                 "· 공식 홈페이지에서는 세금 포함 총액, 취소 조건, 호텔이 보장할 수 있는 혜택을 예약 전에 보여 줍니다.",
                 "· 성과는 Direct Booking 전환율과 채널별 매출을 나눠 보고, Direct Booking 비중만 올랐다면 채널 이동부터 점검합니다.",
                 "자세한 내용은 Selected Work의 '특급호텔 2인 패키지 예약 전환 전략'에서 보실 수 있습니다."
