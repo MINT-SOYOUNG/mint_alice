@@ -509,7 +509,7 @@ def redesign_page(p):
     secs.append(section(4, "구현하며 바꾼 점", f'<ul class="cs-list">{ch}</ul>'))
 
     mk = "".join(f"<li><strong>{esc(t)}</strong><span>{esc(d)}</span></li>" for t, d in p["marketer"])
-    secs.append(section(5, "호텔 마케터 관점의 개선 포인트", f'<p>지금 다시 기획한다면, 디자인보다 예약으로 이어지는 흐름을 먼저 손보겠습니다.</p><ol class="cs-points">{mk}</ol>'))
+    secs.append(section(5, "호텔 마케터 관점의 개선 포인트", f'<p>마케터 관점의 다음 단계: 디자인 완성도 위에 Direct Booking 전환 흐름을 더합니다.</p><ol class="cs-points">{mk}</ol>'))
 
     sw = "".join(
         f'<li><span class="cs-swatch" style="background:{c}"></span><span class="cs-swatch-label">{esc(k)}</span><code>{esc(c)}</code></li>'
