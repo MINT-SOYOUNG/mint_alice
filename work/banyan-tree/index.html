@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Banyan Tree Haeundae Busan · 웹사이트 리디자인 (개인 학습 작업)</title>
+    <meta name="description" content="2024 웹디자인 스터디에서 반얀트리 해운대 부산 오픈 전에 만든 Figma 시안을 반응형 웹페이지로 구현한 개인 학습 작업입니다. 공식 사이트가 아닙니다.">
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+    <a class="skip" href="#main">본문 바로가기</a>
+
+    <div class="pf-ribbon" role="note">
+        <p><strong>포트폴리오 작업</strong> · 2024 웹디자인 스터디 개인 리디자인 · 반얀트리 공식 사이트가 아닙니다</p>
+        <a href="../banyan-tree-redesign.html">작업 설명 보기 <span aria-hidden="true">→</span></a>
+    </div>
+
+    <header class="hd" id="top">
+        <div class="hd-inner">
+            <a class="logo" href="#top" aria-label="Banyan Tree Haeundae Busan 처음으로">
+                <span class="logo-main">BANYAN TREE</span>
+                <span class="logo-sub">HAEUNDAE BUSAN</span>
+            </a>
+            <nav class="gnb" id="gnb" aria-label="주요 메뉴">
+                <ul>
+                    <li><a href="#offers">Accommodation</a></li>
+                    <li><a href="#offers">Dining</a></li>
+                    <li><a href="#gallery">Facilities</a></li>
+                    <li><a href="#offers">Meeting &amp; Wedding</a></li>
+                    <li><a href="#offers">Spa</a></li>
+                </ul>
+            </nav>
+            <div class="hd-util">
+                <span class="lang">ENG</span>
+                <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnb">
+                    <span class="sr-only">메뉴 열기</span><span class="bar"></span><span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero" aria-labelledby="heroTitle">
+            <picture>
+                <source type="image/webp" srcset="../../img/banyan/hero-900.webp 900w, ../../img/banyan/hero-1664.webp 1664w" sizes="100vw">
+                <img class="hero-img" src="../../img/banyan/hero-1664.jpg" srcset="../../img/banyan/hero-900.jpg 900w, ../../img/banyan/hero-1664.jpg 1664w" sizes="100vw" alt="바위 해안과 숲에 둘러싸인 원형 수영장을 위에서 내려다본 리조트 풍경" width="1664" height="640">
+            </picture>
+            <div class="hero-copy">
+                <p class="eyebrow hero-eyebrow" data-reveal>Haeundae · Busan</p>
+                <h1 id="heroTitle" class="hero-title" data-reveal>
+                    <span>Global</span><span class="dot" aria-hidden="true">·</span><span>Luxurious</span><span class="dot" aria-hidden="true">·</span><span>Best</span>
+                </h1>
+            </div>
+        </section>
+
+        <!-- Booking -->
+        <section class="booking" aria-label="객실 예약 (데모)">
+            <form class="book-form" id="bookForm" novalidate>
+                <div class="bf-field">
+                    <label for="checkIn">Check In</label>
+                    <input type="date" id="checkIn" name="checkIn" required>
+                </div>
+                <div class="bf-arrow" aria-hidden="true"><span id="nights">1 Night</span></div>
+                <div class="bf-field">
+                    <label for="checkOut">Check Out</label>
+                    <input type="date" id="checkOut" name="checkOut" required>
+                </div>
+                <div class="bf-field bf-guest">
+                    <span class="bf-label" id="adultLabel">Adult</span>
+                    <div class="stepper" role="group" aria-labelledby="adultLabel">
+                        <button type="button" data-step="adult" data-dir="-1" aria-label="성인 한 명 줄이기">−</button>
+                        <output id="adult" aria-live="polite">2</output>
+                        <button type="button" data-step="adult" data-dir="1" aria-label="성인 한 명 늘리기">+</button>
+                    </div>
+                </div>
+                <div class="bf-field bf-guest">
+                    <span class="bf-label" id="childLabel">Children</span>
+                    <div class="stepper" role="group" aria-labelledby="childLabel">
+                        <button type="button" data-step="child" data-dir="-1" aria-label="어린이 한 명 줄이기">−</button>
+                        <output id="child" aria-live="polite">0</output>
+                        <button type="button" data-step="child" data-dir="1" aria-label="어린이 한 명 늘리기">+</button>
+                    </div>
+                </div>
+                <button class="bf-submit" type="submit">Reservation</button>
+            </form>
+            <p class="bf-status" id="bookStatus" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- Special Offers -->
+        <section class="offers" id="offers" aria-labelledby="offersTitle">
+            <div class="sec-head" data-reveal>
+                <p class="eyebrow">Luxury Hotel Experience</p>
+                <h2 id="offersTitle" class="sec-title">Special Offers</h2>
+            </div>
+            <div class="carousel" data-reveal>
+                <button class="car-btn prev" type="button" aria-label="이전 오퍼" data-car="-1">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                </button>
+                <ul class="offer-list" id="offerList">
+                    <li class="offer">
+                        <picture><source type="image/webp" srcset="../../img/banyan/offer-stay-480.webp 480w, ../../img/banyan/offer-stay-800.webp 800w" sizes="(max-width: 768px) 80vw, 25vw"><img src="../../img/banyan/offer-stay-800.jpg" srcset="../../img/banyan/offer-stay-480.jpg 480w, ../../img/banyan/offer-stay-800.jpg 800w" sizes="(max-width: 768px) 80vw, 25vw" alt="숲속에 흩어진 붉은 지붕 빌라를 위에서 본 모습" width="800" height="543" loading="lazy"></picture>
+                        <div class="offer-body"><p class="offer-cat">Stay</p><h3>Rooms &amp; Villas</h3><a class="more" href="#offers">More</a></div>
+                    </li>
+                    <li class="offer">
+                        <picture><source type="image/webp" srcset="../../img/banyan/offer-dining-480.webp 480w, ../../img/banyan/offer-dining-800.webp 800w" sizes="(max-width: 768px) 80vw, 25vw"><img src="../../img/banyan/offer-dining-800.jpg" srcset="../../img/banyan/offer-dining-480.jpg 480w, ../../img/banyan/offer-dining-800.jpg 800w" sizes="(max-width: 768px) 80vw, 25vw" alt="버섯과 채소를 담은 전골 냄비" width="800" height="543" loading="lazy"></picture>
+                        <div class="offer-body"><p class="offer-cat">Dining</p><h3>Dining</h3><a class="more" href="#offers">More</a></div>
+                    </li>
+                    <li class="offer">
+                        <picture><source type="image/webp" srcset="../../img/banyan/offer-wedding-480.webp 480w, ../../img/banyan/offer-wedding-800.webp 800w" sizes="(max-width: 768px) 80vw, 25vw"><img src="../../img/banyan/offer-wedding-800.jpg" srcset="../../img/banyan/offer-wedding-480.jpg 480w, ../../img/banyan/offer-wedding-800.jpg 800w" sizes="(max-width: 768px) 80vw, 25vw" alt="손을 맞잡은 신랑과 신부" width="800" height="543" loading="lazy"></picture>
+                        <div class="offer-body"><p class="offer-cat">Celebration</p><h3>Meeting &amp; Wedding</h3><a class="more" href="#offers">More</a></div>
+                    </li>
+                    <li class="offer">
+                        <picture><source type="image/webp" srcset="../../img/banyan/offer-spa-480.webp 480w, ../../img/banyan/offer-spa-800.webp 800w" sizes="(max-width: 768px) 80vw, 25vw"><img src="../../img/banyan/offer-spa-800.jpg" srcset="../../img/banyan/offer-spa-480.jpg 480w, ../../img/banyan/offer-spa-800.jpg 800w" sizes="(max-width: 768px) 80vw, 25vw" alt="촛불 옆에 말아 둔 스파 타월" width="800" height="543" loading="lazy"></picture>
+                        <div class="offer-body"><p class="offer-cat">Wellness</p><h3>Spa</h3><a class="more" href="#offers">More</a></div>
+                    </li>
+                </ul>
+                <button class="car-btn next" type="button" aria-label="다음 오퍼" data-car="1">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+            <p class="view-all" data-reveal><a href="#offers">전체보기</a></p>
+        </section>
+
+        <!-- Gallery -->
+        <section class="gallery" id="gallery" aria-labelledby="galleryTitle">
+            <div class="sec-head" data-reveal>
+                <p class="eyebrow">Gallery</p>
+                <h2 id="galleryTitle" class="sec-title">Banyan Tree Haeundae Busan</h2>
+            </div>
+            <ul class="g-list">
+                <li data-reveal><figure><picture><source type="image/webp" srcset="../../img/banyan/gallery-golf-400.webp 400w, ../../img/banyan/gallery-golf-600.webp 600w" sizes="(max-width: 768px) 50vw, 17vw"><img src="../../img/banyan/gallery-golf-600.jpg" srcset="../../img/banyan/gallery-golf-400.jpg 400w, ../../img/banyan/gallery-golf-600.jpg 600w" sizes="(max-width: 768px) 50vw, 17vw" alt="벙커가 있는 골프 코스" width="600" height="600" loading="lazy"></picture><figcaption>Golf</figcaption></figure></li>
+                <li data-reveal><figure><picture><source type="image/webp" srcset="../../img/banyan/gallery-healing-400.webp 400w, ../../img/banyan/gallery-healing-600.webp 600w" sizes="(max-width: 768px) 50vw, 17vw"><img src="../../img/banyan/gallery-healing-600.jpg" srcset="../../img/banyan/gallery-healing-400.jpg 400w, ../../img/banyan/gallery-healing-600.jpg 600w" sizes="(max-width: 768px) 50vw, 17vw" alt="숲과 맞닿은 맑은 물가" width="600" height="600" loading="lazy"></picture><figcaption>Healing</figcaption></figure></li>
+                <li data-reveal><figure><picture><source type="image/webp" srcset="../../img/banyan/gallery-photo-400.webp 400w, ../../img/banyan/gallery-photo-600.webp 600w" sizes="(max-width: 768px) 50vw, 17vw"><img src="../../img/banyan/gallery-photo-600.jpg" srcset="../../img/banyan/gallery-photo-400.jpg 400w, ../../img/banyan/gallery-photo-600.jpg 600w" sizes="(max-width: 768px) 50vw, 17vw" alt="노을 진 해변을 걷는 사람" width="600" height="600" loading="lazy"></picture><figcaption>Photo</figcaption></figure></li>
+                <li data-reveal><figure><picture><source type="image/webp" srcset="../../img/banyan/gallery-private-400.webp 400w, ../../img/banyan/gallery-private-600.webp 600w" sizes="(max-width: 768px) 50vw, 17vw"><img src="../../img/banyan/gallery-private-600.jpg" srcset="../../img/banyan/gallery-private-400.jpg 400w, ../../img/banyan/gallery-private-600.jpg 600w" sizes="(max-width: 768px) 50vw, 17vw" alt="바다 위 빌라로 이어지는 나무 데크" width="600" height="600" loading="lazy"></picture><figcaption>Private</figcaption></figure></li>
+                <li data-reveal><figure><picture><source type="image/webp" srcset="../../img/banyan/gallery-restaurant-400.webp 400w, ../../img/banyan/gallery-restaurant-600.webp 600w" sizes="(max-width: 768px) 50vw, 17vw"><img src="../../img/banyan/gallery-restaurant-600.jpg" srcset="../../img/banyan/gallery-restaurant-400.jpg 400w, ../../img/banyan/gallery-restaurant-600.jpg 600w" sizes="(max-width: 768px) 50vw, 17vw" alt="샹들리에가 걸린 레스토랑 실내" width="600" height="600" loading="lazy"></picture><figcaption>Restaurant</figcaption></figure></li>
+                <li data-reveal><figure><picture><source type="image/webp" srcset="../../img/banyan/gallery-mountain-400.webp 400w, ../../img/banyan/gallery-mountain-600.webp 600w" sizes="(max-width: 768px) 50vw, 17vw"><img src="../../img/banyan/gallery-mountain-600.jpg" srcset="../../img/banyan/gallery-mountain-400.jpg 400w, ../../img/banyan/gallery-mountain-600.jpg 600w" sizes="(max-width: 768px) 50vw, 17vw" alt="푸른 산과 계곡" width="600" height="600" loading="lazy"></picture><figcaption>Mountain</figcaption></figure></li>
+            </ul>
+        </section>
+
+        <!-- Newsletter & Membership -->
+        <section class="duo" aria-label="뉴스레터와 멤버십">
+            <div class="duo-col duo-news" data-reveal>
+                <h2 class="duo-title">온라인 뉴스레터</h2>
+                <p>뉴스레터를 신청하시면 매월 반얀트리에서 진행되는<br class="br-pc"> 다양한 이벤트와 프로모션을 가장 먼저 만나 보실 수 있습니다.</p>
+                <button class="btn-line" type="button" data-demo>구독 신청하기</button>
+            </div>
+            <div class="duo-col duo-member" data-reveal>
+                <h2 class="duo-title">Reward &amp; Membership</h2>
+                <p>반얀트리가 제안하는 멤버십을 통해<br class="br-pc"> 더욱 특별한 서비스를 경험해 보시기 바랍니다.</p>
+                <button class="btn-line" type="button" data-demo>자세히 보기</button>
+            </div>
+            <p class="demo-status" id="demoStatus" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- About -->
+        <section class="about" aria-labelledby="aboutTitle">
+            <picture>
+                <source type="image/webp" srcset="../../img/banyan/about-960.webp 960w, ../../img/banyan/about-1920.webp 1920w" sizes="100vw">
+                <img class="about-img" src="../../img/banyan/about-1920.jpg" srcset="../../img/banyan/about-960.jpg 960w, ../../img/banyan/about-1920.jpg 1920w" sizes="100vw" alt="" width="1920" height="348" loading="lazy">
+            </picture>
+            <div class="about-copy" data-reveal>
+                <p class="eyebrow" id="aboutTitle">About Banyan Tree</p>
+                <p class="about-text">아름다운 자연경관에 반하고,<br><strong>럭셔리함과 프라이빗함에<br>한 번 더 반하는 리조트</strong></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="ft">
+        <div class="ft-inner">
+            <div class="logo logo-ft" aria-hidden="true">
+                <span class="logo-main">BANYAN TREE</span>
+                <span class="logo-sub">HAEUNDAE BUSAN</span>
+            </div>
+            <div class="ft-text">
+                <ul class="ft-links" aria-label="푸터 메뉴(데모)">
+                    <li>오시는 길</li><li>채용정보</li><li>이용 약관</li><li>개인정보 처리방침</li>
+                </ul>
+                <p class="ft-note">이 페이지는 2024 웹디자인 스터디에서 반얀트리 해운대 부산 오픈 전에 만든 <strong>개인 학습용 리디자인</strong>입니다. 공식 의뢰가 아니며, 실제 호텔·운영사와 관계없습니다.</p>
+                <p class="ft-note">사진: 스톡 이미지 · 디자인·구현: 양소영 Eunice Yang · <a href="../../index.html#archive">포트폴리오로 돌아가기</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

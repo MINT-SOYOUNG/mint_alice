@@ -367,6 +367,46 @@ ARCHIVE = [
         "mood": "Luxury · Living · Dynamic",
         "honest": "실제 호텔과 관계없는 가상 브랜드입니다. 교육 과정에서 만든 학습 작업이며 성과 수치는 없습니다. 화면 속 이미지: AI 생성 및 스톡 이미지 활용.",
     },
+    {
+        "kind": "redesign",
+        "slug": "banyan-tree-redesign",
+        "track": "banyan_tree_redesign",
+        "title": "반얀트리 해운대 부산 웹사이트 리디자인",
+        "summary": "반얀트리 해운대 부산이 문을 열기 전, 공식 사이트를 가정해 2024 웹디자인 스터디에서 만든 Figma 시안입니다. 2026년에 이 시안을 반응형 웹페이지로 직접 구현했습니다.",
+        "cover_img": "graphic_banyan",
+        "cover_alt": "반얀트리 해운대 부산 리디자인 구현 화면: PC와 모바일 첫 화면",
+        "tags": [("", "웹디자인 스터디 · 개인 리디자인 · 2024"), ("concept", "공식 의뢰 아님")],
+        "meta": [("성격", "2024 웹디자인 스터디 개인 리디자인 · 오픈 전 가정"), ("시기", "시안 2024 · 웹 구현 2026"), ("한 일", "메인 페이지 디자인 · 반응형 구현 · 예약 바 데모")],
+        "tools": ["Figma", "HTML/CSS", "JavaScript"],
+        "live": "banyan-tree/index.html",
+        "brief": "반얀트리 해운대 부산이 문을 열기 전, ‘이 호텔의 공식 사이트를 만든다면’을 가정해 메인 페이지를 Figma로 디자인했습니다. 2026년에는 이 시안의 구성과 순서를 지키면서 특급호텔 사이트의 톤으로 다듬고, 실제로 작동하는 반응형 웹페이지로 구현했습니다.",
+        "journey": ["예약 바", "Special Offers", "Gallery", "뉴스레터 · 멤버십", "About"],
+        "journey_note": "첫 화면에서 바로 날짜를 고르게 하고, 상품과 분위기를 보여 준 뒤 재방문 장치(뉴스레터·멤버십)로 마무리하는 구성입니다.",
+        "slides": [
+            ("compare-2024", "2024 · Figma 시안", "웹디자인 스터디 원본 시안(데스크톱 1920). 운영사 정보가 담긴 푸터는 잘라 냈습니다.", 1200, 1470),
+            ("compare-2026-pc", "2026 · 웹 구현 (PC)", "같은 구성을 에디토리얼 톤으로 다듬고, 스크롤하면 섹션이 천천히 나타나게 했습니다.", 1200, 2922),
+            ("compare-2026-m", "2026 · 웹 구현 (모바일)", "모바일 시안 없이 데스크톱 시안을 기준으로 직접 설계했습니다.", 600, 6397),
+        ],
+        "changes": [
+            "오타 수정: Accomodation → Accommodation, RESRAURANT → RESTAURANT",
+            "SPECIAL OFFERS 위에 떠 있던 숫자 ‘0’ 삭제",
+            "예약 바: 날짜와 인원을 실제로 고르고 숙박일이 계산되는 데모로 구현 (예약 전송은 없음)",
+            "로고: 실제 상표 이미지 대신 글자 워드마크로 대체",
+            "푸터: 실제 운영사 정보(회사명·대표자·사업자번호·주소·전화번호)를 모두 빼고 개인 학습 작업 표기로 교체",
+            "사진 속 글자를 지우고 글자는 HTML로 다시 얹어, 검색과 스크린리더가 읽을 수 있게 함",
+            "스크롤 등장 효과는 은은하고 천천히, ‘동작 줄이기’ 설정을 켠 방문자에게는 효과 없이 표시",
+        ],
+        "marketer": [
+            ("다이렉트 부킹(Direct Booking) 혜택을 첫 화면에", "예약 바 옆에 ‘공식 홈페이지 예약 시 혜택’을 한 줄로 보여 주면, OTA 대신 공식 채널에서 예약할 이유가 생깁니다."),
+            ("Special Offers를 패키지 상품 카드로", "사진 나열 대신 기간, 포함 혜택, 시작 요금을 적은 패키지 카드로 바꾸고 바로 예약으로 연결합니다."),
+            ("멤버십은 회원 전용 요금으로 구체적으로", "‘특별한 서비스’ 대신 회원 전용 요금과 혜택을 적어 재방문과 다이렉트 부킹을 함께 이끕니다."),
+            ("갤러리는 지역성이 보이는 사진으로", "해운대와 부산 바다가 보이는 사진으로 바꿔, 이 호텔에서만 가능한 경험을 보여 줍니다."),
+            ("예약 바와 오퍼 클릭을 측정", "GA4 이벤트로 예약 바 사용과 오퍼 클릭을 나눠 보고, 어떤 상품이 예약으로 이어지는지 확인합니다."),
+        ],
+        "colors": [("Main", "#255B4D"), ("Point", "#4AB096"), ("Sub", "#D1B180"), ("Sub", "#111111")],
+        "fonts": "Cormorant Garamond · Noto Sans KR",
+        "honest": "공식 의뢰가 아닌 2024 웹디자인 스터디 개인 리디자인입니다. 반얀트리 해운대 부산 오픈 전에 가정해 만든 작업이며, 실제 호텔·운영사와 관계없습니다. 사진은 스톡 이미지이며 성과 수치는 없습니다. ‘호텔 마케터 관점의 개선 포인트’는 지금 다시 기획한다면 바꿀 점으로, 구현 페이지에는 반영하지 않았습니다.",
+    },
 ]
 
 
@@ -436,6 +476,85 @@ def archive_page(p):
     return head(p) + HEADER.replace('href="../index.html#work" aria-current="true"', 'href="../index.html#work"') + body + FOOTER
 
 
+def redesign_page(p):
+    tag_cls = {"live": "tag tag-live", "concept": "tag tag-concept", "": "tag"}
+    tags = "".join(f'<li class="{tag_cls[k]}">{esc(v)}</li>' for k, v in p["tags"])
+    meta = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in p["meta"])
+    meta += f"<div><dt>도구</dt><dd>{tools_html(p['tools'])}</dd></div>"
+    live = f'<a class="btn btn-primary" href="{p["live"]}" data-track="view_project_click" data-project-name="{p["track"]}" data-link-type="internal">구현 페이지 열기 <span aria-hidden="true">↗</span></a>'
+
+    secs = [section(1, "과제", f"<p>{esc(p['brief'])}</p>")]
+    flow = "".join(f"<li>{esc(s)}</li>" for s in p["journey"])
+    secs.append(section(2, "페이지 구성", f'<p class="cs-label">메인 페이지 흐름</p><ol class="flow">{flow}</ol><p class="cs-small">{esc(p["journey_note"])}</p>'))
+
+    n = len(p["slides"])
+    slides = "".join(
+        f'<li class="cmp-slide" id="cmp{i + 1}" role="group" aria-roledescription="슬라이드" aria-label="{i + 1} / {n}: {esc(t)}">'
+        f'<div class="cmp-frame{" cmp-frame-m" if w < 1000 else ""}" tabindex="0" aria-label="{esc(t)} 화면, 안에서 스크롤해 전체를 볼 수 있습니다">'
+        f'<picture><source type="image/webp" srcset="../img/banyan/{k}.webp"><img src="../img/banyan/{k}.jpg" alt="{esc(t)} 전체 화면" width="{w}" height="{h}" loading="lazy"></picture></div>'
+        f'<p class="cmp-cap"><strong>{esc(t)}</strong>{esc(d)}</p></li>'
+        for i, (k, t, d, w, h) in enumerate(p["slides"])
+    )
+    dots = "".join(f'<li><button type="button" data-cmp-go="{i}" aria-label="{i + 1}번 슬라이드: {esc(t)}"{" aria-current=\"true\"" if i == 0 else ""}></button></li>' for i, (k, t, d, w, h) in enumerate(p["slides"]))
+    compare = (
+        f'<div class="cmp" data-cmp aria-roledescription="슬라이더" aria-label="2024 시안과 2026 구현 비교">'
+        f'<ol class="cmp-track">{slides}</ol>'
+        f'<div class="cmp-nav"><button type="button" class="cmp-btn" data-cmp-dir="-1" aria-label="이전 슬라이드">←</button>'
+        f'<ol class="cmp-dots">{dots}</ol>'
+        f'<button type="button" class="cmp-btn" data-cmp-dir="1" aria-label="다음 슬라이드">→</button></div></div>'
+        f'<p class="cs-small">화면 안에서 위아래로 스크롤하면 전체 페이지를, 좌우로 넘기면 다음 화면을 볼 수 있습니다.</p>'
+        f'<div class="cmp-live">{live}</div>'
+    )
+    secs.append(section(3, "2024 시안 → 2026 구현", compare))
+
+    ch = "".join(f"<li>{esc(c)}</li>" for c in p["changes"])
+    secs.append(section(4, "구현하며 바꾼 점", f'<ul class="cs-list">{ch}</ul>'))
+
+    mk = "".join(f"<li><strong>{esc(t)}</strong><span>{esc(d)}</span></li>" for t, d in p["marketer"])
+    secs.append(section(5, "호텔 마케터 관점의 개선 포인트", f'<p>지금 다시 기획한다면, 디자인보다 예약으로 이어지는 흐름을 먼저 손보겠습니다.</p><ol class="cs-points">{mk}</ol>'))
+
+    sw = "".join(
+        f'<li><span class="cs-swatch" style="background:{c}"></span><span class="cs-swatch-label">{esc(k)}</span><code>{esc(c)}</code></li>'
+        for k, c in p["colors"]
+    )
+    secs.append(section(6, "스타일가이드", f'<ul class="cs-swatches">{sw}</ul><dl class="cs-kv"><div><dt>서체</dt><dd>{esc(p["fonts"])}</dd></div></dl>'))
+
+    body = f"""
+    <main id="main">
+        <article>
+            <header class="cs-cover">
+                <div class="wrap">
+                    <p class="eyebrow"><a href="../index.html#archive">Earlier Work</a></p>
+                    <div class="cs-cover-grid">
+                        <div>
+                            <ul class="tags">{tags}</ul>
+                            <h1 class="cs-title">{esc(p['title'])}</h1>
+                            <p class="hero-lead">{esc(p['summary'])}</p>
+                            <div class="cs-cover-cta">{live}</div>
+                        </div>
+                        <div class="cs-cover-img">{picture(p['cover_img'], p['cover_alt'], "(max-width: 768px) 100vw, 400px", eager=True)}</div>
+                    </div>
+                    <dl class="case-meta cs-meta">{meta}</dl>
+                </div>
+            </header>
+
+            <div class="wrap cs-content">{''.join(secs)}
+
+                <aside class="cs-honest" aria-label="표기 안내">
+                    <p>{esc(p['honest'])}</p>
+                </aside>
+                <div class="cs-actions">
+                    <a class="btn btn-line" href="../index.html#archive">다른 작업 보기</a>
+                    <a class="btn btn-primary" href="../index.html#contact" data-track="cta_contact_click" data-cta-location="work_{p['track']}">문의하기</a>
+                </div>
+            </div>
+        </article>
+    </main>
+"""
+    footer = FOOTER.replace('<script src="../js/site.js"></script>', '<script src="../js/site.js"></script>\n    <script src="../js/compare.js"></script>')
+    return head(p) + HEADER.replace('href="../index.html#work" aria-current="true"', 'href="../index.html#work"') + body + footer
+
+
 def main():
     os.makedirs(os.path.join(ROOT, "work"), exist_ok=True)
     for i, p in enumerate(PROJECTS):
@@ -446,7 +565,7 @@ def main():
     for p in ARCHIVE:
         path = os.path.join(ROOT, "work", f"{p['slug']}.html")
         with open(path, "w", encoding="utf-8") as f:
-            f.write(archive_page(p))
+            f.write(redesign_page(p) if p.get("kind") == "redesign" else archive_page(p))
         print("wrote", os.path.relpath(path, ROOT))
 
 
