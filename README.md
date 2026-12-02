@@ -18,9 +18,11 @@ js/ai-chat.js       AI 브랜드 상담 도우미 위젯 (바닐라 JS, 브라�
 api/chat.js         Vercel 서버리스 함수 — POST /api/chat (OpenAI 호출 + 폴백 응답)
 img/og-cover.png    공유 미리보기 이미지 (1200×630)
 img/graphic_*.jpg   Earlier Work 이미지
+work/               프로젝트 상세 페이지 · 반얀트리 리디자인 구현 페이지(3D 스위트 프리뷰 포함)
 ```
 
-외부 라이브러리 없이 동작합니다. 폰트(Noto Sans KR · Noto Serif KR)만 Google Fonts에서 불러옵니다.
+폰트(Noto Sans KR · Noto Serif KR)만 Google Fonts에서 불러옵니다.
+반얀트리 리디자인 페이지의 3D 프리뷰(`work/banyan-tree/suite3d.js`)만 Three.js 한 파일(`work/banyan-tree/vendor/three.module.min.js`, MIT)을 쓰고, 그 밖의 페이지는 외부 라이브러리 없이 동작합니다. 3D 장면은 모델·이미지 파일 없이 코드와 캔버스 텍스처로만 그렸습니다.
 
 ## 디자인 토큰
 
@@ -45,6 +47,7 @@ img/graphic_*.jpg   Earlier Work 이미지
 | `view_project_click` | 프로젝트 보기 CTA | `project_name`, `link_type`, `link_url` |
 | `chatbot_open` | 챗봇 열기 | `entry_point` (floating_button, contact_section 등) |
 | `contact_form_submit` | 문의 폼 검증 통과 후 메일 앱 열기 | `inquiry_type` |
+| `suite3d_view_click` | 반얀트리 리디자인 3D 프리뷰의 시점 버튼(오션뷰·테라스·전체 평면) | `cta_location` |
 
 GTM에서는 이벤트마다 맞춤 이벤트 트리거를 만들고 GA4 이벤트 태그에 위 값을 데이터 영역 변수로 연결합니다.
 

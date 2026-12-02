@@ -5,6 +5,10 @@
 
 그 밖의 HTML/CSS/JS는 외부 라이브러리 없이 직접 작성했습니다.
 
+3D 스위트 공간 프리뷰 (work/banyan-tree/vendor/three.module.min.js)
+- Three.js r160 (MIT License, Copyright 2010-2023 Three.js Authors). https://threejs.org
+- 시점 조작·재질·수면 노멀·나무 결 텍스처는 이 사이트에서 직접 작성했습니다(3D 모델·이미지 파일 없음).
+
 Tool logos (img/tools/*.svg)
 - Claude, Figma, Framer marks: paths from Simple Icons v16.39.0 (CC0-1.0, https://simpleicons.org).
   Shapes and proportions unchanged; only the fill color is set to navy #142438.
