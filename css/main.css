@@ -577,6 +577,7 @@ ul, ol { list-style: none; }
 /* 커버 색: VISTA LUMINA 스타일가이드의 #1F3A2E · #EAE3D9 */
 .cover-deep { background: #1F3A2E; color: #EAE3D9; }
 .cs-body:has(.cs-frames) { max-width: none; }
+.cs-section:has(.cs-frames) { grid-template-columns: 1fr; gap: 24px; }
 .cs-frames { display: grid; gap: 40px; }
 .cs-frames figure { display: grid; gap: 12px; }
 .cs-frames img { width: 100%; height: auto; display: block; border: 1px solid var(--border-subtle); box-shadow: 0 12px 32px rgba(20, 36, 56, .12); }
