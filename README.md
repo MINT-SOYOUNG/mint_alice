@@ -10,7 +10,7 @@
 ## 구조
 
 ```
-index.html          한 페이지 (Hero · Selected Work 4 · Approach · Capabilities · About · Earlier Work · Contact · 챗봇)
+index.html          한 페이지 (Hero · Selected Work 5 · Approach · Capabilities · About · Earlier Work · Contact · 챗봇)
 css/main.css        디자인 토큰(Figma Variables 이름) + 레이아웃 + 챗봇 스타일
 js/analytics.js     GA4/GTM dataLayer 이벤트 (data-track 속성 기반)
 js/site.js          모바일 메뉴 · 연도 · 문의 폼(mailto)
@@ -18,11 +18,13 @@ js/ai-chat.js       AI 브랜드 상담 도우미 위젯 (바닐라 JS, 브라�
 api/chat.js         Vercel 서버리스 함수 — POST /api/chat (OpenAI 호출 + 폴백 응답)
 img/og-cover.png    공유 미리보기 이미지 (1200×630)
 img/graphic_*.jpg   Earlier Work 이미지
-work/               프로젝트 상세 페이지 · 반얀트리 리디자인 구현 페이지(3D 스위트 프리뷰 포함)
+work/               프로젝트 상세 페이지 · 반얀트리 리디자인 구현 페이지(3D 스위트 프리뷰 포함) · VISTA LUMINA 회원가입 온보딩 데모
 ```
 
 폰트(Noto Sans KR · Noto Serif KR)만 Google Fonts에서 불러옵니다.
 반얀트리 리디자인 페이지의 3D 프리뷰(`work/banyan-tree/suite3d.js`)만 Three.js 한 파일(`work/banyan-tree/vendor/three.module.min.js`, MIT)을 쓰고, 그 밖의 페이지는 외부 라이브러리 없이 동작합니다. 3D 장면은 모델·이미지 파일 없이 코드와 캔버스 텍스처로만 그렸습니다.
+
+VISTA LUMINA 회원가입 온보딩 데모(`work/vista-lumina/`)만 React 19 + Vite + Tailwind CSS로 만들었습니다. 배포할 때 빌드가 필요 없도록 빌드 결과(`index.html`, `assets/`, `images/`)를 커밋해 두었고, 원본 소스는 같은 폴더의 `source/`에 있습니다(`work/vista-lumina/README.md`에 다시 빌드하는 방법). 그 밖의 페이지는 지금처럼 빌드 단계 없이 그대로 열립니다.
 
 ## 디자인 토큰
 
