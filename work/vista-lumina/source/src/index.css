@@ -43,4 +43,8 @@
   .demo-bar-inner {
     padding: 8px 24px;
   }
+  /* 상단 바 높이만큼 앱 최소 높이를 줄여 불필요한 스크롤을 없앱니다. */
+  .demo-bar ~ #root main {
+    min-height: calc(100svh - 35px);
+  }
 }
