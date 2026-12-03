@@ -127,7 +127,7 @@ export default function App() {
         </div>
       </section>
 
-      <section className="flex min-w-0 flex-1 flex-col px-7 md:px-9 lg:px-14 xl:px-20">
+      <section className="flex min-w-0 flex-1 flex-col px-5 sm:px-7 md:px-9 lg:px-14 xl:px-20">
         <header className="flex min-h-24 items-center justify-end gap-2 text-sm text-[#62675f]">
           <span>{login ? '아직 회원이 아니신가요?' : '이미 회원이신가요?'}</span>
           <button onClick={() => { setLogin(!login); setStep(0); setNotice(''); }} className="min-h-11 font-semibold text-[#294a3a] underline decoration-[#a9b5a7] underline-offset-4 focus-visible:ring-2">{login ? '회원가입' : '로그인'}</button>
@@ -135,11 +135,11 @@ export default function App() {
         <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center pb-10 pt-3 md:py-5">
           <nav aria-label="가입 진행 상황" className="mb-10 flex items-center">
             {['계정 만들기', '취향 알아보기', '가입 완료'].map((label, index) => <div key={label} className={`flex items-center ${index < 2 ? 'flex-1' : ''}`}>
-              <div className="flex items-center gap-2 whitespace-nowrap">
+              <div className="flex min-w-0 items-center gap-1.5 whitespace-nowrap sm:gap-2">
                 <span aria-current={step === index ? 'step' : undefined} className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${step >= index ? 'bg-[#294b3b] text-white' : 'border border-[#d6d7ce] text-[#777a70]'}`}>{step > index ? <Icon name="check" className="!h-3.5 !w-3.5" /> : index + 1}</span>
-                <span className={`text-xs ${step === index ? 'font-semibold text-[#294b3b]' : 'text-[#71756c]'}`}>{label}</span>
+                <span className={`text-[11px] sm:text-xs ${step === index ? 'font-semibold text-[#294b3b]' : 'text-[#71756c]'}`}>{label}</span>
               </div>
-              {index < 2 && <div className="mx-2 h-px min-w-2 flex-1 bg-[#d9ddd3] lg:mx-3" />}
+              {index < 2 && <div className="mx-1.5 h-px min-w-2 flex-1 bg-[#d9ddd3] sm:mx-2 lg:mx-3" />}
             </div>)}
           </nav>
 
