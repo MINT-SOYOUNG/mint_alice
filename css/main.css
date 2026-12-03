@@ -585,8 +585,9 @@ ul, ol { list-style: none; }
 .cs-frames .cs-step { font-size: 12px; letter-spacing: .12em; color: var(--text-secondary); }
 .cs-frames strong { font-family: var(--font-serif); font-weight: 500; font-size: 18px; }
 .cs-frames figcaption span:last-child { font-size: 14px; color: var(--text-secondary); }
-.cs-frames .cs-pair-figure { max-width: 390px; }
+.cs-frames .cs-pair-figure { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 40px; align-items: start; }
+.cs-frames .cs-pair-figure img { max-width: 390px; }
 @media (max-width: 768px) {
     .cs-frames { gap: 28px; }
-    .cs-frames .cs-pair-figure { max-width: none; }
+    .cs-frames .cs-pair-figure { grid-template-columns: 1fr; gap: 12px; max-width: 390px; }
 }
