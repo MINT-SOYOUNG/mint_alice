@@ -572,3 +572,22 @@ ul, ol { list-style: none; }
     .cmp-frame { height: 64vh; }
 }
 .archive .archive-note a { color: inherit; text-underline-offset: 3px; }
+
+/* ---------- VISTA LUMINA 회원가입 온보딩 데모 ---------- */
+/* 커버 색: VISTA LUMINA 스타일가이드의 #1F3A2E · #EAE3D9 */
+.cover-deep { background: #1F3A2E; color: #EAE3D9; }
+.cs-body:has(.cs-frames) { max-width: none; }
+.cs-section:has(.cs-frames) { grid-template-columns: 1fr; gap: 24px; }
+.cs-frames { display: grid; gap: 40px; }
+.cs-frames figure { display: grid; gap: 12px; }
+.cs-frames img { width: 100%; height: auto; display: block; border: 1px solid var(--border-subtle); box-shadow: 0 12px 32px rgba(20, 36, 56, .12); }
+.cs-frames figcaption { display: grid; gap: 4px; }
+.cs-frames .cs-step { font-size: 12px; letter-spacing: .12em; color: var(--text-secondary); }
+.cs-frames strong { font-family: var(--font-serif); font-weight: 500; font-size: 18px; }
+.cs-frames figcaption span:last-child { font-size: 14px; color: var(--text-secondary); }
+.cs-frames .cs-pair-figure { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 40px; align-items: start; }
+.cs-frames .cs-pair-figure img { max-width: 390px; }
+@media (max-width: 768px) {
+    .cs-frames { gap: 28px; }
+    .cs-frames .cs-pair-figure { grid-template-columns: 1fr; gap: 12px; max-width: 390px; }
+}

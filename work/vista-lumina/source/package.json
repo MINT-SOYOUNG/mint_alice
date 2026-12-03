@@ -1,0 +1,24 @@
+{
+  "name": "vista-lumina-onboarding",
+  "private": true,
+  "version": "1.0.0",
+  "description": "VISTA LUMINA 회원가입 온보딩 인터랙티브 데모 (React + Vite + Tailwind CSS)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0",
+    "vite": "^8.1.7"
+  }
+}

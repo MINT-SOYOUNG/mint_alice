@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Noto Sans KR', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --breakpoint-md: 50rem;
+}
+
+/* 포트폴리오 안에서 데모임을 밝히는 상단 바 (Figma 화면 밖의 사이트 UI) */
+.demo-bar {
+  background: #f3f0e8;
+  border-bottom: 1px solid #e2ddd2;
+  color: #4f5b51;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.demo-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 8px 16px;
+}
+.demo-bar a {
+  color: #294b3b;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.demo-bar a:hover,
+.demo-bar a:focus-visible {
+  text-decoration: underline;
+}
+.demo-bar .demo-bar-label {
+  letter-spacing: 0.01em;
+}
+@media (min-width: 50rem) {
+  .demo-bar-inner {
+    padding: 8px 24px;
+  }
+  /* 상단 바 높이만큼 앱 최소 높이를 줄여 불필요한 스크롤을 없앱니다. */
+  .demo-bar ~ #root main {
+    min-height: calc(100svh - 35px);
+  }
+}
