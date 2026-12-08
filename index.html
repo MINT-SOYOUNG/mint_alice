@@ -21,11 +21,45 @@
     <meta property="og:image:alt" content="양소영 Eunice Yang · 호텔 디지털마케터 포트폴리오">
     <meta name="twitter:card" content="summary_large_image">
 
+    <!-- 구조화 데이터(Person) · 페이지에 실제로 적힌 정보만 넣습니다. -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "양소영 (Eunice Yang)",
+        "jobTitle": "호텔 디지털마케터 (Hotel Digital Marketing & Revenue Specialist)",
+        "description": "숙박 브랜드 전략부터 Direct Booking 전환 퍼널, 웹 구축, AI 마케팅까지 설계하는 부산 기반 호텔 디지털마케터",
+        "url": "https://mint-alice.vercel.app/",
+        "image": "https://mint-alice.vercel.app/img/profile/eunice-photo-960.jpg",
+        "email": "mailto:bluehanavi@gmail.com",
+        "sameAs": [
+            "https://github.com/MINT-SOYOUNG",
+            "https://mint-soyoung.github.io/Staycraft/",
+            "https://www.youtube.com/@stillstoriescinema"
+        ],
+        "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "동아대학교 (Dong-A University)",
+            "department": "일어일문학과"
+        },
+        "knowsAbout": [
+            "Hotel Revenue Management",
+            "OTA Channel Strategy",
+            "Direct Booking",
+            "Digital Marketing",
+            "GA4",
+            "UI/UX Design"
+        ]
+    }
+    </script>
+
     <!--
       GA4 / GTM
       · 모든 CTA 클릭은 js/analytics.js 가 window.dataLayer 로 이벤트를 보냅니다.
-      · GTM 컨테이너 ID를 받으면 아래 GTM_ID 값만 바꾸세요. 'GTM-XXXXXXX' 그대로면 GTM을 불러오지 않습니다.
-      · GTM 안에서 GA4 구성 태그 + 맞춤 이벤트 트리거(cta_contact_click 등)를 연결합니다.
+      · GA4만 쓸 때: js/analytics.js 맨 위의 GA_MEASUREMENT_ID 한 줄에 "G-..."를 넣으면 됩니다.
+      · GTM을 쓸 때: GA_MEASUREMENT_ID 는 비워 두고, 아래 GTM-XXXXXXX 를 실제 컨테이너 ID로 바꾸세요.
+        ('GTM-XXXXXXX' 그대로면 불러오지 않습니다. GTM에서는 맞춤 이벤트 트리거를 연결합니다.)
+      · 둘 중 하나만 켜면 같은 클릭이 두 번 집계되지 않습니다.
     -->
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -422,7 +456,7 @@
                     <p>숙박 브랜드, Direct Booking, 호텔 마케팅 포지션에 관한 제안을 기다립니다.</p>
                     <ul class="contact-links">
                         <li><a href="mailto:bluehanavi@gmail.com" data-track="cta_contact_click" data-cta-location="contact_email">bluehanavi@gmail.com</a></li>
-                        <li><a href="https://github.com/MINT-SOYOUNG" target="_blank" rel="noopener">github.com/MINT-SOYOUNG</a></li>
+                        <li><a href="https://github.com/MINT-SOYOUNG" target="_blank" rel="noopener" data-track="social_click" data-cta-location="contact_github" data-link-type="external">github.com/MINT-SOYOUNG</a></li>
                     </ul>
                     <button type="button" class="btn btn-ghost" data-chat-open="contact_section">AI 도우미에게 먼저 물어보기</button>
                 </div>

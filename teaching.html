@@ -24,8 +24,10 @@
     <!--
       GA4 / GTM
       · 모든 CTA 클릭은 js/analytics.js 가 window.dataLayer 로 이벤트를 보냅니다.
-      · GTM 컨테이너 ID를 받으면 아래 GTM_ID 값만 바꾸세요. 'GTM-XXXXXXX' 그대로면 GTM을 불러오지 않습니다.
-      · GTM 안에서 GA4 구성 태그 + 맞춤 이벤트 트리거(cta_contact_click 등)를 연결합니다.
+      · GA4만 쓸 때: js/analytics.js 맨 위의 GA_MEASUREMENT_ID 한 줄에 "G-..."를 넣으면 됩니다.
+      · GTM을 쓸 때: GA_MEASUREMENT_ID 는 비워 두고, 아래 GTM-XXXXXXX 를 실제 컨테이너 ID로 바꾸세요.
+        ('GTM-XXXXXXX' 그대로면 불러오지 않습니다. GTM에서는 맞춤 이벤트 트리거를 연결합니다.)
+      · 둘 중 하나만 켜면 같은 클릭이 두 번 집계되지 않습니다.
     -->
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -80,7 +82,7 @@
                     <p class="teach-cert"><strong>자격</strong> AI-POT(AI프롬프트활용능력) 2급 · 한국생산성본부 · 2026.08</p>
                     <div class="hero-cta">
                         <a class="btn btn-primary" href="index.html#contact" data-track="cta_contact_click" data-cta-location="teaching_intro">강의 문의하기</a>
-                        <a class="btn btn-ghost" href="index.html#work">프로젝트 보기</a>
+                        <a class="btn btn-ghost" href="index.html#work" data-track="view_project_click" data-project-name="all" data-link-type="internal">프로젝트 보기</a>
                     </div>
                 </div>
                 <figure>
