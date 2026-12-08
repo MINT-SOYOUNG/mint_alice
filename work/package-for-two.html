@@ -97,12 +97,95 @@
                 <div class="cs-body"><p class="cs-label">채널 퍼널</p><ol class="flow"><li>OTA에서 발견</li><li>공식 홈페이지에서 조건 비교</li><li>예약 확정</li><li>투숙 후 재방문</li></ol></div>
             </section>
             <section class="cs-section" aria-labelledby="s5">
-                <h2 id="s5" class="cs-h"><span class="cs-no">05</span>주요 시안</h2>
+                <h2 id="s5" class="cs-h"><span class="cs-no">05</span>레베뉴·예약(RM) 구조</h2>
+                <div class="cs-body">
+                    <p>같은 객실, 같은 요금이라도 어느 채널에서 팔았는지에 따라 객실당 순수익(Net ADR)이 달라집니다. 예시 요금 330,000원을 OTA와 공식 홈페이지에 각각 놓고, 수수료와 전용 혜택 원가까지 반영해 비교했습니다.</p>
+                    <div class="rm">
+                        <p class="cs-label">같은 객실 1박(2인 패키지) · 채널별 Net ADR 비교</p>
+                        <div class="rm-scroll" role="region" aria-labelledby="rmCap" tabindex="0">
+                            <table class="rm-table">
+                                <caption id="rmCap" class="sr-only">예시 요금 330,000원 기준, OTA 판매와 공식 홈페이지 Direct Booking의 채널별 순수익 비교표</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">구분</th>
+                                        <th scope="col">OTA 판매</th>
+                                        <th scope="col" class="is-direct">공식 홈페이지 Direct</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">판매가 (객실 1박 + 조식 2인)</th>
+                                        <td class="num">330,000원</td>
+                                        <td class="num is-direct">330,000원</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">채널 수수료 (예시 15%)</th>
+                                        <td class="num">−49,500원</td>
+                                        <td class="num is-direct">0원</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">결제·정산 비용 (PG 약 2.5%)</th>
+                                        <td class="num">수수료에 포함</td>
+                                        <td class="num is-direct">−8,250원</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">전용 혜택 원가 (웰컴 드링크·레이트 체크아웃, 예시)</th>
+                                        <td class="num">—</td>
+                                        <td class="num is-direct">−30,000원</td>
+                                    </tr>
+                                    <tr class="rm-total">
+                                        <th scope="row">객실당 순수익 (Net ADR)</th>
+                                        <td class="num">280,500원</td>
+                                        <td class="num">291,750원</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">판매가 대비 Net ADR</th>
+                                        <td class="num">85.0%</td>
+                                        <td class="num is-direct">88.4%</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">확보되는 데이터</th>
+                                        <td>채널 정책 범위 안에서만 확인</td>
+                                        <td class="is-direct">예약·취소·문의 이력 직접 확보 → CRM 재방문 캼페인</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">취소·노쑼 대응</th>
+                                        <td>채널 정책과 분쟁 절차를 따름</td>
+                                        <td class="is-direct">자체 취소 규정으로 직접 안내하고 재판매</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="cs-small rm-hint">표는 옆으로 밀면 전체가 보입니다.</p>
+
+                        <p class="cs-label rm-label-2">같은 조건을 RM 지표로 보면 (OCC 65% 예시)</p>
+                        <ul class="rm-metrics">
+                            <li><span class="rm-k">ADR · 객단가</span><strong>330,000원</strong><span>객실 매출 ÷ 판매 객실 수</span></li>
+                            <li><span class="rm-k">OCC · 투숙률</span><strong>65%</strong><span>판매 객실 수 ÷ 판매 가능 객실 수</span></li>
+                            <li><span class="rm-k">RevPAR</span><strong>214,500원</strong><span>ADR × OCC</span></li>
+                            <li><span class="rm-k">Net RevPAR</span><strong>182,325 → 189,638원</strong><span>Net ADR × OCC · Direct 비중 0% → 100%</span></li>
+                        </ul>
+
+                        <div class="rm-read">
+                            <p class="cs-label">읽는 법</p>
+                            <ul class="cs-list">
+                                <li>수수료만 보면 1박마다 49,500원이 나갑니다. Direct는 그 자리에 결제 수수료 8,250원과 전용 혜택 원가 30,000원을 넣고도 11,250원이 남습니다.</li>
+                                <li>금액 차이보다 큰 것은 데이터입니다. Direct 예약은 취소 사유와 문의 이력까지 호텔에 남아 재방문 캼페인과 패키지 개선의 근거가 됩니다.</li>
+                                <li>OCC가 낮은 기간에는 OTA 노출로 신규 수요를 만들고, 요일·수요가 올라오면 공식 채널 비중을 높이는 순서로 운영합니다. Direct 비중 40%만 되어도 Net RevPAR은 182,325원에서 185,250원으로 올라갑니다.</li>
+                                <li>확대 여부는 요일·수요가 비슷한 비교군에서 전체 Net Revenue가 늘 때 정합니다(07 측정 설계).</li>
+                            </ul>
+                            <p class="cs-small">시뮬레이션 예시 수치이며 실제 호텔 실적은 내부 데이터로 산출합니다. OTA 수수료율(계약에 따라 15~25%)·PG 수수료·혜택 원가는 상품 구성과 계약 조건에 따라 달라집니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="cs-section" aria-labelledby="s6">
+                <h2 id="s6" class="cs-h"><span class="cs-no">06</span>주요 시안</h2>
                 <div class="cs-body"><ul class="cs-screens"><li><h3>기념일 커플</h3><p>“기념일, 둘이 맞는 아침” · 객실 1박 + 조식 2인 · 예시 총액 330,000원</p></li><li><h3>가족여행</h3><p>“아이와 떠나는 부산 바다” · 어린이 나이 선택 → 가족 객실과 총액 보기</p></li></ul><p class="cs-small">PC·모바일 시안 전체는 Figma Strategy Proposal에서 볼 수 있습니다.</p></div>
             </section>
             <section class="cs-section" aria-labelledby="s6">
-                <h2 id="s6" class="cs-h"><span class="cs-no">06</span>측정 설계</h2>
-                <div class="cs-body"><ul class="cs-list"><li>Direct Booking 패키지 전환율: 상세 페이지 방문 세션 중 예약 확정 비율</li><li>채널별 Net Revenue: 수수료·광고비·혜택 원가를 뺀 금액</li><li>확대 기준: 비슷한 요일·수요의 비교군보다 전체 Net Revenue가 늘 때</li><li>판정 방법: 같은 가격·재고에서 방문자를 무작위로 나눠 예약 완료율과 방문자당 Net Revenue를 비교하고, 취소·투숙 확정 후 다시 판정</li></ul><p class="cs-small">제안 지표입니다. 현재 전환율과 채널 실적은 호텔 내부 데이터로 산출합니다.</p><p class="cs-small">근거: Cornell 2009년 호텔 4곳 연구의 OTA 노출 효과 추정치(비Expedia 예약 7.5~26% 증가)를 참고하되, 부산 호텔 목표치는 별도로 검증합니다. <a href="https://hdl.handle.net/1813/71015" target="_blank" rel="noopener">출처<span class="sr-only">(새 창)</span></a></p></div>
+                <h2 id="s7" class="cs-h"><span class="cs-no">07</span>측정 설계</h2>
+                <div class="cs-body"><ul class="cs-list"><li>Direct Booking 패키지 전환율: 상세 페이지 방문 세션 중 예약 확정 비율</li><li>채널별 Net Revenue: 수수료·광고비·혜택 원가를 뺀 금액</li><li>채널 믹스(Direct 비중)별 Net RevPAR: 같은 OCC에서 채널 구성이 바뀔 때의 객실당 순수익</li><li>확대 기준: 비슷한 요일·수요의 비교군보다 전체 Net Revenue가 늘 때</li><li>판정 방법: 같은 가격·재고에서 방문자를 무작위로 나눠 예약 완료율과 방문자당 Net Revenue를 비교하고, 취소·투숙 확정 후 다시 판정</li></ul><p class="cs-small">제안 지표입니다. 현재 전환율과 채널 실적은 호텔 내부 데이터로 산출합니다.</p><p class="cs-small">근거: Cornell 2009년 호텔 4곳 연구의 OTA 노출 효과 추정치(비Expedia 예약 7.5~26% 증가)를 참고하되, 부산 호텔 목표치는 별도로 검증합니다. <a href="https://hdl.handle.net/1813/71015" target="_blank" rel="noopener">출처<span class="sr-only">(새 창)</span></a></p></div>
             </section>
 
                 <aside class="cs-honest" aria-label="표기 안내">
