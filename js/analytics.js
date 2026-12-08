@@ -9,7 +9,7 @@
  *   예) var GA_MEASUREMENT_ID = "G-ABC123XYZ4";
  * ──────────────────────────────────────────────────────────────
  *
- * · data-track="<이벤트 이름>" 이 붙은 요소를 클릭하면 window.dataLayer 로 이벤트를 보냅니다.
+ * · data-track="<이벤트 이름>" 이 붙은 요소를 클릭하면 이벤트를 보냅니다.
  * · 함께 보내는 값: data-cta-location → cta_location, data-project-name → project_name,
  *   data-link-type → link_type (internal / external), A 태그면 link_url
  * · 챗봇 열기(chatbot_open)와 문의 폼 전송(contact_form_submit)은 다른 스크립트가
@@ -22,11 +22,11 @@
  *   chatbot_open          챗봇 열기            { entry_point }
  *   contact_form_submit   메일 폼 전송         { inquiry_type }
  *
- * GTM을 쓰는 경우: 이벤트마다 "맞춤 이벤트" 트리거를 만들고, GA4 이벤트 태그에
- * 위 값들을 데이터 영역 변수로 연결하면 됩니다. gtag.js만 쓰는 경우에도
- * window.gtag 가 있으면 같은 이벤트를 보냅니다.
- * (GTM 컨테이너와 GA4 측정 ID를 동시에 켜면 같은 클릭이 두 번 집계될 수 있으니
- *  둘 중 하나만 켜는 것을 권장합니다.)
+ * 같은 클릭이 두 번 집계되지 않도록 보내는 곳은 한 군데만 씁니다.
+ *   · GA_MEASUREMENT_ID 가 채워져 있으면 → gtag("event", ...) 로 GA4에 직접 전송
+ *   · 비어 있으면 → window.dataLayer 에만 적재 (GTM을 쓸 때 이 방식을 씁니다.
+ *     GTM에서는 이벤트마다 "맞춤 이벤트" 트리거를 만들고, GA4 이벤트 태그에
+ *     위 값들을 데이터 영역 변수로 연결하면 됩니다.)
  */
 (function () {
     "use strict";
@@ -66,15 +66,19 @@
                 payload[k] = p[k];
             }
         }
-        window.dataLayer.push(payload);
 
-        if (typeof window.gtag === "function") {
+        if (GA4_ID && typeof window.gtag === "function") {
+            // GA4 직접 전송 — 이벤트 이름과 값만 넘깁니다.
             var copy = {};
             for (var key in payload) {
-                if (key !== "event") copy[key] = payload[key];
+                if (Object.prototype.hasOwnProperty.call(payload, key) && key !== "event") copy[key] = payload[key];
             }
             window.gtag("event", eventName, copy);
+        } else {
+            // GA4 미설정 → GTM·디버깅용으로 dataLayer 에만 적재
+            window.dataLayer.push(payload);
         }
+
         if (DEBUG && window.console) window.console.log("[track]", payload);
     }
 

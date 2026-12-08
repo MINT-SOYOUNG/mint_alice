@@ -25,8 +25,9 @@
       GA4 / GTM
       · 모든 CTA 클릭은 js/analytics.js 가 window.dataLayer 로 이벤트를 보냅니다.
       · GA4만 쓸 때: js/analytics.js 맨 위의 GA_MEASUREMENT_ID 한 줄에 "G-..."를 넣으면 됩니다.
-      · GTM을 쓸 때: 아래 GTM-XXXXXXX 를 실제 컨테이너 ID로 바꾸세요. 'GTM-XXXXXXX' 그대로면 불러오지 않습니다.
-      · GTM에서는 맞춤 이벤트 트리거(cta_contact_click 등)를 연결합니다. GTM과 GA4 ID는 둘 중 하나만 켜는 것을 권장합니다.
+      · GTM을 쓸 때: GA_MEASUREMENT_ID 는 비워 두고, 아래 GTM-XXXXXXX 를 실제 컨테이너 ID로 바꾸세요.
+        ('GTM-XXXXXXX' 그대로면 불러오지 않습니다. GTM에서는 맞춤 이벤트 트리거를 연결합니다.)
+      · 둘 중 하나만 켜면 같은 클릭이 두 번 집계되지 않습니다.
     -->
     <script>
         window.dataLayer = window.dataLayer || [];

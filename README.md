@@ -11,8 +11,10 @@
 
 ```
 index.html          한 페이지 (Hero · Selected Work 5 · Approach · Capabilities · About · Earlier Work · Contact · 챗봇)
+robots.txt          모든 검색·AI 크롤러 허용 + sitemap 경로
+sitemap.xml         공개 HTML 페이지 목록 (배포되는 주소 11개)
 css/main.css        디자인 토큰(Figma Variables 이름) + 레이아웃 + 챗봇 스타일
-js/analytics.js     GA4/GTM dataLayer 이벤트 (data-track 속성 기반)
+js/analytics.js     GA4/GTM 이벤트 (data-track 속성 기반) · 맨 위 GA_MEASUREMENT_ID 한 줄로 GA4 켜기
 js/site.js          모바일 메뉴 · 연도 · 문의 폼(mailto)
 js/ai-chat.js       AI 브랜드 상담 도우미 위젯 (바닐라 JS, 브라우저 폴백 포함)
 api/chat.js         Vercel 서버리스 함수 — POST /api/chat (OpenAI 호출 + 폴백 응답)
@@ -20,6 +22,9 @@ img/og-cover.png    공유 미리보기 이미지 (1200×630)
 img/graphic_*.jpg   Earlier Work 이미지
 work/               프로젝트 상세 페이지 · 반얀트리 리디자인 구현 페이지(3D 스위트 프리뷰 포함) · VISTA LUMINA 회원가입 온보딩 데모
 ```
+
+`index.html` `<head>`에는 schema.org `Person` 구조화 데이터(JSON-LD)를 넣었습니다. 이름·직함·링크·학력·전문 분야만 페이지에 적힌 그대로 담았습니다.
+GA4는 아직 켜지 않았습니다(측정 ID 없음). `js/analytics.js`의 `GA_MEASUREMENT_ID`에 `G-...`를 넣으면 그대로 켜지고, 비워 두면 이벤트는 `dataLayer`에만 쌓입니다.
 
 폰트(Noto Sans KR · Noto Serif KR)만 Google Fonts에서 불러옵니다.
 반얀트리 리디자인 페이지의 3D 프리뷰(`work/banyan-tree/suite3d.js`)만 Three.js 한 파일(`work/banyan-tree/vendor/three.module.min.js`, MIT)을 쓰고, 그 밖의 페이지는 외부 라이브러리 없이 동작합니다. 3D 장면은 모델·이미지 파일 없이 코드와 캔버스 텍스처로만 그렸습니다.
