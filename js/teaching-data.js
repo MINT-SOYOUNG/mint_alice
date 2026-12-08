@@ -25,4 +25,4 @@ window.TEACHING = [
     { year: 2023, title: "그림책 강의", place: "부산여성가족과평생교육진흥원, 도서관, 복지관", audience: "초등학생", period: "2023.03 – 2023.08", note: "" }
 ];
 
-window.TEACHING_UPDATED = "2026.11";
+window.TEACHING_UPDATED = "2026.12";

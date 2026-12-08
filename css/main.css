@@ -390,8 +390,22 @@ ul, ol { list-style: none; }
 
 /* ---------- Secondary links ---------- */
 .site-nav a.nav-sub { padding-left: 36px; border-left: 1px solid var(--border-subtle); }
+.site-nav a.nav-sub + a.nav-sub { padding-left: 0; border-left: 0; }
 .text-link { color: inherit; text-underline-offset: 4px; }
 .section-navy .text-link { color: var(--aqua-splash); }
+
+/* ── 채용·헤드헌터 동선 (경력 요약서 · 메일 · 주소 복사) ── */
+.about-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
+.about-actions .text-link { font-size: 15px; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.copy-status { min-height: 1.4em; font-size: 13px; color: var(--aqua-deep); }
+.copy-status.is-copied { font-weight: 500; }
+.copy-status.is-error { color: #a33a3a; }
+.contact-text > p.copy-status { margin-top: 2px; }
+.contact-text > p.contact-resume { margin-top: 6px; }
+.contact-resume { font-size: 14px; }
+.contact-resume .text-link { color: var(--text-secondary); text-decoration: none; }
+.contact-resume .text-link:hover { color: var(--aqua-deep); text-decoration: underline; }
 
 /* ---------- Teaching page ---------- */
 .page-intro { padding: 120px 0 96px; border-bottom: 1px solid var(--border-subtle); }
@@ -418,6 +432,8 @@ ul, ol { list-style: none; }
     .hero-inner, .page-intro-inner { grid-template-columns: 1fr; gap: 40px; }
     .hero-photo, .page-intro figure { order: -1; max-width: 240px; }
     .site-nav a.nav-sub { padding-left: 0; border-left: 0; }
+    .about-actions .btn { flex: 1 1 100%; }
+    .contact-actions .btn { flex: 1 1 100%; }
     .page-intro { padding: 64px 0 72px; }
     .page-intro .hero-title { font-size: 32px; }
     .teach-year { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
@@ -494,8 +510,16 @@ ul, ol { list-style: none; }
     .cs-next-title { font-size: 22px; }
     .case-more { margin-left: 0; margin-top: 8px; }
 }
-.teach-cert { margin-top: 16px; font-size: 14px; color: var(--text-secondary); }
-.teach-cert strong { font-weight: 500; color: var(--text-primary); margin-right: 6px; }
+.teach-cert { margin-top: 24px; display: grid; gap: 6px; font-size: 14px; color: var(--text-secondary); }
+.teach-cert > div { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; }
+.teach-cert dt { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--aqua-deep); padding-top: 4px; }
+.teach-cert dd { font-size: 14px; line-height: 1.6; }
+.teach-cert strong { font-weight: 500; color: var(--text-primary); }
+.teach-cert-no { display: inline-block; margin-left: 6px; font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+@media (max-width: 768px) {
+    .teach-cert > div { grid-template-columns: 1fr; gap: 1px; }
+    .teach-cert-no { margin-left: 0; }
+}
 .tool-groups > div { display: grid; grid-template-columns: 88px 1fr; gap: 12px; }
 .tool-groups > div + div { margin-top: 10px; }
 .tool-groups dt { font-size: 13px; padding-top: 2px; opacity: .7; }

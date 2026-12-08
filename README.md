@@ -11,11 +11,13 @@
 
 ```
 index.html          한 페이지 (Hero · Selected Work 5 · Approach · Capabilities · About · Earlier Work · Contact · 챗봇)
+resume.html         헤드헌터·인사담당자용 경력 요약서 (A4 인쇄·PDF 저장 최적화, 2페이지 이내)
 robots.txt          모든 검색·AI 크롤러 허용 + sitemap 경로
-sitemap.xml         공개 HTML 페이지 목록 (배포되는 주소 11개)
+sitemap.xml         공개 HTML 페이지 목록 (배포되는 주소 12개)
 css/main.css        디자인 토큰(Figma Variables 이름) + 레이아웃 + 챗봇 스타일
+css/resume.css      경력 요약서 화면 레이아웃 + @media print(A4) 규칙 — resume.html 에서만 불러옵니다
 js/analytics.js     GA4/GTM 이벤트 (data-track 속성 기반) · 맨 위 GA_MEASUREMENT_ID 한 줄로 GA4 켜기
-js/site.js          모바일 메뉴 · 연도 · 문의 폼(mailto)
+js/site.js          모바일 메뉴 · 연도 · 문의 폼(mailto) · 경력 요약서 인쇄 · 이메일 주소 복사
 js/ai-chat.js       AI 브랜드 상담 도우미 위젯 (바닐라 JS, 브라우저 폴백 포함)
 api/chat.js         Vercel 서버리스 함수 — POST /api/chat (OpenAI 호출 + 폴백 응답)
 img/og-cover.png    공유 미리보기 이미지 (1200×630)
@@ -50,13 +52,25 @@ VISTA LUMINA 회원가입 온보딩 데모(`work/vista-lumina/`)만 React 19 + V
 
 | 이벤트 | 언제 | 값 |
 |---|---|---|
-| `cta_contact_click` | 헤더·Hero·Contact의 문의 CTA, 이메일 링크, 폼 버튼 | `cta_location` |
+| `cta_contact_click` | 헤더·Hero·Contact의 문의 CTA, 이메일 링크, 폼 버튼, 경력 요약서의 채용 제안 메일 | `cta_location` |
 | `view_project_click` | 프로젝트 보기 CTA | `project_name`, `link_type`, `link_url` |
+| `resume_view_click` | 헤더·About·Contact의 경력 요약서 링크 | `cta_location` |
+| `resume_print` | 경력 요약서의 PDF 저장 / 인쇄 버튼 | `cta_location` |
+| `email_copy` / `email_copy_done` | 이메일 복사 버튼 클릭 / 클립보드 복사 성공 | `cta_location` |
 | `chatbot_open` | 챗봇 열기 | `entry_point` (floating_button, contact_section 등) |
 | `contact_form_submit` | 문의 폼 검증 통과 후 메일 앱 열기 | `inquiry_type` |
 | `suite3d_view_click` | 반얀트리 리디자인 3D 프리뷰의 시점 버튼(오션뷰·테라스·전체 평면) | `cta_location` |
 
 GTM에서는 이벤트마다 맞춤 이벤트 트리거를 만들고 GA4 이벤트 태그에 위 값을 데이터 영역 변수로 연결합니다.
+
+## 경력 요약서 (resume.html)
+
+헤드헌터·인사담당자가 바로 받아 보도록 만든 1~2장짜리 경력 요약서입니다.
+
+- 화면에서는 종이처럼 보이고, `PDF로 저장 / 인쇄` 버튼(`window.print()`)을 누르면 브라우저 인쇄 대화상자에서 PDF로 저장됩니다.
+- 인쇄 규칙은 `css/resume.css` 맨 아래의 `@page`(A4 · 여백 13~15mm)와 `@media print`에 있습니다. 상단 바·버튼·푸터는 인쇄에서 숨깁니다.
+- 내용은 `resume.html` 안에 직접 적었습니다. 경력·교육을 고칠 때는 `index.html`의 About과 같이 맞춰 주세요.
+- 확인되지 않은 경력·수치·자격은 넣지 않고, 프로젝트는 상태(실제 납품 / 콘셉트 / 데모)를 함께 적습니다.
 
 ## 표기 원칙
 

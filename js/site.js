@@ -1,5 +1,5 @@
 /*!
- * site.js — 모바일 메뉴, 연도 표시, 문의 폼(mailto)
+ * site.js — 모바일 메뉴, 연도 표시, 문의 폼(mailto), 경력 요약서 인쇄·이메일 복사
  * 의존성 없음. 문의 폼은 서버 없이 작성 내용을 메일 앱으로 넘깁니다.
  * 받는 주소를 바꾸려면 MAIL_TO 값만 고치세요.
  */
@@ -37,6 +37,68 @@
     /* ---------- 연도 ---------- */
     var year = document.getElementById("year");
     if (year) year.textContent = String(new Date().getFullYear());
+
+    /* ---------- 경력 요약서 인쇄 / PDF 저장 ---------- */
+    var printButtons = document.querySelectorAll("[data-print]");
+    Array.prototype.forEach.call(printButtons, function (btn) {
+        btn.addEventListener("click", function () {
+            // 인쇄 대화상자에서 'PDF로 저장'을 고르면 그대로 PDF가 됩니다.
+            window.print();
+        });
+    });
+
+    /* ---------- 이메일 주소 복사 ---------- */
+    var copyBtn = document.getElementById("copyEmail");
+    var copyStatus = document.getElementById("copyStatus");
+    if (copyBtn) {
+        var copyTimer = null;
+        var showCopyStatus = function (text, isError) {
+            if (!copyStatus) return;
+            copyStatus.textContent = text;
+            copyStatus.classList.toggle("is-copied", !isError);
+            copyStatus.classList.toggle("is-error", !!isError);
+            window.clearTimeout(copyTimer);
+            copyTimer = window.setTimeout(function () {
+                copyStatus.textContent = "";
+                copyStatus.classList.remove("is-copied", "is-error");
+            }, 3000);
+        };
+        var legacyCopy = function (text, done) {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.top = "-1000px";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+            document.body.removeChild(ta);
+            done(ok);
+        };
+        copyBtn.addEventListener("click", function () {
+            var email = copyBtn.getAttribute("data-email") || MAIL_TO;
+            var done = function (ok) {
+                if (ok) {
+                    showCopyStatus("이메일 주소가 복사되었습니다 · " + email, false);
+                    track("email_copy_done", { cta_location: copyBtn.getAttribute("data-cta-location") });
+                } else {
+                    showCopyStatus("복사가 안 되면 주소를 직접 선택해 주세요: " + email, true);
+                }
+                copyBtn.textContent = ok ? "복사됨 ✓" : "이메일 주소 복사";
+                window.setTimeout(function () { copyBtn.textContent = "이메일 주소 복사"; }, 3000);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(
+                    function () { done(true); },
+                    function () { legacyCopy(email, done); }
+                );
+            } else {
+                legacyCopy(email, done);
+            }
+        });
+    }
 
     /* ---------- 문의 폼 → 메일 앱 ---------- */
     var form = document.getElementById("contactForm");

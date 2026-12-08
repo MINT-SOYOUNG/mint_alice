@@ -19,6 +19,10 @@
  *   cta_contact_click     문의하기 CTA        { cta_location }
  *   view_project_click    프로젝트·사이트 보기  { project_name, link_type }
  *   social_click          GitHub 등 외부 링크   { cta_location, link_type }
+ *   resume_view_click     경력 요약서(resume.html) 열기 { cta_location }
+ *   resume_print          경력 요약서 PDF 저장·인쇄 { cta_location }
+ *   email_copy            이메일 주소 복사 버튼 클릭 { cta_location }
+ *   email_copy_done       주소가 클립보드에 실제로 복사됨 { cta_location }
  *   chatbot_open          챗봇 열기            { entry_point }
  *   contact_form_submit   메일 폼 전송         { inquiry_type }
  *
