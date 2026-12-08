@@ -496,7 +496,7 @@
 
     /* 2페이지 머리줄 (화면에서는 숨김) */
     .resume-running {
-        display: block; margin: 0 0 5pt; padding-bottom: 3pt;
+        display: block; margin: 0 0 4pt; padding-bottom: 3pt;
         border-bottom: .4pt solid #d8d3ca;
         font-size: 6.4pt; letter-spacing: .02em; color: #5a6270;
     }
