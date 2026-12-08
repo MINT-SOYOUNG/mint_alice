@@ -67,8 +67,11 @@ GTM에서는 이벤트마다 맞춤 이벤트 트리거를 만들고 GA4 이벤�
 
 헤드헌터·인사담당자가 바로 받아 보도록 만든 1~2장짜리 경력 요약서입니다.
 
-- 화면에서는 종이처럼 보이고, `PDF로 저장 / 인쇄` 버튼(`window.print()`)을 누르면 브라우저 인쇄 대화상자에서 PDF로 저장됩니다.
-- 인쇄 규칙은 `css/resume.css` 맨 아래의 `@page`(A4 · 여백 13~15mm)와 `@media print`에 있습니다. 상단 바·버튼·푸터는 인쇄에서 숨깁니다.
+- 화면에서는 표지(네이비) · 핵심 지표 · 카드 섹션으로 된 보고서형이고, `PDF로 저장 / 인쇄` 버튼(`window.print()`)을 누르면 브라우저 인쇄 대화상자에서 PDF로 저장됩니다.
+- 섹션은 01 Summary(2×2 역량 카드) · 02 Experience(연도 레일 + 카드) · 03 Education & Training · 04 Certification & Language · 05 Selected Projects · 06 Teaching · 07 Tools 순서입니다.
+- 인쇄 규칙은 `css/resume.css` 맨 아래의 `@page`(A4 · 여백 12mm/14mm)와 `@media print`에 있습니다. 상단 바·버튼·푸터는 인쇄에서 숨기고, 표지는 잉크를 아끼도록 네이비 배경 없이 괘선으로 바꿉니다.
+- 인쇄는 2페이지입니다. 나눔은 `Certification & Language` 섹션의 `break-before: page` 한 곳에서 정하고(1p 표지·요약·경력·학력 / 2p 자격·프로젝트·강의·도구), 나머지는 카드 단위 `break-inside: avoid`만 씁니다.
+- 화면 전용 반응형 규칙은 `@media screen and (max-width: …)`로 한정해 인쇄 레이아웃에 섞이지 않게 했습니다.
 - 내용은 `resume.html` 안에 직접 적었습니다. 경력·교육을 고칠 때는 `index.html`의 About과 같이 맞춰 주세요.
 - 확인되지 않은 경력·수치·자격은 넣지 않고, 프로젝트는 상태(실제 납품 / 콘셉트 / 데모)를 함께 적습니다.
 
