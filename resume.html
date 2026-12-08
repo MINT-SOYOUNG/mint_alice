@@ -47,191 +47,385 @@
     <main id="main" class="resume">
         <article class="resume-sheet" aria-labelledby="resumeName">
 
-            <header class="resume-head">
-                <p class="resume-eyebrow">Curriculum Vitae · 2026.12</p>
-                <h1 id="resumeName">양소영 <span>Eunice Yang</span></h1>
-                <p class="resume-role">Hotel Digital Marketing &amp; Revenue Specialist</p>
-                <ul class="resume-contact">
-                    <li><a href="mailto:bluehanavi@gmail.com" data-track="cta_contact_click" data-cta-location="resume_email">bluehanavi@gmail.com</a></li>
-                    <li><a href="https://mint-alice.vercel.app/" data-track="resume_view_click" data-cta-location="resume_portfolio" data-link-type="external">mint-alice.vercel.app</a></li>
-                    <li><a href="https://github.com/MINT-SOYOUNG" target="_blank" rel="noopener" data-track="social_click" data-cta-location="resume_github" data-link-type="external">github.com/MINT-SOYOUNG</a></li>
-                    <li>부산 기반 · 부산 · 서울 · 인천 근무 가능</li>
-                </ul>
-            </header>
-
-            <section class="resume-section" aria-labelledby="rsSummary">
-                <h2 id="rsSummary" class="resume-h">Summary</h2>
-                <div class="resume-body">
-                    <p>호텔 레베뉴(Revenue)·예약(Reservation)·판촉(Sales) 실무를 20년 넘게 맡아 왔습니다. 예약·레베뉴 운영과 OTA 채널 관리, 패키지·판촉 기획을 해 왔고, 지금은 Figma·Framer·React로 웹사이트를 직접 만들고 GA4로 측정하는 일을 함께 합니다.</p>
-                    <ul class="resume-points">
-                        <li><strong>Revenue &amp; Reservation</strong> — OPERA PMS 기반 객실 예약·레베뉴 운영, 국내·외 OTA 채널 관리, ADR·투숙률(OCC)·RevPAR 기준 레베뉴 분석과 채널별 매출 관리, 패키지 상품 기획</li>
-                        <li><strong>Sales &amp; CRM</strong> — 시즌 프로모션·캠페인 기획, 고객의 소리(VOC) 대응, 재방문 고객 관리, 경쟁사 분석</li>
-                        <li><strong>Digital &amp; Web</strong> — 웹사이트 기획·반응형 구축(Figma · Framer · React), GA4/GTM 이벤트 설계, Direct Booking 전환 퍼널 설계</li>
-                        <li><strong>AI</strong> — Claude·ChatGPT 기반 콘텐츠와 캠페인 시안 제작, AI 상담 챗봇 구현, AI 활용 강의</li>
+            <!-- 표지: 이름 · 직무 · 연락처 · 문서 정보 -->
+            <header class="rpt-cover">
+                <div class="rpt-cover-main">
+                    <p class="resume-eyebrow">Curriculum Vitae · 2026.12</p>
+                    <h1 id="resumeName">양소영 <span>Eunice Yang</span></h1>
+                    <p class="resume-role">Hotel Digital Marketing &amp; Revenue Specialist</p>
+                    <ul class="resume-contact">
+                        <li><a href="mailto:bluehanavi@gmail.com" data-track="cta_contact_click" data-cta-location="resume_email">bluehanavi@gmail.com</a></li>
+                        <li><a href="https://mint-alice.vercel.app/" data-track="resume_view_click" data-cta-location="resume_portfolio" data-link-type="external">mint-alice.vercel.app</a></li>
+                        <li><a href="https://github.com/MINT-SOYOUNG" target="_blank" rel="noopener" data-track="social_click" data-cta-location="resume_github" data-link-type="external">github.com/MINT-SOYOUNG</a></li>
                     </ul>
                 </div>
+                <dl class="rpt-cover-meta">
+                    <div>
+                        <dt>Focus</dt>
+                        <dd>호텔 디지털마케팅 · 레베뉴 · CRM</dd>
+                    </div>
+                    <div>
+                        <dt>Base</dt>
+                        <dd>부산 기반 · 부산 · 서울 · 인천 근무 가능</dd>
+                    </div>
+                    <div>
+                        <dt>Open to</dt>
+                        <dd>호텔 · 숙박 · OTA 디지털마케팅 경력직</dd>
+                    </div>
+                    <div>
+                        <dt>Updated</dt>
+                        <dd>2026.12</dd>
+                    </div>
+                </dl>
+            </header>
+
+            <!-- 핵심 지표 -->
+            <ul class="rpt-facts" aria-label="핵심 요약 수치">
+                <li>
+                    <span class="rpt-fact-k">Hotel career</span>
+                    <strong>1998 – 2021</strong>
+                    <span class="rpt-fact-s">조선호텔앤리조트 · 코오롱글로텍 · Hotel International Cairns</span>
+                </li>
+                <li>
+                    <span class="rpt-fact-k">Core role</span>
+                    <strong>Revenue · Reservation</strong>
+                    <span class="rpt-fact-s">OPERA PMS · OTA 채널 · 패키지 기획</span>
+                </li>
+                <li>
+                    <span class="rpt-fact-k">Selected projects</span>
+                    <strong>5건</strong>
+                    <span class="rpt-fact-s">실제 납품 · 제안서 · 콘셉트 시안</span>
+                </li>
+                <li>
+                    <span class="rpt-fact-k">Languages</span>
+                    <strong>한국어 · English · 日本語</strong>
+                    <span class="rpt-fact-s">Native · Business · Business</span>
+                </li>
+            </ul>
+
+            <!-- 01 Summary -->
+            <section class="rpt-sec" aria-labelledby="rsSummary">
+                <div class="rpt-sec-head">
+                    <span class="rpt-no">01</span>
+                    <h2 id="rsSummary">Summary</h2>
+                    <span class="rpt-sec-note">핵심 역량</span>
+                </div>
+                <p class="rpt-lead">호텔 레베뉴·예약·판촉 실무 20년, 지금은 웹과 데이터로 예약 전환을 설계합니다.</p>
+                <ul class="cap-grid">
+                    <li>
+                        <span class="cap-no" aria-hidden="true">01</span>
+                        <h3>Revenue &amp; Reservation</h3>
+                        <p class="cap-desc">예약·레베뉴 운영과 OTA 채널 관리</p>
+                        <ul class="chips">
+                            <li>OPERA PMS</li>
+                            <li>ADR · OCC · RevPAR</li>
+                            <li>OTA 채널관리</li>
+                            <li>패키지 기획</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <span class="cap-no" aria-hidden="true">02</span>
+                        <h3>Sales &amp; CRM</h3>
+                        <p class="cap-desc">시즌 프로모션과 재방문 고객 관리</p>
+                        <ul class="chips">
+                            <li>프로모션 기획</li>
+                            <li>VOC 대응</li>
+                            <li>재방문 관리</li>
+                            <li>경쟁사 분석</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <span class="cap-no" aria-hidden="true">03</span>
+                        <h3>Digital &amp; Web</h3>
+                        <p class="cap-desc">Figma · Framer · React로 직접 구축, GA4로 측정</p>
+                        <ul class="chips">
+                            <li>반응형 웹</li>
+                            <li>GA4 / GTM</li>
+                            <li>Direct Booking 퍼널</li>
+                            <li>Figma</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <span class="cap-no" aria-hidden="true">04</span>
+                        <h3>AI &amp; Teaching</h3>
+                        <p class="cap-desc">Claude · ChatGPT 콘텐츠 제작과 AI 강의</p>
+                        <ul class="chips">
+                            <li>Claude</li>
+                            <li>ChatGPT</li>
+                            <li>AI 챗봇 구현</li>
+                            <li>AI · SUNO 강의</li>
+                        </ul>
+                    </li>
+                </ul>
             </section>
 
-            <section class="resume-section" aria-labelledby="rsExperience">
-                <h2 id="rsExperience" class="resume-h">Experience</h2>
-                <ol class="resume-timeline">
-                    <li>
-                        <p class="resume-when">2003.12 – 2021.06</p>
-                        <div class="resume-what">
-                            <h3>(주)조선호텔앤리조트 · 웨스틴조선</h3>
-                            <p class="resume-org-meta">Marriott International 계열 · 마케팅 · 객실영업</p>
-                            <ul class="resume-role-list">
-                                <li><strong>객실팀 Front Desk Manager</strong> (2020.12 – 2021.06) · 최종 직책</li>
-                                <li><strong>마케팅팀 Assistant Manager</strong> (2011.10 – 2020.11) — Reservation &amp; Revenue Management · OTA 채널관리 · 패키지 상품 기획 · CRM · 경쟁사 분석</li>
-                                <li><strong>객실팀</strong> (2003.12 – 2011.09) — 프런트데스크 · 객실예약 원스톱 서비스 · CRO(중앙예약) · 서비스 매뉴얼 제작 · 고객의 소리(VOC) 담당. 조선비치호텔에서 시작(2003.12 – 2006.01)</li>
-                                <li>스타우드에서 메리어트로 합병되는 시기에 두 글로벌 브랜드 운영 경험</li>
+            <!-- 02 Experience -->
+            <section class="rpt-sec" aria-labelledby="rsExperience">
+                <div class="rpt-sec-head">
+                    <span class="rpt-no">02</span>
+                    <h2 id="rsExperience">Experience</h2>
+                    <span class="rpt-sec-note">경력</span>
+                </div>
+                <ol class="exp-list">
+                    <li class="exp-item">
+                        <div class="exp-when">
+                            <span class="exp-period">2003.12 – 2021.06</span>
+                            <span class="exp-span">17년 7개월</span>
+                        </div>
+                        <div class="exp-card">
+                            <div class="exp-card-head">
+                                <h3>(주)조선호텔앤리조트 · 웨스틴조선</h3>
+                                <span class="badge">최종 직책 · Front Desk Manager</span>
+                            </div>
+                            <p class="exp-org">Marriott International 계열 · 마케팅 · 객실영업</p>
+                            <ul class="exp-roles">
+                                <li>
+                                    <div class="exp-role-head"><strong>객실팀 Front Desk Manager</strong><span class="exp-role-when">2020.12 – 2021.06</span></div>
+                                    <p>프런트데스크 운영 · 최종 직책</p>
+                                </li>
+                                <li>
+                                    <div class="exp-role-head"><strong>마케팅팀 Assistant Manager</strong><span class="exp-role-when">2011.10 – 2020.11</span></div>
+                                    <p>Reservation &amp; Revenue Management · OTA 채널관리 · 패키지 상품 기획 · CRM · 경쟁사 분석</p>
+                                </li>
+                                <li>
+                                    <div class="exp-role-head"><strong>객실팀</strong><span class="exp-role-when">2003.12 – 2011.09</span></div>
+                                    <p>프런트데스크 · 객실예약 원스톱 서비스 · CRO(중앙예약) · 서비스 매뉴얼 제작 · 고객의 소리(VOC) 담당. 조선비치호텔에서 시작(2003.12 – 2006.01)</p>
+                                </li>
+                            </ul>
+                            <ul class="chips chips-quiet">
+                                <li>Reservation &amp; Revenue</li>
+                                <li>OTA 채널관리</li>
+                                <li>패키지 기획</li>
+                                <li>CRM</li>
+                                <li>스타우드 → 메리어트 합병기 운영</li>
                             </ul>
                         </div>
                     </li>
-                    <li>
-                        <p class="resume-when">2002.09 – 2003.08</p>
-                        <div class="resume-what">
-                            <h3>Hotel International Cairns <span class="resume-where">· 호주</span></h3>
-                            <ul class="resume-role-list">
-                                <li>식음료(F&amp;B) 파트 근무 · 영어 연수</li>
+                    <li class="exp-item">
+                        <div class="exp-when">
+                            <span class="exp-period">2002.09 – 2003.08</span>
+                            <span class="exp-span">1년</span>
+                        </div>
+                        <div class="exp-card">
+                            <div class="exp-card-head">
+                                <h3>Hotel International Cairns <span class="resume-where">· 호주</span></h3>
+                                <span class="badge">식음료(F&amp;B)</span>
+                            </div>
+                            <p class="exp-org">호주 Cairns · 영어 연수 병행</p>
+                            <ul class="exp-roles">
+                                <li>
+                                    <div class="exp-role-head"><strong>식음료(F&amp;B) 파트</strong><span class="exp-role-when">2002.09 – 2003.08</span></div>
+                                    <p>호텔 식음료 서비스 근무와 영어 연수</p>
+                                </li>
                             </ul>
                         </div>
                     </li>
-                    <li>
-                        <p class="resume-when">1998.12 – 2002.05</p>
-                        <div class="resume-what">
-                            <h3>코오롱글로텍(주) 호텔사업본부</h3>
-                            <p class="resume-org-meta">마케팅 · 객실영업</p>
-                            <ul class="resume-role-list">
-                                <li><strong>서울 마케팅팀 판촉 Sales Manager</strong> (1999.06 – 2002.05) · 최종 직함</li>
-                                <li><strong>코오롱호텔 경주 객실예약</strong> (1998.12 – 1999.05)</li>
+                    <li class="exp-item">
+                        <div class="exp-when">
+                            <span class="exp-period">1998.12 – 2002.05</span>
+                            <span class="exp-span">3년 6개월</span>
+                        </div>
+                        <div class="exp-card">
+                            <div class="exp-card-head">
+                                <h3>코오롱글로텍(주) 호텔사업본부</h3>
+                                <span class="badge">최종 직함 · 판촉 Sales Manager</span>
+                            </div>
+                            <p class="exp-org">마케팅 · 객실영업</p>
+                            <ul class="exp-roles">
+                                <li>
+                                    <div class="exp-role-head"><strong>서울 마케팅팀 판촉 Sales Manager</strong><span class="exp-role-when">1999.06 – 2002.05</span></div>
+                                    <p>호텔 판촉·영업</p>
+                                </li>
+                                <li>
+                                    <div class="exp-role-head"><strong>코오롱호텔 경주 객실예약</strong><span class="exp-role-when">1998.12 – 1999.05</span></div>
+                                    <p>객실 예약 실무로 호텔 커리어 시작</p>
+                                </li>
                             </ul>
                         </div>
                     </li>
                 </ol>
             </section>
 
-            <section class="resume-section" aria-labelledby="rsEducation">
-                <h2 id="rsEducation" class="resume-h">Education<br>&amp; Training</h2>
-                <div class="resume-body">
-                    <dl class="resume-cred">
-                        <div>
-                            <dt>학력</dt>
-                            <dd><strong>동아대학교 일어일문학과</strong> · 1994.03 – 1999.02 · 졸업</dd>
-                        </div>
-                        <div>
-                            <dt>교육</dt>
-                            <dd><strong>AI 활용 웹디자인 양성과정</strong> · 사하여성새로일하기센터 · 2026.03 – 2026.05<br>Figma · Framer · Webflow, Claude Code 기반 SNS 자동화, 업체 실습(웹페이지 · 상세페이지)</dd>
-                        </div>
-                        <div>
-                            <dt>교육</dt>
-                            <dd><strong>2025년 SW교육강사양성 교육</strong> · 동아대학교 소프트웨어혁신센터 · 2025.08.29 – 2025.09.27 · 총 60시간 이수<br>수료증 제 25-02-007호 (2025.09.27)</dd>
-                        </div>
-                        <div>
-                            <dt>교육</dt>
-                            <dd><strong>K-디지털 반응형 웹디자인 &amp; 웹퍼블리셔</strong> · (재)부산인재개발원 부산IT교육센터 · 2024.02 – 2024.08<br>팀 프로젝트 — SNC 홈페이지 리뉴얼(6인, 기획서 · 메인/서브 페이지 담당)</dd>
-                        </div>
-                    </dl>
+            <!-- 03 Education & Training -->
+            <section class="rpt-sec" aria-labelledby="rsEducation">
+                <div class="rpt-sec-head">
+                    <span class="rpt-no">03</span>
+                    <h2 id="rsEducation">Education &amp; Training</h2>
+                    <span class="rpt-sec-note">학력 · 교육</span>
+                </div>
+                <ul class="edu-grid">
+                    <li>
+                        <p class="edu-kind">학력</p>
+                        <h3>동아대학교 일어일문학과</h3>
+                        <p class="edu-org">일어일문학 · 졸업</p>
+                        <p class="edu-when">1994.03 – 1999.02</p>
+                    </li>
+                    <li>
+                        <p class="edu-kind">교육</p>
+                        <h3>AI 활용 웹디자인 양성과정</h3>
+                        <p class="edu-org">사하여성새로일하기센터</p>
+                        <p class="edu-when">2026.03 – 2026.05</p>
+                        <p class="edu-desc">Figma · Framer · Webflow, Claude Code 기반 SNS 자동화, 업체 실습(웹페이지 · 상세페이지)</p>
+                    </li>
+                    <li>
+                        <p class="edu-kind">교육 · 수료</p>
+                        <h3>2025년 SW교육강사양성 교육</h3>
+                        <p class="edu-org">동아대학교 소프트웨어혁신센터 · 총 60시간 이수</p>
+                        <p class="edu-when">2025.08.29 – 2025.09.27</p>
+                        <p class="edu-desc">수료증 제 25-02-007호 (2025.09.27)</p>
+                    </li>
+                    <li>
+                        <p class="edu-kind">교육</p>
+                        <h3>K-디지털 반응형 웹디자인 &amp; 웹퍼블리셔</h3>
+                        <p class="edu-org">(재)부산인재개발원 부산IT교육센터</p>
+                        <p class="edu-when">2024.02 – 2024.08</p>
+                        <p class="edu-desc">팀 프로젝트 — SNC 홈페이지 리뉴얼(6인, 기획서 · 메인/서브 페이지 담당)</p>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 04 Certification & Language -->
+            <section class="rpt-sec" aria-labelledby="rsCert">
+                <div class="rpt-sec-head">
+                    <span class="rpt-no">04</span>
+                    <h2 id="rsCert">Certification &amp; Language</h2>
+                    <span class="rpt-sec-note">자격 · 언어</span>
+                </div>
+                <div class="cert-grid">
+                    <div>
+                        <p class="cert-k">자격</p>
+                        <p class="cert-v"><strong>AI-POT(AI프롬프트활용능력) 2급</strong> · 한국생산성본부 · 2026.08</p>
+                    </div>
+                    <div>
+                        <p class="cert-k">기타</p>
+                        <p class="cert-v">바리스타 2급 (2025.03) · 라떼아트 2급 (2026.09)</p>
+                    </div>
+                    <div>
+                        <p class="cert-k">언어</p>
+                        <ul class="chips chips-quiet">
+                            <li>한국어 Native</li>
+                            <li>English Business</li>
+                            <li>日本語 Business</li>
+                        </ul>
+                    </div>
                 </div>
             </section>
 
-            <section class="resume-section" aria-labelledby="rsCert">
-                <h2 id="rsCert" class="resume-h">Certification<br>&amp; Language</h2>
-                <div class="resume-body">
-                    <dl class="resume-cred">
-                        <div>
-                            <dt>자격</dt>
-                            <dd><strong>AI-POT(AI프롬프트활용능력) 2급</strong> · 한국생산성본부 · 2026.08</dd>
-                        </div>
-                        <div>
-                            <dt>기타</dt>
-                            <dd>바리스타 2급 (2025.03) · 라떼아트 2급 (2026.09)</dd>
-                        </div>
-                        <div>
-                            <dt>언어</dt>
-                            <dd><span class="nowrap">한국어 (Native)</span> · <span class="nowrap">English (Business)</span> · <span class="nowrap">日本語 (Business)</span></dd>
-                        </div>
-                    </dl>
+            <!-- 05 Selected Projects -->
+            <section class="rpt-sec" aria-labelledby="rsProjects">
+                <div class="rpt-sec-head">
+                    <span class="rpt-no">05</span>
+                    <h2 id="rsProjects">Selected Projects</h2>
+                    <span class="rpt-sec-note">프로젝트 5건</span>
                 </div>
+                <p class="resume-running">양소영 (Eunice Yang) · Hotel Digital Marketing &amp; Revenue Specialist · bluehanavi@gmail.com</p>
+                <ul class="proj-grid">
+                    <li class="is-wide">
+                        <p class="proj-status">예비창업팀 서비스 사이트 · 2026.09 – 진행 중</p>
+                        <h3><a href="work/staycraft.html" data-track="view_project_click" data-project-name="staycraft" data-link-type="internal">STAYCRAFT</a></h3>
+                        <p class="proj-desc">소형 숙소 브랜드 런칭 스튜디오. 3인 공동 운영 중 기획 담당.</p>
+                        <ul class="chips">
+                            <li>포지셔닝</li>
+                            <li>패키지 · 가격 설계</li>
+                            <li>OTA 수수료 계산기</li>
+                            <li>상담 퍼널 설계</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <p class="proj-status">Strategy Proposal</p>
+                        <h3><a href="work/package-for-two.html" data-track="view_project_click" data-project-name="package_for_two" data-link-type="internal">Package for Two</a></h3>
+                        <p class="proj-desc">특급호텔 2인 패키지 예약 전환 전략 — 채널별 판매 설계.</p>
+                        <ul class="chips chips-quiet">
+                            <li>예약 4조건</li>
+                            <li>채널별 Net ADR · RevPAR</li>
+                            <li>PC · 모바일 시안</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <p class="proj-status">콘셉트 시안</p>
+                        <h3><a href="work/node.html" data-track="view_project_click" data-project-name="node" data-link-type="internal">NODE North Port</a></h3>
+                        <p class="proj-desc">부산 북항 호텔 브랜드 &amp; 예약 퍼널 설계.</p>
+                        <ul class="chips chips-quiet">
+                            <li>브랜드 메시지</li>
+                            <li>정보구조</li>
+                            <li>반응형 구축</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <p class="proj-status">실제 납품 · 업체명 비공개</p>
+                        <h3><a href="work/company-website.html" data-track="view_project_click" data-project-name="company_website" data-link-type="internal">Company Website</a></h3>
+                        <p class="proj-desc">기업 웹사이트 신규 구축 — 사이트 기획과 직접 코딩.</p>
+                        <ul class="chips chips-quiet">
+                            <li>사이트 기획</li>
+                            <li>문의 → 구글 시트</li>
+                            <li>담당자 연락 흐름</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <p class="proj-status">인터랙티브 데모 · 가상 브랜드</p>
+                        <h3><a href="work/vista-lumina-onboarding.html" data-track="view_project_click" data-project-name="vista_lumina_onboarding" data-link-type="internal">VISTA LUMINA</a></h3>
+                        <p class="proj-desc">호텔 회원가입 온보딩 3단계 퍼널 — Figma Make → React 구현.</p>
+                        <ul class="chips chips-quiet">
+                            <li>소셜 로그인</li>
+                            <li>취향 데이터</li>
+                            <li>GA4 퍼널 이벤트</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p class="resume-note">프로젝트의 예시 요금 · 가상 브랜드 · 성과 수치는 각 상세 페이지에 상태와 출처를 표기했습니다. 확인되지 않은 실적은 넣지 않았습니다.</p>
             </section>
 
-            <section class="resume-section" aria-labelledby="rsProjects">
-                <h2 id="rsProjects" class="resume-h">Selected<br>Projects</h2>
-                <div class="resume-body">
-                    <p class="resume-running">양소영 (Eunice Yang) · Hotel Digital Marketing &amp; Revenue Specialist · bluehanavi@gmail.com</p>
-                    <ul class="resume-projects">
-                        <li>
-                            <p class="resume-project-status">예비창업팀 서비스 사이트 · 2026.09 – 진행 중</p>
-                            <h3><a href="work/staycraft.html" data-track="view_project_click" data-project-name="staycraft" data-link-type="internal">STAYCRAFT</a></h3>
-                            <p>소형 숙소 브랜드 런칭 스튜디오 — 포지셔닝 · 패키지 구조와 가격 설계 · OTA 수수료 계산기 기획 · 상담 퍼널 설계 (3인 공동 운영, 기획 담당)</p>
-                        </li>
-                        <li>
-                            <p class="resume-project-status">Strategy Proposal</p>
-                            <h3><a href="work/package-for-two.html" data-track="view_project_click" data-project-name="package_for_two" data-link-type="internal">Package for Two</a></h3>
-                            <p>특급호텔 2인 패키지 예약 전환 전략 — 예약 4조건 · 채널별 판매 설계 · 채널별 Net ADR·RevPAR 구조표 · PC·모바일 예약 시안</p>
-                        </li>
-                        <li>
-                            <p class="resume-project-status">콘셉트 시안</p>
-                            <h3><a href="work/node.html" data-track="view_project_click" data-project-name="node" data-link-type="internal">NODE North Port</a></h3>
-                            <p>부산 북항 호텔 브랜드 &amp; 예약 퍼널 설계 — 브랜드 메시지 · 정보구조 · 객실·경험 콘텐츠 · 반응형 구축</p>
-                        </li>
-                        <li>
-                            <p class="resume-project-status">실제 납품 · 업체명 비공개</p>
-                            <h3><a href="work/company-website.html" data-track="view_project_click" data-project-name="company_website" data-link-type="internal">Company Website</a></h3>
-                            <p>기업 웹사이트 신규 구축 — 사이트 기획·직접 코딩, 문의를 구글 시트로 모아 담당자가 연락하는 흐름 설계</p>
-                        </li>
-                        <li>
-                            <p class="resume-project-status">인터랙티브 데모 · 가상 브랜드</p>
-                            <h3><a href="work/vista-lumina-onboarding.html" data-track="view_project_click" data-project-name="vista_lumina_onboarding" data-link-type="internal">VISTA LUMINA</a></h3>
-                            <p>호텔 회원가입 온보딩 3단계 퍼널 — 소셜 로그인 → 취향 데이터 → 멤버십, GA4 퍼널 이벤트 설계 (Figma Make → React 구현)</p>
-                        </li>
-                    </ul>
-                    <p class="resume-note">프로젝트의 예시 요금·가상 브랜드·성과 수치는 각 상세 페이지에 상태와 출처를 표기했습니다. 확인되지 않은 실적은 넣지 않았습니다.</p>
+            <!-- 06 Teaching -->
+            <section class="rpt-sec" aria-labelledby="rsTeaching">
+                <div class="rpt-sec-head">
+                    <span class="rpt-no">06</span>
+                    <h2 id="rsTeaching">Teaching</h2>
+                    <span class="rpt-sec-note">강의</span>
                 </div>
+                <ul class="teach-grid">
+                    <li>
+                        <p class="teach-when">2026.11</p>
+                        <h3>SUNO 기초 강의</h3>
+                        <p class="teach-org">사하여성새로일하기센터 · 시니어 대상</p>
+                    </li>
+                    <li>
+                        <p class="teach-when">2026.03 – 2026.10</p>
+                        <h3>초등학생 대상 디지털 그림 수업</h3>
+                        <p class="teach-org">연제만화도서관 만화체험교실</p>
+                    </li>
+                    <li>
+                        <p class="teach-when">2023.03 – 2023.08</p>
+                        <h3>그림책 강의</h3>
+                        <p class="teach-org">부산여성가족과평생교육진흥원 · 도서관 · 복지관 · 초등학생 대상</p>
+                    </li>
+                </ul>
             </section>
 
-            <section class="resume-section" aria-labelledby="rsTeaching">
-                <h2 id="rsTeaching" class="resume-h">Teaching</h2>
-                <div class="resume-body">
-                    <dl class="resume-cred resume-cred-wide">
-                        <div>
-                            <dt>2026.11</dt>
-                            <dd><strong>SUNO 기초 강의</strong> · 사하여성새로일하기센터 · 시니어 대상</dd>
-                        </div>
-                        <div>
-                            <dt>2026.03 – 2026.10</dt>
-                            <dd><strong>초등학생 대상 디지털 그림 수업</strong> · 연제만화도서관 만화체험교실</dd>
-                        </div>
-                        <div>
-                            <dt>2023.03 – 2023.08</dt>
-                            <dd><strong>그림책 강의</strong> · 부산여성가족과평생교육진흥원, 도서관, 복지관 · 초등학생 대상</dd>
-                        </div>
-                    </dl>
+            <!-- 07 Tools -->
+            <section class="rpt-sec" aria-labelledby="rsTools">
+                <div class="rpt-sec-head">
+                    <span class="rpt-no">07</span>
+                    <h2 id="rsTools">Tools</h2>
+                    <span class="rpt-sec-note">도구</span>
                 </div>
-            </section>
-
-            <section class="resume-section" aria-labelledby="rsTools">
-                <h2 id="rsTools" class="resume-h">Tools</h2>
-                <div class="resume-body">
-                    <dl class="resume-cred resume-cred-wide">
-                        <div>
-                            <dt>호텔 시스템</dt>
-                            <dd>OPERA PMS · OTA 엑스트라넷(국내·해외 채널 운영)</dd>
-                        </div>
-                        <div>
-                            <dt>디자인·웹</dt>
-                            <dd>Figma · Framer · Webflow · HTML/CSS · JavaScript · VS Code · Cafe24</dd>
-                        </div>
-                        <div>
-                            <dt>이미지·영상</dt>
-                            <dd>Photoshop · Illustrator · After Effects · Premiere Pro · CapCut</dd>
-                        </div>
-                        <div>
-                            <dt>AI</dt>
-                            <dd>Claude · ChatGPT · Midjourney · Suno</dd>
-                        </div>
-                    </dl>
-                </div>
+                <dl class="tools-grid">
+                    <div>
+                        <dt>호텔 시스템</dt>
+                        <dd><ul class="chips chips-quiet"><li>OPERA PMS</li><li>OTA 엑스트라넷</li><li>국내 · 해외 채널 운영</li></ul></dd>
+                    </div>
+                    <div>
+                        <dt>디자인 · 웹</dt>
+                        <dd><ul class="chips chips-quiet"><li>Figma</li><li>Framer</li><li>Webflow</li><li>HTML/CSS</li><li>JavaScript</li><li>VS Code</li><li>Cafe24</li></ul></dd>
+                    </div>
+                    <div>
+                        <dt>이미지 · 영상</dt>
+                        <dd><ul class="chips chips-quiet"><li>Photoshop</li><li>Illustrator</li><li>After Effects</li><li>Premiere Pro</li><li>CapCut</li></ul></dd>
+                    </div>
+                    <div>
+                        <dt>AI</dt>
+                        <dd><ul class="chips chips-quiet"><li>Claude</li><li>ChatGPT</li><li>Midjourney</li><li>Suno</li></ul></dd>
+                    </div>
+                </dl>
             </section>
 
         </article>
