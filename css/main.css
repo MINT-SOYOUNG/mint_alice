@@ -593,7 +593,7 @@ ul, ol { list-style: none; }
 }
 
 /* ---------- 상세: 레베뉴·예약(RM) 구조표 (Package for Two) ---------- */
-.cs-body:has(.rm) { max-width: none; }
+.cs-body:has(.rm) { max-width: none; min-width: 0; }
 .cs-body:has(.rm) > p { max-width: 760px; }
 .rm { margin-top: 28px; }
 .rm-scroll { overflow-x: auto; border: 1px solid var(--border-subtle); background: var(--bg-surface); }
@@ -613,12 +613,18 @@ ul, ol { list-style: none; }
 .rm-metrics strong { display: block; margin-top: 6px; font-family: var(--font-serif); font-size: 19px; font-weight: 500; line-height: 1.35; }
 .rm-metrics span:last-child { display: block; margin-top: 6px; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
 .rm-read { margin-top: 32px; }
-.rm-hint { display: none; }
 @media (max-width: 1024px) { .rm-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 768px) {
+@media (max-width: 640px) {
     .rm-metrics { grid-template-columns: 1fr; }
-    .rm-table { min-width: 540px; font-size: 14px; }
-    .rm-table th, .rm-table td { padding: 12px 14px; }
-    .rm-table tbody th { width: 40%; }
-    .rm-hint { display: block; }
+    /* 좁은 화면: 표를 채널별로 묶어 한 행씩 쌓아 보여 줍니다 */
+    .rm-table { display: block; min-width: 0; font-size: 14px; }
+    .rm-table thead { display: none; }
+    .rm-table tbody { display: block; }
+    .rm-table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--border-subtle); }
+    .rm-table tbody th { grid-column: 1 / -1; width: auto; padding: 0; font-size: 14px; }
+    .rm-table td { padding: 0; border: 0; font-size: 14px; }
+    .rm-table td::before { content: attr(data-ch); display: block; margin-bottom: 2px; font-size: 11px; letter-spacing: .1em; color: var(--text-secondary); }
+    .rm-table tbody tr:last-child { border-bottom: 0; }
+    .rm-table .rm-total { padding: 14px 12px; background: var(--aqua-tint); border-top: 2px solid var(--aqua-edge); }
+    .rm-table .rm-total th, .rm-table .rm-total td { background: transparent; border: 0; }
 }
